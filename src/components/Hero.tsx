@@ -19,7 +19,7 @@ export default function Hero() {
           We are the driving force for aspiring entrepreneurs at MET, fostering creativity, collaboration, and a premium startup culture in nashik and beyond.
         </p>
 
-        <div className="flex flex-row gap-4 items-center justify-center flex-wrap">
+        <div className="hero-buttons">
           <a href="#about" className="btn btn-white shadow-[0_0_20px_rgba(255,255,255,0.4)]">
             Get Started
           </a>
@@ -41,8 +41,8 @@ export default function Hero() {
             <div className="rounded-full w-8 h-8 bg-[#1E1E1E] flex items-center justify-center border border-gray-700">
               <span className="text-sm">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 20 20" fill="currentColor">
-                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-              </svg>
+                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                </svg>
               </span>
             </div>
             <div className="flex flex-col items-start leading-none">

@@ -5,17 +5,35 @@
     position: relative;
 }
 
+.carousel-wrapper {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
 .carousel-overflow {
-    overflow: hidden;
+    overflow-x: auto;
+    overflow-y: hidden;
     position: relative;
     padding: 3rem 0 5rem 0;
-    /* Increased bottom padding for dots */
     margin: 0 -1rem;
+    width: 100%;
     cursor: grab;
+
+    /* Hide scrollbar */
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
 }
 
 .carousel-overflow:active {
     cursor: grabbing;
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.carousel-overflow::-webkit-scrollbar {
+    display: none;
 }
 
 .carousel-track {
@@ -23,14 +41,16 @@
     gap: 2rem;
     width: max-content;
     padding: 1rem 2rem;
-    will-change: transform;
-    touch-action: pan-y;
-    animation: carousel 40s linear infinite;
+    /* No CSS animation - controlled by JS */
 }
 
 .carousel-track:hover {
-    animation-play-state: paused;
+    /* No pause needed here, handled by JS mouse enter */
 }
+
+/* ... existing styles ... */
+
+/* Animation Keyframes Removed */
 
 /* --- Milestone Card Wrapper (Handles Dimming) --- */
 .milestone-card {
@@ -379,12 +399,4 @@
     background: #ff1744;
 }
 
-@keyframes carousel {
-    0% {
-        transform: translateX(0);
-    }
-
-    100% {
-        transform: translateX(-50%);
-    }
-}
+/* Animation Removed */

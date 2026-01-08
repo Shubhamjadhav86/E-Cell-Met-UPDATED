@@ -161,8 +161,8 @@
 
 @media (max-width: 767px) {
     .hero-section {
-        padding-top: 6rem;
-        padding-bottom: 4rem;
+        padding-top: 10rem;
+        padding-bottom: 8rem;
         align-items: center;
     }
 
@@ -171,8 +171,28 @@
         margin-bottom: 1.5rem;
     }
 
+    .hero-buttons {
+        gap: 1.5rem;
+        /* Increased gap for mobile */
+    }
+
     .floating-badge {
         display: none;
+        /* User requested removal on mobile */
+    }
+
+    /* Add Premium Mobile Glow */
+    .hero-section::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 50vh;
+        background: radial-gradient(circle at 50% 100%, rgba(220, 38, 38, 0.25) 0%, transparent 70%);
+        pointer-events: none;
+        z-index: 0;
+        filter: blur(40px);
     }
 }
 
@@ -185,5 +205,45 @@
 
     50% {
         transform: translateY(-20px);
+    }
+}
+
+/* Hero Buttons Container */
+.hero-buttons {
+    display: flex;
+    gap: 1.5rem;
+    /* Increased default gap */
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    flex-direction: column;
+    /* Default to column for Mobile */
+    width: 100%;
+}
+
+@media (min-width: 768px) {
+    .hero-title {
+        font-size: 4.5rem;
+        /* Reduced from 7rem */
+    }
+
+    .animate-float-slow {
+        animation: float-bounce 6s ease-in-out infinite;
+    }
+
+    .animate-float-medium {
+        animation: float-bounce 5s ease-in-out infinite reverse;
+    }
+
+    .animate-float-fast {
+        animation: float-bounce 4s ease-in-out infinite 1s;
+    }
+
+    .hero-buttons {
+        flex-direction: row;
+        /* Row for desktop/tablet */
+        width: auto;
+        gap: 1rem;
+        /* Restore standard gap for desktop */
     }
 }

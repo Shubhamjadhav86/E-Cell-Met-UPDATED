@@ -106,7 +106,7 @@ export default function Footer() {
       <div className="footer-bottom">
         <div className="container footer-bottom-container">
           <p className="copyright-text">© 2024 Entrepreneurship Cell, MET. All rights reserved.</p>
-          <p className="artist-signature">Designed & Developed by Tech Team</p>
+          <p className="artist-signature">Shubham Jadhav</p>
         </div>
       </div>
     </footer>

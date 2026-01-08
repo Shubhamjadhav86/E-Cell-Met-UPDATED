@@ -61,12 +61,75 @@ export default function Milestones() {
   const [modalOpen, setModalOpen] = useState(false)
   const [currentIndex, setCurrentIndex] = useState(0)
 
-  // Infinite scroll list
-  const displayMilestones = [...MILESTONES, ...MILESTONES, ...MILESTONES]
-  const realLength = MILESTONES.length
+  // Infinite scroll list - Quadrupled for seamless looping
+  const displayMilestones = [...MILESTONES, ...MILESTONES, ...MILESTONES, ...MILESTONES]
+
+  const scrollContainer = React.useRef<HTMLDivElement>(null)
+
+  // Drag State
+  const [isDown, setIsDown] = useState(false)
+  const [startX, setStartX] = useState(0)
+  const [scrollLeft, setScrollLeft] = useState(0)
+  const [isPaused, setIsPaused] = useState(false)
+  const animationRef = React.useRef<number>()
+
+  // Auto-Scroll Logic
+  useEffect(() => {
+    const container = scrollContainer.current
+    if (!container) return
+
+    const scrollSpeed = 0.5 // Adjust speed for smooth flow
+
+    const animate = () => {
+      if (!isDown && !isPaused && container) {
+        container.scrollLeft += scrollSpeed
+
+        // Seamless Loop Reset
+        if (container.scrollLeft >= (container.scrollWidth / 2)) {
+          container.scrollLeft = 0;
+        }
+      }
+      animationRef.current = requestAnimationFrame(animate)
+    }
+
+    // Start loop
+    animationRef.current = requestAnimationFrame(animate)
+
+    return () => {
+      if (animationRef.current) cancelAnimationFrame(animationRef.current)
+    }
+  }, [isDown, isPaused])
+
+  // Drag Handlers
+  const handleMouseDown = (e: React.MouseEvent) => {
+    setIsDown(true)
+    setIsPaused(true)
+    if (scrollContainer.current) {
+      setStartX(e.pageX - scrollContainer.current.offsetLeft)
+      setScrollLeft(scrollContainer.current.scrollLeft)
+    }
+  }
+
+  const handleMouseLeave = () => {
+    setIsDown(false)
+    setIsPaused(false)
+  }
+
+  const handleMouseUp = () => {
+    setIsDown(false)
+    setIsPaused(false)
+  }
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (!isDown || !scrollContainer.current) return
+    e.preventDefault()
+    const x = e.pageX - scrollContainer.current.offsetLeft
+    const walk = (x - startX) * 2 // Drag multiplier
+    scrollContainer.current.scrollLeft = scrollLeft - walk
+  }
 
   const openModal = (index: number) => {
-    const realIndex = index % realLength
+    const realIndex = index % MILESTONES.length
     setCurrentIndex(realIndex)
     setModalOpen(true)
     document.body.classList.add('no-scroll')
@@ -79,25 +142,25 @@ export default function Milestones() {
 
   const nextImage = (e: React.MouseEvent) => {
     e.stopPropagation()
-    setCurrentIndex((prev) => (prev + 1) % realLength)
+    setCurrentIndex((prev) => (prev + 1) % MILESTONES.length)
   }
 
   const prevImage = (e: React.MouseEvent) => {
     e.stopPropagation()
-    setCurrentIndex((prev) => (prev - 1 + realLength) % realLength)
+    setCurrentIndex((prev) => (prev - 1 + MILESTONES.length) % MILESTONES.length)
   }
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (!modalOpen) return
       if (e.key === 'Escape') closeModal()
-      if (e.key === 'ArrowRight') setCurrentIndex((prev) => (prev + 1) % realLength)
-      if (e.key === 'ArrowLeft') setCurrentIndex((prev) => (prev - 1 + realLength) % realLength)
+      if (e.key === 'ArrowRight') setCurrentIndex((prev) => (prev + 1) % MILESTONES.length)
+      if (e.key === 'ArrowLeft') setCurrentIndex((prev) => (prev - 1 + MILESTONES.length) % MILESTONES.length)
     }
 
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [modalOpen, realLength])
+  }, [modalOpen])
 
   const currentMilestone = MILESTONES[currentIndex]
 
@@ -114,43 +177,55 @@ export default function Milestones() {
       ></div>
 
       <div className="container relative z-10">
-        <div className="section-header mb-16">
+        <div className="section-header mb-16" style={{ marginTop: '4rem' }}>
           <h2 className="section-title">Our <span className="text-primary">Milestones</span></h2>
           <p className="section-desc">From our inception to national recognition, here is the timeline of our rapid growth.</p>
         </div>
 
-        <div className="carousel-overflow">
-          <div className="carousel-track">
-            {displayMilestones.map((milestone, index) => (
-              <div
-                key={`${milestone.year}-${index}`}
-                className="milestone-card"
-                onClick={() => openModal(index)}
-              >
-                <div className="milestone-box">
-                  <div className="milestone-circle-badge">
-                    <img
-                      src={milestone.images[0]}
-                      alt="thumb"
-                    />
-                    {milestone.images.length > 1 && (
-                      <div className="badge-count">+{milestone.images.length}</div>
-                    )}
-                  </div>
+        <div className="carousel-wrapper relative">
+          <div
+            className="carousel-overflow"
+            ref={scrollContainer}
+            onMouseDown={handleMouseDown}
+            onMouseLeave={handleMouseLeave}
+            onMouseUp={handleMouseUp}
+            onMouseMove={handleMouseMove}
+            onMouseEnter={() => setIsPaused(true)}
+            onTouchStart={() => setIsPaused(true)}
+            onTouchEnd={() => setIsPaused(false)}
+          >
+            <div className="carousel-track">
+              {displayMilestones.map((milestone, index) => (
+                <div
+                  key={`${milestone.year}-${index}`}
+                  className="milestone-card"
+                  onClick={() => openModal(index)}
+                >
+                  <div className="milestone-box">
+                    <div className="milestone-circle-badge">
+                      <img
+                        src={milestone.images[0]}
+                        alt="thumb"
+                      />
+                      {milestone.images.length > 1 && (
+                        <div className="badge-count">+{milestone.images.length}</div>
+                      )}
+                    </div>
 
-                  <div className="milestone-content">
-                    <div className="milestone-year">{milestone.year}</div>
-                    <h3 className="milestone-title">{milestone.title}</h3>
-                    <p className="milestone-desc">{milestone.description}</p>
+                    <div className="milestone-content">
+                      <div className="milestone-year">{milestone.year}</div>
+                      <h3 className="milestone-title">{milestone.title}</h3>
+                      <p className="milestone-desc">{milestone.description}</p>
 
-                    <button className="milestone-btn">
-                      More Info <span className="arrow">→</span>
-                    </button>
+                      <button className="milestone-btn">
+                        More Info <span className="arrow">→</span>
+                      </button>
+                    </div>
                   </div>
+                  <div className="milestone-dot"></div>
                 </div>
-                <div className="milestone-dot"></div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </div>
