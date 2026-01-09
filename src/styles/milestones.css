@@ -44,9 +44,7 @@
     /* No CSS animation - controlled by JS */
 }
 
-.carousel-track:hover {
-    /* No pause needed here, handled by JS mouse enter */
-}
+
 
 /* ... existing styles ... */
 
@@ -305,7 +303,7 @@
     position: fixed;
     inset: 0;
     background: rgba(0, 0, 0, 0.95);
-    z-index: 2000;
+    z-index: 200000;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -368,12 +366,26 @@
     transition: background 0.2s;
 }
 
+/* Carousel track pause handled by JS */
+
+/* ... existing styles ... */
+
 .modal-close {
     top: 2rem;
     right: 2rem;
-    width: 3rem;
-    height: 3rem;
+    width: 3.5rem;
+    height: 3.5rem;
     font-size: 2rem;
+    background: rgba(255, 255, 255, 0.15);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(4px);
+    border-radius: 50%;
+    /* Explicitly ensure it is circular */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 4px;
+    /* Optical centering for 'x' */
 }
 
 .modal-prev,

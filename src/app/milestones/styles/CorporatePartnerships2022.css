@@ -1,0 +1,288 @@
+/* Custom Styles for Corporate Partnerships 2022 */
+
+.milestone-detail-wrapper-corp-2022 {
+    background-color: #0d0d0d;
+    min-height: 100vh;
+    color: white;
+    padding-top: 6rem;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Background Elements */
+.milestone-detail-wrapper-corp-2022 .detail-bg-glow {
+    position: absolute;
+    top: -20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    height: 600px;
+    background: radial-gradient(circle, rgba(156, 39, 176, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Header Section */
+.milestone-detail-wrapper-corp-2022 .detail-header {
+    text-align: center;
+    margin-bottom: 4rem;
+    position: relative;
+    z-index: 2;
+}
+
+.milestone-detail-wrapper-corp-2022 .detail-year-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #9c27b0, #7b1fa2);
+    color: white;
+    padding: 0.3rem 1rem;
+    border-radius: 99px;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 15px rgba(156, 39, 176, 0.3);
+}
+
+.milestone-detail-wrapper-corp-2022 .detail-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: #9c27b0;
+    margin-bottom: 0.5rem;
+}
+
+/* Back Link */
+.milestone-detail-wrapper-corp-2022 .back-link {
+    color: #888;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    transition: color 0.3s ease;
+}
+
+.milestone-detail-wrapper-corp-2022 .back-link:hover {
+    color: #9c27b0;
+}
+
+/* Main Layout */
+.milestone-detail-wrapper-corp-2022 .detail-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 4rem;
+    align-items: start;
+    position: relative;
+    z-index: 2;
+}
+
+/* Gallery Column */
+.milestone-detail-wrapper-corp-2022 .gallery-column {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.milestone-detail-wrapper-corp-2022 .main-frame {
+    width: 100%;
+    aspect-ratio: 16/9;
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    background: #111;
+}
+
+.milestone-detail-wrapper-corp-2022 .main-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.milestone-detail-wrapper-corp-2022 .thumbnails-row {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    padding: 0.5rem;
+    scrollbar-width: none;
+}
+
+.milestone-detail-wrapper-corp-2022 .thumbnails-row::-webkit-scrollbar {
+    display: none;
+}
+
+.milestone-detail-wrapper-corp-2022 .thumb-btn {
+    width: 100px;
+    height: 70px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.2s;
+    opacity: 0.6;
+}
+
+.milestone-detail-wrapper-corp-2022 .thumb-btn:hover {
+    opacity: 1;
+}
+
+.milestone-detail-wrapper-corp-2022 .thumb-btn.active {
+    border-color: #9c27b0;
+    opacity: 1;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(156, 39, 176, 0.2);
+}
+
+.milestone-detail-wrapper-corp-2022 .thumb-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Info Column */
+.milestone-detail-wrapper-corp-2022 .info-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 2.5rem;
+    position: sticky;
+    top: 8rem;
+}
+
+.milestone-detail-wrapper-corp-2022 .info-heading {
+    color: #9c27b0;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+}
+
+.milestone-detail-wrapper-corp-2022 .info-text {
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: #e0e0e0;
+    margin-bottom: 3rem;
+}
+
+/* Stats Grid */
+.milestone-detail-wrapper-corp-2022 .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 2rem;
+}
+
+.milestone-detail-wrapper-corp-2022 .stat-item {
+    text-align: center;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 12px;
+}
+
+.milestone-detail-wrapper-corp-2022 .stat-num {
+    display: block;
+    font-size: 2rem;
+    font-weight: 800;
+    color: white;
+}
+
+.milestone-detail-wrapper-corp-2022 .stat-label {
+    font-size: 0.9rem;
+    color: #888;
+}
+
+/* Mobile Responsive */
+@media (max-width: 900px) {
+    .milestone-detail-wrapper-corp-2022 .detail-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .milestone-detail-wrapper-corp-2022 .detail-title {
+        font-size: 2.5rem;
+    }
+
+    .milestone-detail-wrapper-corp-2022 .info-card {
+        padding: 1.5rem;
+        position: static;
+        width: 100%;
+    }
+
+    .milestone-detail-wrapper-corp-2022 .detail-bg-glow {
+        width: 100%;
+        height: 300px;
+        top: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .milestone-detail-wrapper-corp-2022 {
+        padding-top: 8.5rem;
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .milestone-detail-wrapper-corp-2022 .detail-title {
+        font-size: 1.75rem;
+        line-height: 1.1;
+        word-wrap: break-word;
+    }
+
+    .milestone-detail-wrapper-corp-2022 .detail-grid {
+        gap: 1.5rem;
+        width: 100%;
+        margin: 0;
+    }
+
+    .milestone-detail-wrapper-corp-2022 .main-frame {
+        border-radius: 24px;
+        overflow: hidden;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4/3;
+        max-height: 400px;
+    }
+
+    .milestone-detail-wrapper-corp-2022 .main-frame img {
+        object-fit: contain;
+        background: #000;
+        border-radius: 24px;
+    }
+
+    .milestone-detail-wrapper-corp-2022 .thumbs-container {
+        width: 100%;
+        overflow: hidden;
+    }
+
+    .milestone-detail-wrapper-corp-2022 .thumbnails-row {
+        gap: 0.5rem;
+    }
+
+    .milestone-detail-wrapper-corp-2022 .thumb-btn {
+        width: 60px;
+        height: 45px;
+    }
+
+    .milestone-detail-wrapper-corp-2022 .info-card {
+        padding: 1.25rem;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .milestone-detail-wrapper-corp-2022 .info-text {
+        font-size: 0.95rem;
+        text-align: left;
+    }
+
+    .milestone-detail-wrapper-corp-2022 .stat-num {
+        font-size: 1.25rem;
+    }
+}

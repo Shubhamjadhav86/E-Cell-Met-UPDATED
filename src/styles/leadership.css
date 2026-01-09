@@ -195,107 +195,181 @@
 /* Mobile Leadership Layout Fix (Max Width 768px) */
 @media (max-width: 768px) {
     .leadership-panels {
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 1.5rem !important;
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 0.75rem !important;
         height: auto !important;
-        padding: 0 1rem !important;
-        justify-content: flex-start !important;
+        padding: 0 0.75rem !important;
+    }
+
+    /* Principal - Full width on first row */
+    .leadership-panel:nth-child(1) {
+        grid-column: 1 / 3 !important;
+    }
+
+    /* Trustee - Left on second row */
+    .leadership-panel:nth-child(2) {
+        grid-column: 1 !important;
+    }
+
+    /* External Mentor - Right on second row */
+    .leadership-panel:nth-child(3) {
+        grid-column: 2 !important;
     }
 
     .leadership-panel {
-        flex: 1 1 100% !important;
+        flex: none !important;
         width: 100% !important;
         max-width: 100% !important;
-        min-height: 220px !important;
+        height: 170px !important;
+        min-height: 170px !important;
         margin: 0 !important;
         border-radius: 12px !important;
-        background: #000 !important;
+        background: rgba(20, 20, 20, 0.9) !important;
         position: relative !important;
         overflow: hidden !important;
-        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3) !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+        border: 1px solid rgba(255, 255, 255, 0.08) !important;
     }
 
-    .leadership-panel:hover {
-        flex: none !important;
+    /* Principal card - larger height for tagline */
+    .leadership-panel:nth-child(1) {
+        height: 200px !important;
+        min-height: 200px !important;
     }
 
+    /* Circular Image - Left side, spans both rows */
     .panel-bg-image {
-        position: absolute !important;
-        top: 0 !important;
-        left: 0 !important;
-        width: 100% !important;
-        height: 100% !important;
-        border-radius: 6px !important;
+        position: relative !important;
+        grid-row: 1 / 3 !important;
+        grid-column: 1 !important;
+        width: 60px !important;
+        height: 60px !important;
+        border-radius: 50% !important;
         opacity: 1 !important;
-        inset: auto !important;
-        background-position: top center !important;
-        z-index: 0 !important;
+        transform: scale(1) !important;
+        background-position: center !important;
+        background-size: cover !important;
+        z-index: 1 !important;
+        transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        filter: brightness(1) !important;
+        flex-shrink: 0 !important;
+        border: 2px solid rgba(255, 255, 255, 0.1) !important;
+    }
+
+    /* Larger images for Trustee and External Mentor */
+    .leadership-panel:nth-child(2) .panel-bg-image,
+    .leadership-panel:nth-child(3) .panel-bg-image {
+        width: 80px !important;
+        height: 80px !important;
+    }
+
+    /* Principal image - slightly bigger */
+    .leadership-panel:nth-child(1) .panel-bg-image {
+        width: 70px !important;
+        height: 70px !important;
     }
 
     .panel-overlay {
         display: none !important;
     }
 
+    /* Content Wrapper - Grid layout for horizontal card */
     .panel-content {
-        position: absolute !important;
-        inset: 0 !important;
-        padding: 1.5rem !important;
-        justify-content: flex-end !important;
-        align-items: flex-start !important;
-        background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.4) 100%) !important;
+        position: relative !important;
+        display: grid !important;
+        grid-template-columns: auto 1fr !important;
+        grid-template-rows: auto 1fr !important;
+        gap: 0 0.5rem !important;
+        padding: 0.75rem !important;
+        width: 100% !important;
+        height: 100% !important;
+        align-items: start !important;
+        background: transparent !important;
         z-index: 2 !important;
     }
 
+    /* Label - Top right, visible always */
     .panel-label {
+        grid-column: 2 !important;
+        grid-row: 1 !important;
         display: inline-block !important;
-        font-size: 0.7rem !important;
+        font-size: 0.65rem !important;
         font-weight: 800 !important;
         color: white !important;
         background: var(--primary-color) !important;
         padding: 4px 10px !important;
-        margin: 0 0 8px 0 !important;
-        text-align: left !important;
-        letter-spacing: 0.05em !important;
-        text-transform: uppercase !important;
-        line-height: 1 !important;
-        border-radius: 4px !important;
-        box-shadow: 0 2px 6px rgba(255, 23, 68, 0.4) !important;
-        writing-mode: horizontal-tb !important;
-        transform: none !important;
-    }
-
-    .leader-full-name {
-        font-size: 1.25rem !important;
-        line-height: 1.3 !important;
         margin: 0 0 4px 0 !important;
+        border-radius: 4px !important;
+        align-self: start !important;
+        justify-self: start !important;
+        width: fit-content !important;
+        opacity: 1 !important;
+        transform: none !important;
+        transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        writing-mode: horizontal-tb !important;
+        text-orientation: initial !important;
+        letter-spacing: 0.08em !important;
+    }
+
+    /* Name - Visible by default */
+    .leader-full-name {
+        font-size: 0.9rem !important;
+        line-height: 1.2 !important;
+        margin: 0 0 2px 0 !important;
         text-align: left !important;
-        display: block !important;
         text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8) !important;
+        opacity: 1 !important;
+        transform: translateY(0) !important;
+        transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.1s !important;
+        font-weight: 700 !important;
+        color: white !important;
     }
 
+    /* Position - Hidden on mobile (redundant with badge) */
     .leader-position {
-        display: block !important;
-        font-size: 0.85rem !important;
-        color: rgba(255, 255, 255, 0.8) !important;
-        text-align: left !important;
-        margin-bottom: 0 !important;
-    }
-
-    .leader-description,
-    .quote-mark {
         display: none !important;
     }
 
+    /* Panel details - Bottom right, visible by default */
     .panel-details {
+        grid-column: 2 !important;
+        grid-row: 2 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 4px !important;
         opacity: 1 !important;
         transform: none !important;
-        display: block !important;
         padding: 0 !important;
         margin: 0 !important;
-        width: 100% !important;
-        position: static !important;
+        align-self: start !important;
+    }
+
+    /* Show tagline as headline only for Principal (first card) */
+    .leadership-panel:nth-child(1) .leader-tagline,
+    .leadership-panel:nth-child(1) .leader-description {
+        display: block !important;
+        font-size: 0.65rem !important;
+        color: rgba(255, 255, 255, 0.7) !important;
         text-align: left !important;
+        margin-top: 4px !important;
+        font-style: italic !important;
+        line-height: 1.3 !important;
+        opacity: 1 !important;
+    }
+
+    /* Hide taglines for Trustee and External Mentor */
+    .leadership-panel:nth-child(2) .leader-tagline,
+    .leadership-panel:nth-child(2) .leader-description,
+    .leadership-panel:nth-child(3) .leader-tagline,
+    .leadership-panel:nth-child(3) .leader-description {
+        display: none !important;
+    }
+
+    /* REVEALED STATE - Adds subtle lift on scroll */
+    .leadership-panel.card-revealed {
+        transform: translateY(-3px) !important;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35) !important;
     }
 }
 
@@ -317,12 +391,51 @@
     display: flex;
     align-items: flex-start;
     gap: 1.25rem;
-    padding: 1.75rem;
+    padding: 3rem 2rem;
     background: rgba(20, 20, 20, 0.9);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 16px;
     transition: all 0.3s ease;
+    min-height: 300px;
+    height: 100%;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
 }
+
+/* Shine Effect */
+.faculty-advisor-testimonial-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -150%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(120deg,
+            transparent 0%,
+            rgba(255, 255, 255, 0.05) 40%,
+            rgba(255, 255, 255, 0.2) 50%,
+            rgba(255, 255, 255, 0.05) 60%,
+            transparent 100%);
+    transform: skewX(-25deg);
+    animation: shine 6s infinite ease-in-out;
+    pointer-events: none;
+}
+
+@keyframes shine {
+    0% {
+        left: -150%;
+    }
+
+    20% {
+        left: 150%;
+    }
+
+    100% {
+        left: 150%;
+    }
+}
+
 
 .faculty-advisor-testimonial-card:hover {
     border-color: rgba(255, 215, 0, 0.3);
@@ -382,29 +495,104 @@
 }
 
 /* Mobile Responsive */
-@media (max-width: 900px) {
+@media (max-width: 768px) {
     .faculty-advisor-card-wrapper {
-        grid-template-columns: 1fr;
-        padding: 0 1rem;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 0.5rem !important;
+        padding: 0 0.5rem !important;
     }
-}
 
-@media (max-width: 640px) {
     .faculty-advisor-testimonial-card {
-        padding: 1.5rem;
-        gap: 1rem;
+        flex-direction: column !important;
+        height: 280px !important;
+        min-height: 0 !important;
+        padding: 0 !important;
+        position: relative !important;
+        border-radius: 12px !important;
+        overflow: hidden !important;
+        border: none !important;
+        /* Remove border, let shadow/bg handle depth */
+        background: #000 !important;
+        align-items: flex-start !important;
+        gap: 0 !important;
+    }
+
+    /* Transform Image Container to Background */
+    .faculty-advisor-image-container {
+        position: absolute !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        padding: 0 !important;
+        z-index: 0 !important;
+        flex: none !important;
     }
 
     .faculty-advisor-profile {
-        width: 70px;
-        height: 70px;
+        width: 100% !important;
+        height: 100% !important;
+        border-radius: 0 !important;
+        object-fit: cover !important;
+        border: none !important;
+        filter: brightness(0.8) !important;
+        transition: all 0.5s ease !important;
     }
 
+    /* Reveal State: Darken Image */
+    .faculty-advisor-testimonial-card.view-active .faculty-advisor-profile {
+        filter: brightness(0.5) !important;
+    }
+
+    /* Content Overlay */
+    .faculty-advisor-content {
+        position: absolute !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        z-index: 2 !important;
+        padding: 0.75rem !important;
+        background: transparent !important;
+        justify-content: flex-end !important;
+    }
+
+    /* Name - Visible by default */
     .faculty-advisor-name {
-        font-size: 1.25rem;
+        font-size: 1rem !important;
+        margin: 0 0 4px 0 !important;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8) !important;
+        line-height: 1.2 !important;
+        opacity: 1 !important;
+        transform: translateY(0) !important;
+        transition: all 0.5s ease !important;
+        font-weight: 700 !important;
+        color: white !important;
     }
 
-    .faculty-advisor-quote {
-        font-size: 0.875rem;
+    /* Designation - Visible by default */
+    .faculty-advisor-designation {
+        font-size: 0.65rem !important;
+        margin: 0 !important;
+        color: var(--primary-color) !important;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8) !important;
+        line-height: 1.2 !important;
+        opacity: 1 !important;
+        transform: translateY(0) !important;
+        transition: all 0.5s ease 0.1s !important;
+        font-weight: 600 !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.05em !important;
+    }
+
+    /* Hide Quote */
+    .faculty-advisor-quote,
+    .faculty-advisor-quote-wrapper {
+        display: none !important;
+    }
+
+    /* REVEAL ACTIVE STATE - Adds subtle image darkening effect */
+    .faculty-advisor-testimonial-card.view-active {
+        /* No colored border/shadow on mobile as per user request */
+        transform: none !important;
+        /* Prevent lifting */
     }
 }

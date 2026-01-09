@@ -1,9 +1,40 @@
 'use client'
 
-import React from 'react'
+import React, { useEffect } from 'react'
 import '../styles/leadership.css'
 
 export default function Leadership() {
+  useEffect(() => {
+    // Scroll-triggered reveal for mobile Leadership cards
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (window.innerWidth <= 768) { // Mobile only
+          if (entry.isIntersecting) {
+            entry.target.classList.add('card-revealed')
+          } else {
+            entry.target.classList.remove('card-revealed')
+          }
+        }
+      })
+    }, {
+      threshold: 0.75, // 75% visibility trigger
+      rootMargin: '0px'
+    })
+
+    // Attach to leadership and faculty cards
+    setTimeout(() => {
+      const leadershipCards = document.querySelectorAll('.leadership-panel')
+      const facultyCards = document.querySelectorAll('.faculty-advisor-testimonial-card')
+
+      leadershipCards.forEach(card => revealObserver.observe(card))
+      facultyCards.forEach(card => revealObserver.observe(card))
+    }, 200)
+
+    return () => {
+      revealObserver.disconnect()
+    }
+  }, [])
+
   return (
     <>
       {/* Leadership & Guidance Section - Split Panel Layout */}
@@ -40,7 +71,7 @@ export default function Leadership() {
           <div className="leadership-panel">
             <div
               className="panel-bg-image"
-              style={{ backgroundImage: "url('/assets/Shefhali mam.jpg')" }}
+              style={{ backgroundImage: "url('#')" }}
             ></div>
             <div className="panel-overlay"></div>
             <div className="panel-content">
@@ -93,7 +124,7 @@ export default function Leadership() {
                 <img src="/assets/nayansir.jpeg" alt="Prof. Nayan" className="faculty-advisor-profile" />
               </div>
               <div className="faculty-advisor-content">
-                <h3 className="faculty-advisor-name">Nayan Sir</h3>
+                <h3 className="faculty-advisor-name">Prof. Nayan Sir</h3>
                 <p className="faculty-advisor-designation">Faculty Advisor, MET Institute of Technology</p>
                 <p className="faculty-advisor-quote">Guiding students to explore new horizons, fostering a culture of innovation, and building a strong foundation for future leaders.</p>
               </div>

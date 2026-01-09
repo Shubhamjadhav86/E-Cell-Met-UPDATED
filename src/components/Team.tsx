@@ -201,7 +201,7 @@ const TEAM_2021 = [
 ];
 
 export default function Team() {
-  const [activeYear, setActiveYear] = useState<'seed' | 'elite' | 'legacy'>('seed')
+  const [activeYear, setActiveYear] = useState<'seed' | 'elite' | 'legacy'>('legacy')
   const [highlightStyle, setHighlightStyle] = useState<React.CSSProperties>({})
 
   // Refs for buttons to calculate highlight position
@@ -221,18 +221,41 @@ export default function Team() {
   useEffect(() => {
     // Initial and on activeYear change
     const timer = setTimeout(updateHighlight, 150)
-
     window.addEventListener('resize', updateHighlight)
+
+    // Scroll-triggered reveal for mobile cards (75% visibility threshold)
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (window.innerWidth <= 640) { // Only on mobile
+          if (entry.isIntersecting) {
+            entry.target.classList.add('card-revealed')
+          } else {
+            entry.target.classList.remove('card-revealed')
+          }
+        }
+      })
+    }, {
+      threshold: 0.75, // Trigger when 75% of card is visible
+      rootMargin: '0px'
+    })
+
+    // Attach observer to all cards after render
+    setTimeout(() => {
+      const cards = document.querySelectorAll('.leader-card')
+      cards.forEach(card => revealObserver.observe(card))
+    }, 200)
+
     return () => {
       clearTimeout(timer)
       window.removeEventListener('resize', updateHighlight)
+      revealObserver.disconnect()
     }
   }, [activeYear])
 
   const getTeamData = () => {
     switch (activeYear) {
-      case 'elite': return TEAM_2025;
-      case 'legacy': return TEAM_2021;
+      case 'elite': return TEAM_2021;
+      case 'legacy': return TEAM_2025;
       case 'seed': return TEAM_SEED;
       default: return TEAM_SEED;
     }

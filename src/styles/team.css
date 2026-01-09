@@ -11,48 +11,51 @@
     padding: 0 2rem;
 }
 
-/* Explicit Grid placement from CSS - keeping it for accuracy if indices match */
-/* Row 1: 2 cards centered */
-.core-team-grid .leader-card:nth-child(1) {
-    grid-column: 2 / 3;
-}
+/* Explicit Grid placement for Desktop Only */
+@media (min-width: 1025px) {
 
-.core-team-grid .leader-card:nth-child(2) {
-    grid-column: 3 / 4;
-}
+    /* Row 1: 2 cards centered */
+    .core-team-grid .leader-card:nth-child(1) {
+        grid-column: 2 / 3;
+    }
 
-/* Row 2: 4 cards */
-.core-team-grid .leader-card:nth-child(3) {
-    grid-column: 1 / 2;
-}
+    .core-team-grid .leader-card:nth-child(2) {
+        grid-column: 3 / 4;
+    }
 
-.core-team-grid .leader-card:nth-child(4) {
-    grid-column: 2 / 3;
-}
+    /* Row 2: 4 cards */
+    .core-team-grid .leader-card:nth-child(3) {
+        grid-column: 1 / 2;
+    }
 
-.core-team-grid .leader-card:nth-child(5) {
-    grid-column: 3 / 4;
-}
+    .core-team-grid .leader-card:nth-child(4) {
+        grid-column: 2 / 3;
+    }
 
-.core-team-grid .leader-card:nth-child(6) {
-    grid-column: 4 / 5;
-}
+    .core-team-grid .leader-card:nth-child(5) {
+        grid-column: 3 / 4;
+    }
 
-/* Row 3: 4 cards */
-.core-team-grid .leader-card:nth-child(7) {
-    grid-column: 1 / 2;
-}
+    .core-team-grid .leader-card:nth-child(6) {
+        grid-column: 4 / 5;
+    }
 
-.core-team-grid .leader-card:nth-child(8) {
-    grid-column: 2 / 3;
-}
+    /* Row 3: 4 cards (Default for 10-member teams) */
+    .core-team-grid .leader-card:nth-child(7) {
+        grid-column: 1 / 2;
+    }
 
-.core-team-grid .leader-card:nth-child(9) {
-    grid-column: 3 / 4;
-}
+    .core-team-grid .leader-card:nth-child(8) {
+        grid-column: 2 / 3;
+    }
 
-.core-team-grid .leader-card:nth-child(10) {
-    grid-column: 4 / 5;
+    .core-team-grid .leader-card:nth-child(9) {
+        grid-column: 3 / 4;
+    }
+
+    .core-team-grid .leader-card:nth-child(10) {
+        grid-column: 4 / 5;
+    }
 }
 
 .leader-card {
@@ -77,10 +80,6 @@
 }
 
 .leader-card:hover {
-    transform: translateY(-5px);
-    border-color: rgba(255, 23, 68, 0.5);
-    background: linear-gradient(145deg, rgba(255, 23, 68, 0.1), rgba(255, 255, 255, 0.03));
-    box-shadow: 0 10px 40px rgba(255, 23, 68, 0.2);
     z-index: 10;
 }
 
@@ -231,7 +230,8 @@
     background: transparent;
     border: none;
     color: var(--text-gray-400);
-    padding: 0.6rem 1.5rem;
+    padding: 0.65rem 1.8rem;
+    /* Compact desktop buttons */
     font-size: 0.95rem;
     font-weight: 500;
     cursor: pointer;
@@ -277,9 +277,116 @@
 
 @media (max-width: 640px) {
     .core-team-grid {
-        grid-template-columns: repeat(1, 1fr) !important;
-        /* Maybe 1 col on mobile or 2 small? CSS said 2 w/ !important */
-        gap: 1rem !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 0.5rem !important;
+        padding: 0 0.5rem !important;
+    }
+
+    .leader-card {
+        height: 280px !important;
+        min-height: 0 !important;
+        padding: 0.75rem !important;
+    }
+
+    /* Background Image - Hidden by default, reveals on scroll */
+    .leader-bg-img {
+        opacity: 0 !important;
+        transform: scale(1.1) !important;
+        filter: brightness(0.4) !important;
+        transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 0;
+    }
+
+    /* Circular Avatar - Visible by default */
+    .leader-avatar {
+        display: flex !important;
+        width: 7.5rem !important;
+        height: 7.5rem !important;
+        border: 3px solid var(--primary-color) !important;
+        transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        opacity: 1 !important;
+        transform: scale(1) !important;
+    }
+
+    /* Content wrapper - Centered for avatar */
+    .leader-content-wrapper {
+        justify-content: center !important;
+        padding-bottom: 0 !important;
+        align-items: center !important;
+    }
+
+    /* Text - Hidden by default */
+    .leader-info {
+        opacity: 0 !important;
+        transform: translateY(30px) !important;
+        transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        padding: 0 !important;
+    }
+
+    .leader-name {
+        font-size: 0.95rem !important;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+        margin-bottom: 0.1rem !important;
+    }
+
+    .leader-role {
+        font-size: 0.6rem !important;
+        color: var(--primary-color) !important;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+        margin-bottom: 0.5rem !important;
+    }
+
+    /* Contacts - Hidden by default, slide up on reveal */
+    .leader-contacts {
+        opacity: 0 !important;
+        transform: translateY(40px) !important;
+        height: 0 !important;
+        overflow: hidden !important;
+        margin-top: 0 !important;
+        gap: 0.5rem !important;
+        transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.1s;
+    }
+
+    .contact-icon {
+        width: 1.75rem !important;
+        height: 1.75rem !important;
+        background: rgba(255, 255, 255, 0.2) !important;
+    }
+
+    /* REVEALED STATE - Triggered when card is 75% in viewport */
+    .leader-card.card-revealed {
+        transform: translateY(-8px) !important;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4) !important;
+    }
+
+    .leader-card.card-revealed .leader-bg-img {
+        opacity: 1 !important;
+        transform: scale(1) !important;
+        filter: brightness(0.5) !important;
+    }
+
+    .leader-card.card-revealed .leader-avatar {
+        opacity: 0 !important;
+        transform: scale(0.7) translateY(-30px) !important;
+        margin-bottom: -7.5rem !important;
+    }
+
+    .leader-card.card-revealed .leader-content-wrapper {
+        justify-content: flex-end !important;
+        padding-bottom: 0.75rem !important;
+    }
+
+    .leader-card.card-revealed .leader-info {
+        opacity: 1 !important;
+        transform: translateY(0) !important;
+    }
+
+    .leader-card.card-revealed .leader-contacts {
+        opacity: 1 !important;
+        transform: translateY(0) !important;
+        height: auto !important;
+        overflow: visible !important;
+        margin-top: 0.5rem !important;
     }
 
     .segmented-control {
@@ -291,5 +398,19 @@
         flex: 1;
         padding: 0.6rem 0.5rem;
         font-size: 0.85rem;
+    }
+}
+
+/* Fix for Team Elite & Seed (8 Members) Layout - Center last 2 items */
+@media (min-width: 1025px) {
+
+    .core-team-grid.team-2023 .leader-card:nth-child(7),
+    .core-team-grid.team-seed .leader-card:nth-child(7) {
+        grid-column: 2 / 3;
+    }
+
+    .core-team-grid.team-2023 .leader-card:nth-child(8),
+    .core-team-grid.team-seed .leader-card:nth-child(8) {
+        grid-column: 3 / 4;
     }
 }
