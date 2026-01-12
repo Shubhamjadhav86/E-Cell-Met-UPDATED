@@ -4,6 +4,7 @@ import React, { useEffect, useRef } from 'react'
 
 export default function NetworkAnimation() {
     const canvasRef = useRef<HTMLCanvasElement>(null)
+    const mouseRef = useRef({ x: -1000, y: -1000 })
 
     useEffect(() => {
         const canvas = canvasRef.current
@@ -16,8 +17,10 @@ export default function NetworkAnimation() {
         let height = canvas.height = canvas.offsetHeight
 
         // Node configuration
-        const nodeCount = 30
-        const connectionDistance = 100
+        const isMobile = width < 768
+        const nodeCount = isMobile ? 50 : 100
+        const connectionDistance = isMobile ? 140 : 200 // Increased significantly to keep connected
+        const mouseDistance = 180
         const nodes: { x: number; y: number; vx: number; vy: number; radius: number }[] = []
 
         // Initialize nodes
@@ -25,9 +28,9 @@ export default function NetworkAnimation() {
             nodes.push({
                 x: Math.random() * width,
                 y: Math.random() * height,
-                vx: (Math.random() - 0.5) * 0.5, // Slow movement
-                vy: (Math.random() - 0.5) * 0.5,
-                radius: Math.random() * 2 + 1
+                vx: (Math.random() - 0.5) * 0.8,
+                vy: (Math.random() - 0.5) * 0.8,
+                radius: Math.random() * 2.5 + 1.5
             })
         }
 
@@ -49,10 +52,10 @@ export default function NetworkAnimation() {
                 // Draw node
                 ctx.beginPath()
                 ctx.arc(node.x, node.y, node.radius, 0, Math.PI * 2)
-                ctx.fillStyle = '#ff1744' // Primary red
+                ctx.fillStyle = '#ff1744'
                 ctx.fill()
 
-                // Draw connections
+                // Draw connections between nodes
                 for (let j = i + 1; j < nodes.length; j++) {
                     const otherNode = nodes[j]
                     const dx = node.x - otherNode.x
@@ -63,11 +66,26 @@ export default function NetworkAnimation() {
                         ctx.beginPath()
                         ctx.moveTo(node.x, node.y)
                         ctx.lineTo(otherNode.x, otherNode.y)
-                        // Opacity based on distance
                         const alpha = 1 - (distance / connectionDistance)
-                        ctx.strokeStyle = `rgba(255, 23, 68, ${alpha * 0.4})`
+                        ctx.strokeStyle = `rgba(255, 23, 68, ${alpha * 0.8})` // Increased opacity
+                        ctx.lineWidth = 1.5 // Thicker lines
                         ctx.stroke()
                     }
+                }
+
+                // Draw connection to mouse
+                const dx = node.x - mouseRef.current.x
+                const dy = node.y - mouseRef.current.y
+                const distance = Math.sqrt(dx * dx + dy * dy)
+
+                if (distance < mouseDistance) {
+                    ctx.beginPath()
+                    ctx.moveTo(node.x, node.y)
+                    ctx.lineTo(mouseRef.current.x, mouseRef.current.y)
+                    const alpha = 1 - (distance / mouseDistance)
+                    ctx.strokeStyle = `rgba(255, 23, 68, ${alpha * 0.8})` // Stronger mouse connection
+                    ctx.lineWidth = 1.5
+                    ctx.stroke()
                 }
             })
 
@@ -82,11 +100,28 @@ export default function NetworkAnimation() {
             height = canvas.height = canvas.offsetHeight
         }
 
+        const handleMouseMove = (e: MouseEvent) => {
+            if (!canvas) return
+            const rect = canvas.getBoundingClientRect()
+            mouseRef.current = {
+                x: e.clientX - rect.left,
+                y: e.clientY - rect.top
+            }
+        }
+
+        const handleMouseLeave = () => {
+            mouseRef.current = { x: -1000, y: -1000 }
+        }
+
         window.addEventListener('resize', handleResize)
+        canvas.addEventListener('mousemove', handleMouseMove)
+        canvas.addEventListener('mouseleave', handleMouseLeave)
 
         return () => {
             cancelAnimationFrame(animationFrameId)
             window.removeEventListener('resize', handleResize)
+            canvas.removeEventListener('mousemove', handleMouseMove)
+            canvas.removeEventListener('mouseleave', handleMouseLeave)
         }
     }, [])
 
@@ -94,7 +129,7 @@ export default function NetworkAnimation() {
         <canvas
             ref={canvasRef}
             style={{ width: '100%', height: '100%' }}
-            className="opacity-80"
+            className="opacity-90"
         />
     )
 }

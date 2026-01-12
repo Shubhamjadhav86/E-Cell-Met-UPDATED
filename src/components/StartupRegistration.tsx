@@ -1,98 +1,344 @@
 'use client'
 
-import React from 'react'
+import React, { useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
 import '../styles/startup-registration.css'
 
 export default function StartupRegistration() {
+  const [isSwapped, setIsSwapped] = useState(false)
+  const [isSubmitted, setIsSubmitted] = useState(false)
+  const [isDesktop, setIsDesktop] = useState(true)
+
+  const [formData, setFormData] = useState({
+    startup: '',
+    name: '',
+    email: '',
+    phone: '',
+    stage: '',
+    domain: '',
+    website: '',
+    pitch: ''
+  })
+
+  React.useEffect(() => {
+    const handleResize = () => {
+      const desktop = window.innerWidth > 768
+      setIsDesktop(desktop)
+      if (!desktop) setIsSwapped(false)
+    }
+    handleResize()
+    window.addEventListener('resize', handleResize)
+    return () => window.removeEventListener('resize', handleResize)
+  }, [])
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+    const { id, value } = e.target
+    // Normalize ID for mobile (removing -m suffix)
+    const fieldName = id.replace('-m', '')
+    setFormData(prev => ({ ...prev, [fieldName]: value }))
+  }
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    // Handle form submission logic here
-    console.log('Form submitted')
+
+    // BACKEND INTEGRATION POINT
+    console.log('Submitting Form Data:', formData)
+
+    setIsSubmitted(true)
+
+    // Auto-reset success message after 2 seconds
+    setTimeout(() => {
+      setIsSubmitted(false)
+    }, 2000)
+
+    // Only swap on desktop if not already swapped
+    if (isDesktop && !isSwapped) {
+      setTimeout(() => toggleSwap(), 100)
+    }
+  }
+
+  const toggleSwap = () => setIsSwapped(!isSwapped)
+
+  // Animation variants for the Anti-Gravity Swap
+  const panelVariants = {
+    initial: {
+      x: 0,
+      y: 0,
+      scale: 1,
+      zIndex: 1
+    },
+    swappedLeft: isDesktop ? {
+      x: 'calc(100% + 1.5rem)',
+      y: [0, -40, -40, 0],
+      scale: [1, 1.05, 1.05, 1],
+      zIndex: [1, 10, 10, 1],
+      transition: {
+        duration: 0.8,
+        ease: [0.4, 0, 0.2, 1],
+        times: [0, 0.2, 0.8, 1]
+      }
+    } : { x: 0, transition: { duration: 0 } },
+    swappedRight: isDesktop ? {
+      x: 'calc(-100% - 1.5rem)',
+      y: [0, -30, -30, 0],
+      scale: [1, 1.03, 1.03, 1],
+      zIndex: [1, 5, 5, 1],
+      transition: {
+        duration: 0.8,
+        ease: [0.4, 0, 0.2, 1],
+        times: [0, 0.2, 0.8, 1]
+      }
+    } : { x: 0, transition: { duration: 0 } }
   }
 
   return (
-    <section id="startup-registration" className="contact-section">
-      <div className="container relative">
-        <div className="flex flex-col md:flex-row gap-12 items-start">
+    <section className="contact-section" id="startup-registration">
+      <div className="container mx-auto px-4">
+        {isDesktop ? (
+          /* DESKTOP PREMIUM SWAP LAYOUT */
+          <div className="form-card-wrapper">
+            <div className="form-card-split">
+              {/* LEFT PANEL - INFO FIELDS */}
+              <motion.div
+                className="form-panel info-panel"
+                initial="initial"
+                animate={isSwapped ? "swappedLeft" : "initial"}
+                variants={panelVariants}
+              >
+                <div className="panel-content">
+                  <div className="panel-badge">Registration Details</div>
+                  <form className="contact-form" onSubmit={handleSubmit}>
+                    <div className="form-row">
+                      <div className="form-group">
+                        <label htmlFor="startup">Startup Name</label>
+                        <input type="text" id="startup" className="input-field" placeholder="Enter name" value={formData.startup} onChange={handleInputChange} required />
+                      </div>
+                      <div className="form-group">
+                        <label htmlFor="name">Founder Name</label>
+                        <input type="text" id="name" className="input-field" placeholder="Your name" value={formData.name} onChange={handleInputChange} required />
+                      </div>
+                    </div>
 
-          {/* Left Content */}
-          <div className="w-full md:w-1/2 relative z-10">
-            <div className="startup-registration-header">
-              <h2 className="startup-registration-title">Register Your <span className="text-primary">Startup</span></h2>
-              <div className="startup-registration-underline"></div>
+                    <div className="form-row">
+                      <div className="form-group">
+                        <label htmlFor="email">Email Address</label>
+                        <input type="email" id="email" className="input-field" placeholder="startup@example.com" value={formData.email} onChange={handleInputChange} required />
+                      </div>
+                      <div className="form-group">
+                        <label htmlFor="phone">Phone Number</label>
+                        <input type="tel" id="phone" className="input-field" placeholder="+91 XXXXX XXXXX" value={formData.phone} onChange={handleInputChange} required />
+                      </div>
+                    </div>
+
+                    <div className="form-row">
+                      <div className="form-group">
+                        <label htmlFor="stage">Startup Stage</label>
+                        <select id="stage" className="input-field" value={formData.stage} onChange={handleInputChange} required>
+                          <option value="" disabled>Select stage</option>
+                          <option value="ideation">Ideation</option>
+                          <option value="mvp">MVP</option>
+                          <option value="early_traction">Early Traction</option>
+                          <option value="growth">Growth</option>
+                        </select>
+                      </div>
+                      <div className="form-group">
+                        <label htmlFor="domain">Domain / Industry</label>
+                        <select id="domain" className="input-field" value={formData.domain} onChange={handleInputChange} required>
+                          <option value="" disabled>Select domain</option>
+                          <option value="fintech">Fintech</option>
+                          <option value="saas">SaaS / AI</option>
+                          <option value="other">Other</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div className="form-row">
+                      <div className="form-group">
+                        <label htmlFor="website">Website (Optional)</label>
+                        <input type="url" id="website" className="input-field" placeholder="URL" value={formData.website} onChange={handleInputChange} />
+                      </div>
+                      <div className="form-group">
+                        <label htmlFor="images">Images (Max 10)</label>
+                        <div className="file-upload-wrapper">
+                          <input type="file" id="images" className="file-input" multiple accept="image/*" />
+                          <label htmlFor="images" className="file-label">
+                            <div className="upload-icon">
+                              <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                              </svg>
+                            </div>
+                            <div className="upload-text">
+                              <span className="upload-main">Upload Images</span>
+                            </div>
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="form-group">
+                      <label htmlFor="pitch">Description</label>
+                      <textarea id="pitch" className="input-field textarea-field" placeholder="Describe your startup..." value={formData.pitch} onChange={handleInputChange} required></textarea>
+                    </div>
+                  </form>
+                </div>
+              </motion.div>
+
+              {/* RIGHT PANEL - ACTIONS & HEADER */}
+              <motion.div
+                className="form-panel action-panel"
+                initial="initial"
+                animate={isSwapped ? "swappedRight" : "initial"}
+                variants={panelVariants}
+              >
+                <div className="panel-content text-center">
+                  <div className="startup-registration-header">
+                    <span className="badge-futuristic">E-CELL VENTURES</span>
+                    <h2 className="startup-registration-title">
+                      Register Your <span className="gradient-text">Startup</span>
+                    </h2>
+                    <div className="startup-registration-underline"></div>
+                    <p className="startup-registration-subtitle">
+                      Join Mumbai's most vibrant entrepreneurship ecosystem. Get mentored, funded, and connected.
+                    </p>
+                  </div>
+
+                  <div className="form-actions-vertical">
+                    <AnimatePresence mode="wait">
+                      {isSubmitted ? (
+                        <motion.div
+                          className="success-message"
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -10 }}
+                        >
+                          <div className="success-icon">
+                            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                          </div>
+                          <span className="success-text">Startup Registered Successfully!</span>
+                        </motion.div>
+                      ) : (
+                        <motion.button
+                          key="submit-btn"
+                          type="submit"
+                          className="btn-submit"
+                          onClick={handleSubmit}
+                          whileHover={{ scale: 1.02 }}
+                          whileTap={{ scale: 0.98 }}
+                        >
+                          Register Startup
+                          <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </motion.button>
+                      )}
+                    </AnimatePresence>
+
+                    <button type="button" className="btn-secondary" onClick={toggleSwap}>
+                      {isSwapped ? "View Form" : "View Startups"}
+                    </button>
+                  </div>
+
+                  <div className="micro-stats">
+                    <div className="micro-stat">
+                      <span className="stat-val">50+</span>
+                      <span className="stat-lab">Startups</span>
+                    </div>
+                    <div className="micro-stat">
+                      <span className="stat-val">₹2Cr+</span>
+                      <span className="stat-lab">Funding</span>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            </div>
+          </div>
+        ) : (
+          /* MOBILE SIMPLE DOCUMENT FLOW LAYOUT */
+          <div className="mobile-startup-container">
+            {/* 1. HEADING AT TOP */}
+            <div className="mobile-header">
+              <span className="badge-futuristic">E-CELL VENTURES</span>
+              <h2 className="startup-registration-title">Register Your Startup</h2>
               <p className="startup-registration-subtitle">
-                Turn your vision into reality. Join our incubation program and get access to mentorship, funding, and resources.
+                Join Mumbai's most vibrant entrepreneurship ecosystem. Get mentored, funded, and connected.
               </p>
             </div>
 
-            {/* Feature Benefits */}
-            <div className="features-list">
-              <div className="feature-item">
-                <span className="feature-icon">
-                  <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
-                </span>
-                <span className="feature-text">Expert Mentorship & Guidance</span>
-              </div>
-              <div className="feature-item">
-                <span className="feature-icon">
-                  <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                </span>
-                <span className="feature-text">Funding Opportunities</span>
-              </div>
-              <div className="feature-item">
-                <span className="feature-icon">
-                  <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
-                </span>
-                <span className="feature-text">Networking & Community Access</span>
-              </div>
-              <div className="feature-item">
-                <span className="feature-icon">
-                  <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
-                </span>
-                <span className="feature-text">Co-working Space & Resources</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Form */}
-          <div className="w-full md:w-1/2">
-            <div className="form-card">
+            {/* 2. FORM DIRECTLY BELOW */}
+            <div className="mobile-form-box">
               <form className="contact-form" onSubmit={handleSubmit}>
-                <div className="form-row">
-                  <div className="form-group">
-                    <label htmlFor="name">Full Name</label>
-                    <input type="text" id="name" className="input-field" placeholder="John Doe" required />
-                  </div>
-                  <div className="form-group">
-                    <label htmlFor="phone">Phone Number</label>
-                    <input type="tel" id="phone" className="input-field" placeholder="+91 98765 43210" required />
-                  </div>
-                </div>
-
                 <div className="form-group">
-                  <label htmlFor="email">Email Address</label>
-                  <input type="email" id="email" className="input-field" placeholder="john@example.com" required />
+                  <label htmlFor="startup-m">Startup Name</label>
+                  <input type="text" id="startup-m" className="input-field" placeholder="Enter name" value={formData.startup} onChange={handleInputChange} required />
                 </div>
-
                 <div className="form-group">
-                  <label htmlFor="startup">Startup Name</label>
-                  <input type="text" id="startup" className="input-field" placeholder="Your Startup Name" required />
+                  <label htmlFor="name-m">Founder Name</label>
+                  <input type="text" id="name-m" className="input-field" placeholder="Your name" value={formData.name} onChange={handleInputChange} required />
                 </div>
-
                 <div className="form-group">
-                  <label htmlFor="pitch">Elevator Pitch</label>
-                  <textarea id="pitch" className="input-field textarea-field" placeholder="Describe your startup idea in a few sentences..." required></textarea>
+                  <label htmlFor="email-m">Email Address</label>
+                  <input type="email" id="email-m" className="input-field" placeholder="startup@example.com" value={formData.email} onChange={handleInputChange} required />
+                </div>
+                <div className="form-group">
+                  <label htmlFor="phone-m">Phone Number</label>
+                  <input type="tel" id="phone-m" className="input-field" placeholder="+91 XXXXX XXXXX" value={formData.phone} onChange={handleInputChange} required />
+                </div>
+                <div className="form-group">
+                  <label htmlFor="stage-m">Startup Stage</label>
+                  <select id="stage-m" className="input-field" value={formData.stage} onChange={handleInputChange} required>
+                    <option value="" disabled>Select stage</option>
+                    <option value="ideation">Ideation</option>
+                    <option value="mvp">MVP</option>
+                    <option value="early_traction">Early Traction</option>
+                    <option value="growth">Growth</option>
+                  </select>
+                </div>
+                <div className="form-group">
+                  <label htmlFor="domain-m">Domain / Industry</label>
+                  <select id="domain-m" className="input-field" value={formData.domain} onChange={handleInputChange} required>
+                    <option value="" disabled>Select domain</option>
+                    <option value="fintech">Fintech</option>
+                    <option value="saas">SaaS / AI</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+                <div className="form-group">
+                  <label htmlFor="pitch-m">Description</label>
+                  <textarea id="pitch-m" className="input-field textarea-field" placeholder="Describe your startup..." value={formData.pitch} onChange={handleInputChange} required></textarea>
                 </div>
 
-                <button type="submit" className="btn-submit">
-                  Submit Application
-                  <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-                </button>
+                {/* 3. SUCCESS MESSAGE & BUTTONS AT END */}
+                <div className="mobile-actions">
+                  <AnimatePresence mode="wait">
+                    {isSubmitted && (
+                      <motion.div
+                        className="success-message"
+                        initial={{ opacity: 0, scale: 0.95 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0 }}
+                      >
+                        <div className="success-icon">
+                          <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7"></path>
+                          </svg>
+                        </div>
+                        <span className="success-text">Registered Successfully!</span>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+
+                  <button type="submit" className="btn-submit btn-submit-mobile">
+                    Register Startup
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                  </button>
+                  <button type="button" className="btn-secondary btn-view-mobile" onClick={toggleSwap}>
+                    View Startups
+                  </button>
+                </div>
               </form>
             </div>
           </div>
-
-        </div>
+        )}
       </div>
     </section>
   )

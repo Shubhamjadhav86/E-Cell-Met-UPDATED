@@ -1,0 +1,429 @@
+.teamSection {
+    background: linear-gradient(to bottom, #0a0a0a 0%, #0f0f0f 100%);
+    min-height: 100vh;
+    padding: 8rem 2rem 4rem;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Page Header */
+.pageHeader {
+    text-align: center;
+    margin-bottom: 5rem;
+    position: relative;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.5rem 1.25rem;
+    background: rgba(255, 23, 68, 0.1);
+    border: 1px solid rgba(255, 23, 68, 0.3);
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--primary-color, #FF1744);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+}
+
+.pageTitle {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: white;
+    margin: 0 0 1rem;
+    line-height: 1.2;
+}
+
+.titleHighlight {
+    background: linear-gradient(135deg, var(--primary-color, #FF1744) 0%, #ff6b6b 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.pageSubtitle {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin: 0 auto 2rem;
+    max-width: 600px;
+    line-height: 1.6;
+}
+
+/* Modern Tab Control */
+.segmentControl {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 3rem;
+    background: transparent;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    gap: 0;
+    padding: 0;
+}
+
+.segmentButton {
+    padding: 1rem 2rem;
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 0;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    position: relative;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+}
+
+.segmentButton:hover {
+    color: rgba(255, 255, 255, 0.8);
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.segmentButtonActive {
+    color: var(--primary-color, #FF1744);
+    border-bottom-color: var(--primary-color, #FF1744);
+    background: transparent;
+    box-shadow: none;
+}
+
+.segmentButtonActive:hover {
+    color: var(--primary-color, #FF1744);
+    background: rgba(255, 23, 68, 0.05);
+}
+
+/* Team Groups */
+.teamGroup {
+    margin-bottom: 4rem;
+}
+
+.teamHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.teamHeading {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: white;
+    margin: 0;
+}
+
+.teamCount {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.5);
+    font-weight: 500;
+}
+
+.divider {
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--primary-color, #FF1744) 0%, transparent 100%);
+    margin-bottom: 2rem;
+}
+
+/* Department Headers */
+.departmentHeader {
+    margin-top: 4rem;
+    margin-bottom: 1rem;
+    padding: 1rem 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px 12px 0 0;
+    background: rgba(255, 255, 255, 0.02);
+    border-bottom: none;
+}
+
+.departmentHeader:first-child {
+    margin-top: 0;
+}
+
+/* Department Section Box */
+.departmentSection {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    background: rgba(255, 255, 255, 0.01);
+}
+
+.departmentSection:hover {
+    border-color: rgba(255, 23, 68, 0.3);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+    transform: translateY(-4px);
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.departmentTitle {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+    margin: 0;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    background: linear-gradient(135deg, var(--primary-color, #FF1744) 0%, #ff6b6b 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Members List */
+.membersList {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+/* Grid Container for Team Sections */
+.teamsGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+@media (max-width: 1024px) {
+    .teamsGrid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.memberRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 1rem;
+    transition: all 0.2s ease;
+}
+
+.memberRow:hover {
+    background: rgba(255, 255, 255, 0.04);
+    padding-left: 1.25rem;
+    /* Subtle text slide effect */
+}
+
+.memberRowLead {
+    background: rgba(255, 23, 68, 0.03);
+    border-left: 3px solid var(--primary-color, #FF1744);
+    padding-left: 1.5rem;
+}
+
+.memberRowLead:hover {
+    background: rgba(255, 23, 68, 0.05);
+}
+
+.memberRowLead .memberName {
+    color: #ffd700;
+    /* Yellow for Leads */
+}
+
+/* President Styling - Simple highlight */
+.memberRowPresident {
+    background: rgba(255, 23, 68, 0.06);
+    border-left: 4px solid var(--primary-color, #FF1744);
+    padding-left: 1.5rem;
+}
+
+.memberRowPresident:hover {
+    background: rgba(255, 23, 68, 0.08);
+}
+
+.memberRowPresident .memberName {
+    font-weight: 700;
+}
+
+/* Vice President Styling - Simple highlight */
+.memberRowVP {
+    background: rgba(255, 23, 68, 0.05);
+    border-left: 4px solid rgba(255, 23, 68, 0.8);
+    padding-left: 1.5rem;
+}
+
+.memberRowVP:hover {
+    background: rgba(255, 23, 68, 0.07);
+}
+
+.memberRowVP .memberName {
+    font-weight: 700;
+}
+
+.memberName {
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.85);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.leadBadge {
+    color: var(--primary-color, #FF1744);
+    font-size: 1.2rem;
+}
+
+.memberInfo {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.memberRole {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.6);
+    min-width: 150px;
+    text-align: right;
+}
+
+.memberIcons {
+    display: flex;
+    gap: 1.25rem;
+}
+
+.iconLink {
+    color: rgba(255, 255, 255, 0.4);
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+}
+
+.iconLink:hover {
+    color: var(--primary-color, #FF1744);
+    transform: translateY(-2px) scale(1.1) rotate(12deg);
+    filter: drop-shadow(0 0 8px rgba(255, 23, 68, 0.4));
+}
+
+/* View More Button */
+.viewMoreButton {
+    margin: 1rem 1rem 1rem 1.5rem;
+    padding: 0.5rem 1rem;
+    background: transparent;
+    border: 1px solid var(--primary-color, #FF1744);
+    border-radius: 6px;
+    color: var(--primary-color, #FF1744);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    width: auto;
+    display: inline-block;
+}
+
+.viewMoreButton:hover {
+    background: rgba(255, 23, 68, 0.1);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 23, 68, 0.15);
+}
+
+/* Scroll Animations */
+/* Scroll Animations */
+.scrollReveal {
+    opacity: 0;
+    transform: perspective(1000px) rotateX(20deg) translateY(50px) scale(0.9);
+    transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition-delay: 0s;
+}
+
+.scrollRevealVisible {
+    opacity: 1;
+    transform: perspective(1000px) rotateX(0deg) translateY(0) scale(1);
+    transition-delay: 0s;
+    /* Requested delay */
+}
+
+/* Responsive Animations */
+@media (max-width: 1024px) {
+    /* Mobile adjustments if needed, currently same as desktop */
+}
+
+@media (max-width: 768px) {
+    .teamSection {
+        padding: 3rem 1rem;
+    }
+
+    .pageHeader {
+        margin-bottom: 3rem;
+    }
+
+
+    .pageTitle {
+        font-size: 2.5rem;
+    }
+
+    .pageSubtitle {
+        font-size: 1rem;
+    }
+
+    /* Mobile Tab Control */
+    .segmentControl {
+        flex-wrap: wrap;
+        width: 100%;
+        max-width: 100%;
+        justify-content: space-around;
+    }
+
+    .segmentButton {
+        flex: 1;
+        min-width: 0;
+        padding: 0.875rem 0.75rem;
+        font-size: 0.85rem;
+    }
+
+    .teamHeading {
+        font-size: 1.5rem;
+    }
+
+    .memberRow {
+        flex-direction: row;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 1rem 0.5rem;
+    }
+
+    .memberName {
+        font-size: 1rem;
+    }
+
+    .memberInfo {
+        width: auto;
+        justify-content: flex-end;
+        gap: 0.75rem;
+    }
+
+    .memberRole {
+        min-width: auto;
+        text-align: right;
+        font-size: 0.85rem;
+        display: none;
+        /* Hide role on mobile to save space if needed, or keep check */
+    }
+
+    .departmentHeader {
+        margin-top: 2rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .departmentTitle {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .teamSection {
+        padding: 6rem 1rem 3rem;
+    }
+
+    .pageTitle {
+        font-size: 2.5rem;
+        margin-top: 1rem;
+    }
+}

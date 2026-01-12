@@ -99,5 +99,26 @@ export const MILESTONES = [
             "https://picsum.photos/seed/2023-3/800/600",
             "https://picsum.photos/seed/2023-4/800/600"
         ]
+    },
+    {
+        id: 'sustainability-drive-2024',
+        year: '2024',
+        title: 'Sustainability Drive',
+        description: 'Launching clean-tech initiatives.',
+        images: ["https://picsum.photos/seed/future1/800/600"]
+    },
+    {
+        id: 'unicorn-pipeline-2025',
+        year: '2025',
+        title: 'Unicorn Pipeline',
+        description: 'Nurturing student-led unicorns.',
+        images: ["https://picsum.photos/seed/future2/800/600"]
+    },
+    {
+        id: 'state-honors-2026',
+        year: '2026',
+        title: 'State Honors',
+        description: 'Best E-Cell in the state.',
+        images: ["https://picsum.photos/seed/future3/800/600"]
     }
 ]

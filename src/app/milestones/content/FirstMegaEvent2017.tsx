@@ -20,7 +20,7 @@ export default function FirstMegaEvent2017({ milestone }: Props) {
 
             <div className="container relative z-10 pb-20">
                 <div className="mb-10 pt-4">
-                    <Link href="/" className="back-link">
+                    <Link href="/#milestones" className="back-link">
                         <span>←</span> Back to Timeline
                     </Link>
                 </div>

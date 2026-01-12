@@ -1,0 +1,256 @@
+/* ========================================
+   TEAM BUTTON - Premium Gradient Button
+   Below Core Team Grid
+   ======================================== */
+
+/* Button Container - Centers the button */
+.team-button-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 3rem auto 0;
+    max-width: 1200px;
+    padding: 0 2rem;
+}
+
+/* Hide on Desktop (PC) as requested */
+@media (min-width: 1024px) {
+    .team-button-container {
+        display: none !important;
+    }
+}
+
+/* Main Button Styles */
+.view-all-team-btn {
+    /* Layout */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+
+    /* Sizing */
+    padding: 1rem 2.5rem;
+
+    /* Typography */
+    font-size: 1rem;
+    font-weight: 700;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+
+    /* Background - Red to Dark Red Gradient */
+    background: linear-gradient(135deg, #FF1744 0%, #C62828 100%);
+
+    /* Border */
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50px;
+
+    /* Shadow */
+    box-shadow: 0 4px 15px rgba(255, 23, 68, 0.3);
+
+    /* Interaction */
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Remove default button styles */
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+
+    /* Position for pseudo-element */
+    position: relative;
+    overflow: hidden;
+}
+
+/* Button Text */
+.btn-text {
+    position: relative;
+    z-index: 2;
+}
+
+/* Arrow Icon */
+.btn-arrow {
+    position: relative;
+    z-index: 2;
+    transition: transform 0.3s ease;
+}
+
+/* Shine Effect on Button */
+.view-all-team-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg,
+            transparent 0%,
+            rgba(255, 255, 255, 0.2) 50%,
+            transparent 100%);
+    transition: left 0.5s ease;
+    z-index: 1;
+}
+
+/* ========================================
+   HOVER EFFECTS
+   ======================================== */
+
+.view-all-team-btn:hover {
+    /* Lift up */
+    transform: translateY(-4px);
+
+    /* Enhanced shadow on hover */
+    box-shadow: 0 8px 25px rgba(255, 23, 68, 0.5);
+
+    /* Brighter border */
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Arrow slides right on hover */
+.view-all-team-btn:hover .btn-arrow {
+    transform: translateX(4px);
+}
+
+/* Shine animation on hover */
+.view-all-team-btn:hover::before {
+    left: 100%;
+}
+
+/* Active/Click state */
+.view-all-team-btn:active {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(255, 23, 68, 0.4);
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+/* Tablet - Medium Size (768px and below) */
+@media (max-width: 768px) {
+    .team-button-container {
+        margin: 2.5rem auto 0;
+        padding: 0 1.5rem;
+    }
+
+    .view-all-team-btn {
+        padding: 0.9rem 2rem;
+        font-size: 0.9rem;
+        gap: 0.6rem;
+    }
+
+    .btn-arrow {
+        width: 18px;
+        height: 18px;
+    }
+}
+
+/* Mobile - Small Size (480px and below) */
+@media (max-width: 480px) {
+    .team-button-container {
+        margin: 2rem auto 0;
+        padding: 0 1rem;
+    }
+
+    .view-all-team-btn {
+        padding: 0.85rem 1.5rem;
+        font-size: 0.85rem;
+        gap: 0.5rem;
+
+        /* Full width on very small screens */
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .btn-arrow {
+        width: 16px;
+        height: 16px;
+    }
+}
+
+/* ========================================
+   ALTERNATIVE COLOR THEMES
+   (Commented out - Uncomment to use)
+   ======================================== */
+
+/* Blue Theme */
+/*
+.view-all-team-btn {
+    background: linear-gradient(135deg, #2196F3 0%, #1565C0 100%);
+    box-shadow: 0 4px 15px rgba(33, 150, 243, 0.3);
+}
+.view-all-team-btn:hover {
+    box-shadow: 0 8px 25px rgba(33, 150, 243, 0.5);
+}
+*/
+
+/* Green Theme */
+/*
+.view-all-team-btn {
+    background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+}
+.view-all-team-btn:hover {
+    box-shadow: 0 8px 25px rgba(76, 175, 80, 0.5);
+}
+*/
+
+/* Purple Theme */
+/*
+.view-all-team-btn {
+    background: linear-gradient(135deg, #9C27B0 0%, #6A1B9A 100%);
+    box-shadow: 0 4px 15px rgba(156, 39, 176, 0.3);
+}
+.view-all-team-btn:hover {
+    box-shadow: 0 8px 25px rgba(156, 39, 176, 0.5);
+}
+*/
+
+/* Orange Theme */
+/*
+.view-all-team-btn {
+    background: linear-gradient(135deg, #FF9800 0%, #E65100 100%);
+    box-shadow: 0 4px 15px rgba(255, 152, 0, 0.3);
+}
+.view-all-team-btn:hover {
+    box-shadow: 0 8px 25px rgba(255, 152, 0, 0.5);
+}
+*/
+
+/* ========================================
+   CUSTOMIZATION GUIDE
+   ======================================== */
+
+/*
+1. CHANGE COLORS:
+   - Find: background: linear-gradient(135deg, #FF1744 0%, #C62828 100%);
+   - Replace with your colors
+
+2. CHANGE TEXT:
+   - In Team.tsx find: "View All Team Members"
+   - Replace with your text
+
+3. ADJUST ANIMATION SPEED:
+   - Find: transition: all 0.3s
+   - Change 0.3s to your desired speed (e.g., 0.5s for slower)
+
+4. CHANGE ARROW SLIDE DISTANCE:
+   - Find: transform: translateX(4px);
+   - Change 4px to your desired distance
+
+5. ADJUST BUTTON SIZE:
+   - Desktop: padding: 1rem 2.5rem; font-size: 1rem;
+   - Tablet: padding: 0.9rem 2rem; font-size: 0.9rem;
+   - Mobile: padding: 0.85rem 1.5rem; font-size: 0.85rem;
+
+6. USE ALTERNATIVE ICON:
+   - In Team.tsx, replace the SVG path with your icon
+
+7. CHANGE BORDER RADIUS:
+   - Find: border-radius: 50px;
+   - Change to your desired roundness (e.g., 12px for less round)
+
+8. ADJUST SHADOW INTENSITY:
+   - Default: rgba(255, 23, 68, 0.3)
+   - Hover: rgba(255, 23, 68, 0.5)
+   - Increase/decrease the last number (0.3/0.5) for more/less shadow
+*/

@@ -1,111 +1,294 @@
-/* Digital Presence Section Styles */
-
+/* Digital Presence Section */
 .digital-presence-section {
-    padding: 5rem 0;
+    background: linear-gradient(to bottom, #0a0a0a 0%, #0f0f0f 100%);
+    padding: 5rem 0 5rem;
     position: relative;
-    overflow: hidden;
+    overflow: visible;
 }
 
+/* Header */
 .digital-presence-header {
-    margin-bottom: 4rem;
     text-align: center;
+    margin-bottom: 4rem;
 }
 
 .digital-presence-title {
-    font-size: 2.5rem;
+    font-size: 3rem;
     font-weight: 700;
+    color: white;
     margin-bottom: 1rem;
 }
 
 .digital-presence-underline {
-    width: 5rem;
+    width: 4rem;
     height: 4px;
     background: var(--primary-color);
-    margin: 0 auto 0.5rem;
+    margin: 0 auto 1rem;
     border-radius: 2px;
     transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .digital-presence-header:hover .digital-presence-underline {
-    width: 10rem;
+    width: 8rem;
 }
 
-/* Stats Grid */
+/* Single Line Layout */
 .digital-stats-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 2.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 2rem;
     max-width: 1200px;
     margin: 0 auto;
+    padding: 1rem 0;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: visible;
 }
 
-/* Stat Card */
+/* Hide scrollbar but keep functionality */
+.digital-stats-grid::-webkit-scrollbar {
+    height: 0;
+    display: none;
+}
+
+/* Stat Cards - Square Shape */
 .stat-card {
-    text-align: center;
-    padding: 2rem 1.5rem;
-    border-radius: 1rem;
-    background: rgba(20, 20, 20, 0.5);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     position: relative;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 1.5rem;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    overflow: hidden;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 240px;
+    flex: 0 0 250px;
+    width: 250px;
+    max-width: 250px;
 }
 
 .stat-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
-    border-color: rgba(255, 23, 68, 0.2);
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Platform-Specific Hover - Clean */
+.stat-card-whatsapp:hover {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+.stat-card-instagram:hover {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+.stat-card-linkedin:hover {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+.stat-card-medium:hover {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
 }
 
 /* Icon Wrapper */
 .stat-icon-wrapper {
-    margin-bottom: 1.5rem;
-    display: flex;
-    justify-content: center;
-}
-
-.stat-icon {
     width: 80px;
     height: 80px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.3s ease;
-    background: rgba(255, 255, 255, 0.05);
+    margin: 0 auto 1.5rem;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
 }
 
-.stat-card:hover .stat-icon {
-    transform: scale(1.1);
-    background: rgba(255, 23, 68, 0.1);
+.stat-card:hover .stat-icon-wrapper {
+    transform: rotate(8deg) scale(1.05);
 }
 
-/* Stat Number */
+/* Icon Platform Colors - No Borders */
+.stat-icon-whatsapp {
+    background: rgba(37, 211, 102, 0.12);
+}
+
+.stat-icon-instagram {
+    background: rgba(225, 48, 108, 0.12);
+}
+
+.stat-icon-linkedin {
+    background: rgba(0, 119, 181, 0.12);
+}
+
+.stat-icon-medium {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* Icon Colors */
+.stat-icon-whatsapp .stat-icon {
+    color: #25D366;
+}
+
+.stat-icon-instagram .stat-icon {
+    color: #E1306C;
+}
+
+.stat-icon-linkedin .stat-icon {
+    color: #0077B5;
+}
+
+.stat-icon-medium .stat-icon {
+    color: #ffffff;
+}
+
+
+
+.stat-icon {
+    transition: transform 0.3s ease;
+}
+
+/* Counter Number */
 .stat-number {
     font-size: 3rem;
     font-weight: 700;
     color: var(--primary-color);
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.5rem;
     line-height: 1;
-    font-family: monospace;
-    /* or similar for tabular nums */
+    transition: all 0.3s ease;
 }
 
+/* Pulse Animation During Counting */
+.stat-number.pulse {
+    animation: counterPulse 0.6s ease-in-out infinite;
+}
+
+@keyframes counterPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+/* Label */
 .stat-label {
     font-size: 1rem;
-    color: #9ca3af;
+    color: rgba(255, 255, 255, 0.7);
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.05em;
 }
 
+/* Responsive Design */
 @media (max-width: 1024px) {
     .digital-stats-grid {
-        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+        padding: 0 1.5rem;
+    }
+
+    .stat-card {
+        min-height: 280px;
+        flex: 0 0 220px;
+        width: 220px;
+        max-width: 220px;
+        padding: 2rem 1.25rem;
+    }
+
+    .stat-number {
+        font-size: 2.5rem;
+    }
+
+    .stat-icon-wrapper {
+        width: 70px;
+        height: 70px;
+    }
+
+    .stat-icon svg {
+        width: 40px;
+        height: 40px;
     }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
+    .digital-presence-section {
+        padding: 3rem 0;
+    }
+
+    .digital-presence-title {
+        font-size: 2rem;
+    }
+
+    /* 2x2 Grid on mobile */
     .digital-stats-grid {
-        grid-template-columns: 1fr;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+        padding: 1rem;
+        overflow-x: visible;
+        overflow-y: visible;
+    }
+
+    .stat-card {
+        padding: 1.5rem 1rem;
+        min-height: 200px;
+        max-width: 100%;
+        min-width: 100%;
+        width: 100%;
+        flex: none;
+    }
+
+    .stat-number {
+        font-size: 2rem;
+    }
+
+    .stat-icon-wrapper {
+        width: 60px;
+        height: 60px;
+        margin-bottom: 1rem;
+    }
+
+    .stat-icon svg {
+        width: 32px;
+        height: 32px;
+    }
+
+    .stat-label {
+        font-size: 0.75rem;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-4px);
+    }
+}
+
+@media (max-width: 480px) {
+    .digital-presence-title {
+        font-size: 1.75rem;
+    }
+
+    .stat-number {
+        font-size: 2rem;
+    }
+
+    .stat-card {
+        min-height: 200px;
+        padding: 1.5rem 1rem;
+    }
+
+    .stat-label {
+        font-size: 0.85rem;
     }
 }

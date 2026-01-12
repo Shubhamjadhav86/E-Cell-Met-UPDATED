@@ -21,12 +21,18 @@ export default function Leadership() {
       rootMargin: '0px'
     })
 
-    // Attach to leadership and faculty cards
+    // Attach to leadership and faculty cards (skip Principal - first card)
     setTimeout(() => {
       const leadershipCards = document.querySelectorAll('.leadership-panel')
       const facultyCards = document.querySelectorAll('.faculty-advisor-testimonial-card')
 
-      leadershipCards.forEach(card => revealObserver.observe(card))
+      // Skip the first leadership card (Principal)
+      leadershipCards.forEach((card, index) => {
+        if (index !== 0) { // Skip Principal card
+          revealObserver.observe(card)
+        }
+      })
+
       facultyCards.forEach(card => revealObserver.observe(card))
     }, 200)
 
@@ -71,7 +77,7 @@ export default function Leadership() {
           <div className="leadership-panel">
             <div
               className="panel-bg-image"
-              style={{ backgroundImage: "url('#')" }}
+              style={{ backgroundImage: "url('/assets/Shefhali mam(1).jpeg')" }}
             ></div>
             <div className="panel-overlay"></div>
             <div className="panel-content">
@@ -111,9 +117,12 @@ export default function Leadership() {
               <div className="faculty-advisor-image-container">
                 <img src="/assets/Pathak sir .jpeg" alt="Prof. Umesh Pathak" className="faculty-advisor-profile" />
               </div>
-              <div className="faculty-advisor-content">
+              <div
+                className="faculty-advisor-content"
+                style={{ '--avatar-url': `url('/assets/Pathak sir .jpeg')` } as React.CSSProperties}
+              >
                 <h3 className="faculty-advisor-name">Dr. Umesh Pathak</h3>
-                <p className="faculty-advisor-designation">Faculty Advisor, MET Institute of Technology</p>
+                <p className="faculty-advisor-designation">Faculty Coordinator</p>
                 <p className="faculty-advisor-quote">Supporting and nurturing student entrepreneurs with academic wisdom, practical guidance, and a commitment to transforming innovative ideas into impactful ventures that shape the future.</p>
               </div>
             </div>
@@ -123,9 +132,12 @@ export default function Leadership() {
               <div className="faculty-advisor-image-container">
                 <img src="/assets/nayansir.jpeg" alt="Prof. Nayan" className="faculty-advisor-profile" />
               </div>
-              <div className="faculty-advisor-content">
-                <h3 className="faculty-advisor-name">Prof. Nayan Sir</h3>
-                <p className="faculty-advisor-designation">Faculty Advisor, MET Institute of Technology</p>
+              <div
+                className="faculty-advisor-content"
+                style={{ '--avatar-url': `url('/assets/nayansir.jpeg')` } as React.CSSProperties}
+              >
+                <h3 className="faculty-advisor-name">Prof. Nayan</h3>
+                <p className="faculty-advisor-designation">Faculty Coordinator</p>
                 <p className="faculty-advisor-quote">Guiding students to explore new horizons, fostering a culture of innovation, and building a strong foundation for future leaders.</p>
               </div>
             </div>

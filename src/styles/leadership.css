@@ -230,6 +230,37 @@
         overflow: hidden !important;
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
         border: 1px solid rgba(255, 255, 255, 0.08) !important;
+        cursor: default !important;
+        pointer-events: auto !important;
+    }
+
+    /* Completely disable ALL animations for Principal card ONLY */
+    .leadership-panel:nth-child(1) {
+        transform: none !important;
+        transition: none !important;
+        animation: none !important;
+    }
+
+    .leadership-panel:nth-child(1) * {
+        transform: none !important;
+        transition: none !important;
+        animation: none !important;
+    }
+
+    /* Disable all hover effects on mobile */
+    .leadership-panel:hover {
+        flex: none !important;
+        opacity: 1 !important;
+    }
+
+    .leadership-panels:hover .leadership-panel {
+        flex: none !important;
+        opacity: 1 !important;
+    }
+
+    .leadership-panels:hover .leadership-panel:not(:hover) {
+        flex: none !important;
+        opacity: 1 !important;
     }
 
     /* Principal card - larger height for tagline */
@@ -251,10 +282,19 @@
         background-position: center !important;
         background-size: cover !important;
         z-index: 1 !important;
-        transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        transition: none !important;
         filter: brightness(1) !important;
         flex-shrink: 0 !important;
         border: 2px solid rgba(255, 255, 255, 0.1) !important;
+    }
+
+    /* Disable hover effect on background image */
+    .leadership-panel:hover .panel-bg-image {
+        inset: auto !important;
+        border-radius: 50% !important;
+        opacity: 1 !important;
+        transform: scale(1) !important;
+        filter: brightness(1) !important;
     }
 
     /* Larger images for Trustee and External Mentor */
@@ -268,6 +308,15 @@
     .leadership-panel:nth-child(1) .panel-bg-image {
         width: 70px !important;
         height: 70px !important;
+        transition: none !important;
+        transform: none !important;
+        filter: brightness(1) !important;
+    }
+
+    /* Disable all transforms and animations for Principal image */
+    .leadership-panel:nth-child(1):hover .panel-bg-image {
+        transform: none !important;
+        filter: brightness(1) !important;
     }
 
     .panel-overlay {
@@ -306,9 +355,19 @@
         width: fit-content !important;
         opacity: 1 !important;
         transform: none !important;
-        transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        transition: none !important;
         writing-mode: horizontal-tb !important;
         text-orientation: initial !important;
+        letter-spacing: 0.08em !important;
+    }
+
+    /* Disable hover effect on label */
+    .leadership-panel:hover .panel-label {
+        writing-mode: horizontal-tb !important;
+        text-orientation: initial !important;
+        transform: none !important;
+        font-size: 0.65rem !important;
+        margin: 0 0 4px 0 !important;
         letter-spacing: 0.08em !important;
     }
 
@@ -321,7 +380,7 @@
         text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8) !important;
         opacity: 1 !important;
         transform: translateY(0) !important;
-        transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.1s !important;
+        transition: none !important;
         font-weight: 700 !important;
         color: white !important;
     }
@@ -343,6 +402,13 @@
         padding: 0 !important;
         margin: 0 !important;
         align-self: start !important;
+        transition: none !important;
+    }
+
+    /* Disable hover effect on panel details */
+    .leadership-panel:hover .panel-details {
+        opacity: 1 !important;
+        transform: none !important;
     }
 
     /* Show tagline as headline only for Principal (first card) */
@@ -366,10 +432,16 @@
         display: none !important;
     }
 
-    /* REVEALED STATE - Adds subtle lift on scroll */
-    .leadership-panel.card-revealed {
+    /* REVEALED STATE - Adds subtle lift on scroll (NOT for Principal) */
+    .leadership-panel.card-revealed:not(:nth-child(1)) {
         transform: translateY(-3px) !important;
         box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35) !important;
+    }
+
+    /* Principal card NEVER moves */
+    .leadership-panel:nth-child(1).card-revealed {
+        transform: none !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
     }
 }
 
@@ -393,7 +465,7 @@
     gap: 1.25rem;
     padding: 3rem 2rem;
     background: rgba(20, 20, 20, 0.9);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid #FFD700;
     border-radius: 16px;
     transition: all 0.3s ease;
     min-height: 300px;
@@ -418,7 +490,7 @@
             rgba(255, 255, 255, 0.05) 60%,
             transparent 100%);
     transform: skewX(-25deg);
-    animation: shine 6s infinite ease-in-out;
+    animation: shine 4s infinite ease-in-out;
     pointer-events: none;
 }
 
@@ -427,7 +499,7 @@
         left: -150%;
     }
 
-    20% {
+    50% {
         left: 150%;
     }
 
@@ -438,8 +510,8 @@
 
 
 .faculty-advisor-testimonial-card:hover {
-    border-color: rgba(255, 215, 0, 0.3);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    border-color: #FFD700;
+    box-shadow: 0 4px 20px rgba(255, 215, 0, 0.4);
 }
 
 .faculty-advisor-image-container {
@@ -494,7 +566,7 @@
     margin: 0;
 }
 
-/* Mobile Responsive */
+/* Mobile Responsive - Core Team Style */
 @media (max-width: 768px) {
     .faculty-advisor-card-wrapper {
         grid-template-columns: repeat(2, 1fr) !important;
@@ -503,84 +575,120 @@
     }
 
     .faculty-advisor-testimonial-card {
-        flex-direction: column !important;
+        position: relative !important;
         height: 280px !important;
         min-height: 0 !important;
-        padding: 0 !important;
-        position: relative !important;
-        border-radius: 12px !important;
+        padding: 0.75rem !important;
+        border-radius: 1rem !important;
+        background: rgba(255, 255, 255, 0.03) !important;
+        backdrop-filter: blur(16px) !important;
+        -webkit-backdrop-filter: blur(16px) !important;
+        border: 1px solid rgba(255, 255, 255, 0.08) !important;
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1) !important;
         overflow: hidden !important;
-        border: none !important;
-        /* Remove border, let shadow/bg handle depth */
-        background: #000 !important;
-        align-items: flex-start !important;
+        cursor: pointer !important;
+        transition: all 0.4s ease !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
         gap: 0 !important;
     }
 
-    /* Transform Image Container to Background */
+    /* Background Image - Hidden by default, reveals on scroll */
     .faculty-advisor-image-container {
         position: absolute !important;
         inset: 0 !important;
+        opacity: 0 !important;
+        transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        transform: scale(1.1) !important;
+        filter: brightness(0.4) !important;
+        pointer-events: none !important;
+        z-index: 0 !important;
+        padding: 0 !important;
         width: 100% !important;
         height: 100% !important;
-        padding: 0 !important;
-        z-index: 0 !important;
         flex: none !important;
     }
 
     .faculty-advisor-profile {
         width: 100% !important;
         height: 100% !important;
-        border-radius: 0 !important;
         object-fit: cover !important;
+        object-position: center 20% !important;
+        border-radius: 0 !important;
         border: none !important;
-        filter: brightness(0.8) !important;
-        transition: all 0.5s ease !important;
     }
 
-    /* Reveal State: Darken Image */
-    .faculty-advisor-testimonial-card.view-active .faculty-advisor-profile {
-        filter: brightness(0.5) !important;
-    }
-
-    /* Content Overlay */
+    /* Content Wrapper */
     .faculty-advisor-content {
-        position: absolute !important;
-        bottom: 0 !important;
-        left: 0 !important;
-        width: 100% !important;
+        position: relative !important;
         z-index: 2 !important;
-        padding: 0.75rem !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 100% !important;
+        height: 100% !important;
+        transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        padding: 0 !important;
         background: transparent !important;
-        justify-content: flex-end !important;
     }
 
-    /* Name - Visible by default */
-    .faculty-advisor-name {
-        font-size: 1rem !important;
-        margin: 0 0 4px 0 !important;
-        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8) !important;
-        line-height: 1.2 !important;
+    /* Circular Avatar - Visible by default */
+    .faculty-advisor-content::before {
+        content: '' !important;
+        position: absolute !important;
+        width: 7.5rem !important;
+        height: 7.5rem !important;
+        border-radius: 50% !important;
+        background-image: var(--avatar-url) !important;
+        background-size: cover !important;
+        background-position: center !important;
+        border: 3px solid var(--primary-color) !important;
+        transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1) !important;
         opacity: 1 !important;
-        transform: translateY(0) !important;
-        transition: all 0.5s ease !important;
+        transform: scale(1) !important;
+        top: 50% !important;
+        left: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        z-index: 1 !important;
+    }
+
+    /* Name - Hidden by default */
+    .faculty-advisor-name {
+        font-size: 0.95rem !important;
         font-weight: 700 !important;
         color: white !important;
+        margin-bottom: 0.1rem !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8) !important;
+        opacity: 0 !important;
+        transform: translateY(30px) !important;
+        transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        padding: 0 0.5rem !important;
+        text-align: center !important;
     }
 
-    /* Designation - Visible by default */
+    /* Designation - Hidden by default */
     .faculty-advisor-designation {
-        font-size: 0.65rem !important;
-        margin: 0 !important;
-        color: var(--primary-color) !important;
-        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8) !important;
-        line-height: 1.2 !important;
-        opacity: 1 !important;
-        transform: translateY(0) !important;
-        transition: all 0.5s ease 0.1s !important;
+        font-size: 0.6rem !important;
         font-weight: 600 !important;
+        color: var(--primary-color) !important;
         text-transform: uppercase !important;
         letter-spacing: 0.05em !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8) !important;
+        margin: 0 0 0.5rem 0 !important;
+        opacity: 0 !important;
+        transform: translateY(30px) !important;
+        transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        padding: 0 0.5rem !important;
+        text-align: center !important;
     }
 
     /* Hide Quote */
@@ -589,10 +697,35 @@
         display: none !important;
     }
 
-    /* REVEAL ACTIVE STATE - Adds subtle image darkening effect */
-    .faculty-advisor-testimonial-card.view-active {
-        /* No colored border/shadow on mobile as per user request */
-        transform: none !important;
-        /* Prevent lifting */
+    /* REVEALED STATE - Triggered when card is 75% in viewport */
+    .faculty-advisor-testimonial-card.card-revealed {
+        transform: translateY(-8px) !important;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4) !important;
+    }
+
+    .faculty-advisor-testimonial-card.card-revealed .faculty-advisor-image-container {
+        opacity: 1 !important;
+        transform: scale(1) !important;
+        filter: brightness(0.5) !important;
+    }
+
+    .faculty-advisor-testimonial-card.card-revealed .faculty-advisor-content::before {
+        opacity: 0 !important;
+        transform: translate(-50%, -50%) scale(0.7) translateY(-30px) !important;
+    }
+
+    .faculty-advisor-testimonial-card.card-revealed .faculty-advisor-content {
+        justify-content: flex-end !important;
+        padding-bottom: 0.75rem !important;
+    }
+
+    .faculty-advisor-testimonial-card.card-revealed .faculty-advisor-name {
+        opacity: 1 !important;
+        transform: translateY(0) !important;
+    }
+
+    .faculty-advisor-testimonial-card.card-revealed .faculty-advisor-designation {
+        opacity: 1 !important;
+        transform: translateY(0) !important;
     }
 }

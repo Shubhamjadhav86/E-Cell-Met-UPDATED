@@ -1,10 +1,13 @@
 'use client'
 
 import React, { useState, useEffect, useRef } from 'react'
+import Link from 'next/link'
 import '../styles/team.css'
+import '../styles/team-button.css'
+
 
 // 2025-26 Team Data (Current Team)
-const TEAM_2025 = [
+export const TEAM_2025 = [
   {
     name: 'Vidhi Belani',
     role: 'President',
@@ -81,7 +84,7 @@ const TEAM_2025 = [
 ];
 
 // Seed Team Data (Pre-2021-22)
-const TEAM_SEED = [
+export const TEAM_SEED = [
   {
     name: 'Siddhart Perkar',
     role: 'President',
@@ -141,7 +144,7 @@ const TEAM_SEED = [
 ];
 
 // 2021-22 Team Data
-const TEAM_2021 = [
+export const TEAM_2021 = [
   {
     name: 'Abhishek Pawar',
     role: 'President',
@@ -203,6 +206,40 @@ const TEAM_2021 = [
 export default function Team() {
   const [activeYear, setActiveYear] = useState<'seed' | 'elite' | 'legacy'>('legacy')
   const [highlightStyle, setHighlightStyle] = useState<React.CSSProperties>({})
+  const [currentImageIndex, setCurrentImageIndex] = useState(0)
+
+  // Slideshow Images
+  const teamImages = {
+    'legacy': [
+      '/assets/Teamdictionary/1.JPG',
+      '/assets/Teamdictionary/2.JPG',
+      '/assets/Teamdictionary/3.JPG',
+      '/assets/Teamdictionary/4.JPG',
+      '/assets/Teamdictionary/5.JPG',
+    ],
+    'elite': [
+      'https://placehold.co/800x400/333333/ffffff?text=Elite+Demo+1',
+      'https://placehold.co/800x400/333333/ffffff?text=Elite+Demo+2',
+      'https://placehold.co/800x400/333333/ffffff?text=Elite+Demo+3',
+      'https://placehold.co/800x400/333333/ffffff?text=Elite+Demo+4',
+      'https://placehold.co/800x400/333333/ffffff?text=Elite+Demo+5',
+    ],
+    'seed': [
+      'https://placehold.co/800x400/333333/ffffff?text=Seed+Demo+1',
+      'https://placehold.co/800x400/333333/ffffff?text=Seed+Demo+2',
+      'https://placehold.co/800x400/333333/ffffff?text=Seed+Demo+3',
+      'https://placehold.co/800x400/333333/ffffff?text=Seed+Demo+4',
+      'https://placehold.co/800x400/333333/ffffff?text=Seed+Demo+5',
+    ]
+  }
+
+  // Slideshow Effect
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImageIndex(prev => (prev + 1) % 5)
+    }, 2000)
+    return () => clearInterval(interval)
+  }, [activeYear]) // Reset/Continue on year change
 
   // Refs for buttons to calculate highlight position
   const btnRefs = useRef<{ [key: string]: HTMLButtonElement | null }>({})
@@ -261,11 +298,18 @@ export default function Team() {
     }
   }
 
-  const teamData = getTeamData();
-  const gridYearClass = activeYear === 'elite' ? 'team-2023' : `team-${activeYear}`;
+
 
   const handleYearChange = (year: 'seed' | 'elite' | 'legacy') => {
     setActiveYear(year);
+    setCurrentImageIndex(0); // Reset slideshow
+  }
+
+  // Map Home Page activeYear to Directory Page tab IDs
+  const tabMapping: Record<string, string> = {
+    'legacy': 'core2025',
+    'elite': 'coreElite',
+    'seed': 'seed'
   }
 
   return (
@@ -292,11 +336,11 @@ export default function Team() {
 
               <button
                 type="button"
-                ref={el => { btnRefs.current['seed'] = el }}
-                className={`segment-btn ${activeYear === 'seed' ? 'active' : ''}`}
-                onClick={() => handleYearChange('seed')}
+                ref={el => { btnRefs.current['legacy'] = el }}
+                className={`segment-btn ${activeYear === 'legacy' ? 'active' : ''}`}
+                onClick={() => handleYearChange('legacy')}
               >
-                Team Seed
+                Team Legacy
               </button>
 
               <button
@@ -310,46 +354,60 @@ export default function Team() {
 
               <button
                 type="button"
-                ref={el => { btnRefs.current['legacy'] = el }}
-                className={`segment-btn ${activeYear === 'legacy' ? 'active' : ''}`}
-                onClick={() => handleYearChange('legacy')}
+                ref={el => { btnRefs.current['seed'] = el }}
+                className={`segment-btn ${activeYear === 'seed' ? 'active' : ''}`}
+                onClick={() => handleYearChange('seed')}
               >
-                Team Legacy
+                Team Seed
               </button>
             </div>
           </div>
         </div>
 
-        <div className={`core-team-grid ${gridYearClass}`}>
-          {teamData.map((member, index) => (
-            <div key={`${activeYear}-${index}`} className="leader-card">
-              <div className="leader-bg-img">
-                <img src={member.image} alt={member.name} />
+        {/* Team Slideshow Section - Now Clickable */}
+        <Link href={`/team?tab=${tabMapping[activeYear] || 'core2025'}`} className="block">
+          <div className="team-slideshow-container mb-12 relative w-full h-[250px] md:h-[400px] rounded-[20px] overflow-hidden shadow-2xl group cursor-pointer" style={{ marginTop: '20px' }}>
+            {teamImages[activeYear].map((imgSrc, index) => (
+              <div key={index} style={{
+                position: 'absolute',
+                top: 0,
+                left: 0,
+                width: '100%',
+                height: '100%',
+                backgroundImage: `url(${imgSrc})`,
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+                opacity: currentImageIndex === index ? 1 : 0,
+                transition: 'opacity 0.8s ease-in-out',
+                zIndex: currentImageIndex === index ? 1 : 0
+              }}>
               </div>
+            ))}
 
-              <div className="leader-content-wrapper">
-                <div className="leader-avatar">
-                  <img src={member.image} alt={member.name} />
-                </div>
-
-                <div className="leader-info">
-                  <h3 className="leader-name">{member.name}</h3>
-                  <p className="leader-role">{member.role}</p>
-                </div>
-
-                <div className="leader-contacts">
-                  <a href={`mailto:${member.email}`} className="contact-icon" title="Email">
-                    <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-                  </a>
-                  <a href={member.linkedin} target="_blank" rel="noopener noreferrer" className="contact-icon" title="LinkedIn">
-                    <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" /></svg>
-                  </a>
-                </div>
-              </div>
+            {/* Hover Overlay */}
+            <div className="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10">
+              <span className="btn btn-white shadow-[0_0_20px_rgba(255,255,255,0.4)] text-black text-xl md:text-2xl font-bold px-8 py-4 rounded-full flex items-center gap-3 transition-transform hover:scale-105">
+                View Directory &rarr;
+              </span>
             </div>
-          ))}
+          </div>
+        </Link>
+
+
+
+
+
+        {/* View All Team Button - Mobile Only with Hero Styling */}
+        <div className="team-button-container md:hidden flex justify-center mt-8">
+          <Link href="/team" className="btn btn-white shadow-[0_0_20px_rgba(255,255,255,0.4)] flex items-center gap-2 px-8 py-3 rounded-full text-black font-bold transition-transform hover:scale-105">
+            <span className="btn-text">Team Directory</span>
+            <svg className="btn-arrow" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+            </svg>
+          </Link>
         </div>
+
       </div>
-    </section>
+    </section >
   )
 }

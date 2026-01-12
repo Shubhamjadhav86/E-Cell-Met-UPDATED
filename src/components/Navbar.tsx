@@ -31,12 +31,12 @@ export default function Navbar() {
           </div>
 
           <div className="nav-links md-flex hidden-mobile">
-            <Link href="#home">Home <span></span></Link>
-            <Link href="#events">Events <span></span></Link>
-            <Link href="/tec">TEC <span></span></Link>
-            <Link href="#startup-registration">Startup Registration <span></span></Link>
-            <Link href="#team">Team <span></span></Link>
-            <Link href="#contact">Contact <span></span></Link>
+            <Link href="/">Home <span></span></Link>
+            <Link href="/#events">Events <span></span></Link>
+            <Link href="#">Resources <span></span></Link>
+            <Link href="/#startup-registration">Startup Registration <span></span></Link>
+            <Link href="/#team">Team <span></span></Link>
+            <Link href="/#contact">Contact <span></span></Link>
           </div>
 
           <Link
@@ -72,12 +72,12 @@ export default function Navbar() {
             </svg>
           </button>
 
-          <Link href="#home" className="mobile-nav-link" onClick={() => setIsMenuOpen(false)}>Home</Link>
-          <Link href="#events" className="mobile-nav-link" onClick={() => setIsMenuOpen(false)}>Events</Link>
-          <Link href="/tec" className="mobile-nav-link" onClick={() => setIsMenuOpen(false)}>TEC</Link>
-          <Link href="#startup-registration" className="mobile-nav-link" onClick={() => setIsMenuOpen(false)}>Startup Registration</Link>
-          <Link href="#team" className="mobile-nav-link" onClick={() => setIsMenuOpen(false)}>Team</Link>
-          <Link href="#contact" className="mobile-nav-link" onClick={() => setIsMenuOpen(false)}>Contact</Link>
+          <Link href="/" className="mobile-nav-link" onClick={() => setIsMenuOpen(false)}>Home</Link>
+          <Link href="/#events" className="mobile-nav-link" onClick={() => setIsMenuOpen(false)}>Events</Link>
+          <Link href="#" className="mobile-nav-link" onClick={() => setIsMenuOpen(false)}>Resources</Link>
+          <Link href="/#startup-registration" className="mobile-nav-link" onClick={() => setIsMenuOpen(false)}>Startup Registration</Link>
+          <Link href="/#team" className="mobile-nav-link" onClick={() => setIsMenuOpen(false)}>Team</Link>
+          <Link href="/#contact" className="mobile-nav-link" onClick={() => setIsMenuOpen(false)}>Contact</Link>
 
           <Link
             href="https://www.whatsapp.com/channel/0029VaE4pti6LwHuWQ1v4W2S"

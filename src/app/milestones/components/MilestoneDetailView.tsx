@@ -9,6 +9,9 @@ import VirtualTransition2020 from '../content/VirtualTransition2020'
 import SeedFunding2021 from '../content/SeedFunding2021'
 import CorporatePartnerships2022 from '../content/CorporatePartnerships2022'
 import GlobalSummit2023 from '../content/GlobalSummit2023'
+import SustainabilityDrive2024 from '../content/SustainabilityDrive2024'
+import UnicornPipeline2025 from '../content/UnicornPipeline2025'
+import StateHonors2026 from '../content/StateHonors2026'
 
 type MilestoneData = {
     id: string;
@@ -26,7 +29,10 @@ const COMPONENT_MAP: Record<string, React.ComponentType<{ milestone: MilestoneDa
     'virtual-transition-2020': VirtualTransition2020,
     'seed-funding-2021': SeedFunding2021,
     'corporate-partnerships-2022': CorporatePartnerships2022,
-    'global-summit-2023': GlobalSummit2023
+    'global-summit-2023': GlobalSummit2023,
+    'sustainability-drive-2024': SustainabilityDrive2024,
+    'unicorn-pipeline-2025': UnicornPipeline2025,
+    'state-honors-2026': StateHonors2026
 }
 
 export default function MilestoneDetailView({ milestone }: { milestone: MilestoneData }) {
