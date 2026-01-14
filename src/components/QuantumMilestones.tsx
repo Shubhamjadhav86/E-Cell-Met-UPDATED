@@ -32,8 +32,15 @@ const EXTENDED_MILESTONES = [
 export default function QuantumMilestones() {
     return (
         <section className="quantum-milestones-section">
-            <div className="quantum-bg-overlay"></div>
-            <div className="stars-container"></div>
+            <video
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="milestones-bg-video"
+            >
+                <source src="/assets/redbest.mp4" type="video/mp4" />
+            </video>
 
             <div className="solar-system-container">
                 {/* Central Sun - E-Cell Logo Placeholder or Glow */}
@@ -50,7 +57,7 @@ export default function QuantumMilestones() {
                 >
                     {/* Using a placeholder for E-Cell logo if actual path unknown, 
               but since it's Next.js we can use a generic icon or the text. */}
-                    <div style={{ color: '#020202', fontWeight: 900, fontSize: '1.2rem', textAlign: 'center', lineHeight: 1 }}>
+                    <div style={{ color: '#ffffff', fontWeight: 900, fontSize: '1.2rem', textAlign: 'center', lineHeight: 1 }}>
                         E-CELL<br />MET
                     </div>
                 </motion.div>

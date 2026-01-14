@@ -1,9 +1,9 @@
-/* Solar System Milestones Section Styles */
+/* CINEMATIC VIDEO BACKGROUND SECTION */
 .quantum-milestones-section {
     position: relative;
     width: 100%;
-    height: 800px;
-    background-color: #020202;
+    min-height: 100vh;
+    background-color: #000;
     overflow: hidden;
     color: white;
     display: flex;
@@ -11,76 +11,67 @@
     justify-content: center;
 }
 
-/* Starry Background */
-.quantum-bg-overlay {
+/* VIDEO LAYER - MUST REMAIN VISIBLE */
+.milestones-bg-video {
     position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at center, rgba(0, 243, 255, 0.03) 0%, transparent 70%);
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
     pointer-events: none;
+    opacity: 0.8;
+    /* High impact as requested */
 }
 
-.stars-container {
-    position: absolute;
-    inset: 0;
-    background-image:
-        radial-gradient(1px 1px at 20px 30px, #fff, rgba(0, 0, 0, 0)),
-        radial-gradient(1px 1px at 40px 70px, #fff, rgba(0, 0, 0, 0)),
-        radial-gradient(2px 2px at 50px 160px, #ddd, rgba(0, 0, 0, 0)),
-        radial-gradient(2px 2px at 90px 40px, #fff, rgba(0, 0, 0, 0)),
-        radial-gradient(1px 1px at 130px 80px, #fff, rgba(0, 0, 0, 0));
-    background-size: 200px 200px;
-    opacity: 0.3;
-    pointer-events: none;
-}
-
-/* Solar System Container */
+/* CONTENT LAYER - ABOVE VIDEO */
 .solar-system-container {
     position: relative;
+    z-index: 10;
+    /* Above video */
     width: 100%;
     height: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
-    perspective: 1200px;
+    perspective: 1500px;
     transform-style: preserve-3d;
 }
 
-/* Central Sun */
+/* Central Node (Globe) */
 .solar-sun {
     position: relative;
-    width: 120px;
-    height: 120px;
-    background: #00f3ff;
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle, #ff1a1a 0%, #330000 100%);
     border-radius: 50%;
-    box-shadow:
-        0 0 50px rgba(0, 243, 255, 0.6),
-        0 0 100px rgba(0, 243, 255, 0.3);
+    box-shadow: 0 0 40px rgba(255, 0, 0, 0.4), 0 0 80px rgba(255, 0, 0, 0.2);
     display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 50;
-    z-index: 50;
+    z-index: 51;
+    border: 1px solid rgba(255, 0, 0, 0.3);
 }
 
-.sun-logo {
-    width: 80%;
-    height: 80%;
-    object-fit: contain;
-    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+.solar-sun div {
+    color: #fff !important;
+    text-shadow: 0 0 10px rgba(255, 0, 0, 0.8);
 }
 
-/* Orbit Paths */
+/* Orbital Paths - Red Themes */
 .orbit-path {
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    border: 1px solid rgba(0, 243, 255, 0.1);
+    border: 1px solid rgba(255, 0, 0, 0.15);
+    /* Subtle red highlights */
     border-radius: 50%;
     pointer-events: none;
 }
 
-/* Planet Nodes */
+/* Milestone Nodes */
 .planet-node {
     position: absolute;
     top: 50%;
@@ -91,21 +82,21 @@
 .planet-card {
     position: absolute;
     transform: translate(-50%, -50%);
-    width: 80px;
-    height: 80px;
+    width: 70px;
+    height: 70px;
     border-radius: 50%;
-    background: #050505;
-    border: 2px solid rgba(0, 243, 255, 0.3);
+    background: #000;
+    border: 2px solid rgba(255, 0, 0, 0.4);
     overflow: hidden;
-    box-shadow: 0 0 20px rgba(0, 243, 255, 0.2);
-    transition: all 0.3s ease;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.2);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
     cursor: pointer;
 }
 
 .planet-card:hover {
-    transform: translate(-50%, -50%) scale(1.3);
-    border-color: #00f3ff;
-    box-shadow: 0 0 30px rgba(0, 243, 255, 0.5);
+    transform: translate(-50%, -50%) scale(1.2);
+    border-color: #ff0000;
+    box-shadow: 0 0 25px rgba(255, 0, 0, 0.6);
     z-index: 100 !important;
 }
 
@@ -113,7 +104,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    opacity: 0.8;
+    opacity: 0.7;
     transition: opacity 0.3s ease;
 }
 
@@ -121,17 +112,16 @@
     opacity: 1;
 }
 
-/* Planet Info - Floating Label */
+/* Floating Labels */
 .planet-info {
     position: absolute;
-    top: 100%;
+    top: 110%;
     left: 50%;
     transform: translateX(-50%);
     text-align: center;
-    margin-top: 15px;
-    width: 150px;
-    opacity: 0;
-    transition: opacity 0.3s ease, transform 0.3s ease;
+    min-width: 120px;
+    opacity: 0.7;
+    transition: all 0.3s ease;
     pointer-events: none;
 }
 
@@ -141,32 +131,36 @@
 }
 
 .planet-year {
-    color: #00f3ff;
-    font-size: 0.75rem;
+    color: #ff3333;
+    font-size: 0.7rem;
     font-weight: 800;
-    letter-spacing: 1px;
+    letter-spacing: 2px;
 }
 
 .planet-title {
-    color: white;
-    font-size: 0.85rem;
+    color: #fff;
+    font-size: 0.8rem;
     font-weight: 600;
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+    text-shadow: 0 0 8px rgba(0, 0, 0, 1);
 }
 
-/* Responsive */
+/* RESPONSIVE ADJUSTMENTS */
 @media (max-width: 768px) {
     .quantum-milestones-section {
-        height: 600px;
+        min-height: 600px;
     }
 
     .solar-sun {
-        width: 80px;
-        height: 80px;
+        width: 70px;
+        height: 70px;
     }
 
     .planet-card {
-        width: 60px;
-        height: 60px;
+        width: 50px;
+        height: 50px;
+    }
+
+    .planet-info {
+        min-width: 100px;
     }
 }

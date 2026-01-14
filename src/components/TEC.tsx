@@ -1,11 +1,11 @@
 'use client'
 
-import React from 'react'
 import Link from 'next/link'
 import '../styles/tec.css'
 import NetworkAnimation from './NetworkAnimation'
 
 export default function Tec() {
+
   return (
     <section id="tec" className="section-common relative" style={{ overflow: 'hidden' }}>
       {/* Background elements */}
@@ -31,7 +31,7 @@ export default function Tec() {
               A new initiative to connect, educate & empower innovators. Join a network of like-minded individuals building the future.
             </p>
             <Link href="/tec" className="tec-btn">
-              <span>Explore -&gt;</span>
+              <span>Explore Now</span>
             </Link>
           </div>
         </div>
@@ -44,6 +44,7 @@ export default function Tec() {
           </div>
         </div>
       </div>
+
     </section>
   )
 }

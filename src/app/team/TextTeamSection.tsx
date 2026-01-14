@@ -6,6 +6,7 @@ import TextMemberRow from './TextMemberRow'
 import { LEGACY_TEAM_2025, ELITE_TEAM, SEED_TEAM, TeamMember } from '@/data/teamMembers'
 import styles from './team.module.css'
 import '../../styles/team.css' // Import global team styles for cards
+import TeamBackground from '@/components/TeamBackground'
 
 type TeamType = 'core2025' | 'coreElite' | 'seed'
 
@@ -209,6 +210,7 @@ export default function TextTeamSection() {
 
     return (
         <section className={styles.teamSection}>
+            <TeamBackground />
             <div className={styles.container}>
                 {/* Page Header */}
                 <div className={styles.pageHeader}>

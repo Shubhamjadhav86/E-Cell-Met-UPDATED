@@ -1,0 +1,239 @@
+/* Events Page Styles */
+.events-page-container {
+    background: #000;
+    min-height: 100vh;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+/* Hero Section */
+.events-hero {
+    position: relative;
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.events-hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.events-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(10, 10, 10, 0.4) 0%, rgba(0, 0, 0, 0.9) 100%);
+    z-index: 1;
+}
+
+.events-hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 900px;
+    padding: 0 20px;
+}
+
+.events-hero-badge {
+    display: inline-block;
+    padding: 8px 20px;
+    background: rgba(220, 38, 38, 0.1);
+    border: 1px solid rgba(220, 38, 38, 0.3);
+    border-radius: 30px;
+    color: #ff3d3d;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    backdrop-filter: blur(10px);
+}
+
+.events-hero-title {
+    font-size: clamp(3rem, 10vw, 6rem);
+    font-weight: 900;
+    line-height: 0.9;
+    margin-bottom: 24px;
+    letter-spacing: -2px;
+}
+
+.events-hero-description {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.6;
+}
+
+/* Event Arena Grid */
+.event-arena-section {
+    padding: 100px 0;
+    position: relative;
+}
+
+.event-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 40px;
+    padding: 40px 0;
+}
+
+.arena-card {
+    position: relative;
+    height: 500px;
+    border-radius: 24px;
+    overflow: hidden;
+    background: #0a0a0a;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.arena-card:hover {
+    border-color: rgba(220, 38, 38, 0.4);
+    transform: translateY(-10px);
+}
+
+.arena-card-image-container {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.arena-card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.6;
+    transition: transform 0.8s ease;
+}
+
+.arena-card:hover .arena-card-image {
+    transform: scale(1.1);
+    opacity: 0.4;
+}
+
+.arena-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 40%, rgba(0, 0, 0, 0.95) 100%);
+    z-index: 1;
+}
+
+.arena-card-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 32px;
+    z-index: 2;
+}
+
+.arena-card-tag {
+    color: #ff3d3d;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.arena-card-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+    line-height: 1.2;
+}
+
+.arena-card-date {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 20px;
+    display: block;
+}
+
+.arena-card-description {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.5;
+    margin-bottom: 24px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.4s ease;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    line-clamp: 3;
+    overflow: hidden;
+}
+
+.arena-card:hover .arena-card-description {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.arena-card-btn {
+    padding: 12px 24px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.arena-card:hover .arena-card-btn {
+    background: #dc2626;
+    border-color: #dc2626;
+    box-shadow: 0 10px 20px rgba(220, 38, 38, 0.3);
+}
+
+@media (max-width: 768px) {
+    .events-hero {
+        height: 70vh;
+    }
+
+    .events-hero-title {
+        font-size: 3.5rem;
+        letter-spacing: -1px;
+    }
+
+    .events-hero-description {
+        font-size: 1rem;
+        margin-top: 15px;
+    }
+
+    .event-grid {
+        grid-template-columns: 1fr;
+        padding: 20px;
+        gap: 25px;
+    }
+
+    .arena-card {
+        height: 420px;
+        border-radius: 20px;
+    }
+
+    .arena-card-description {
+        opacity: 1;
+        transform: translateY(0);
+        font-size: 0.9rem;
+    }
+
+    .arena-card-title {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .events-hero-title {
+        font-size: 2.8rem;
+    }
+
+    .event-arena-section {
+        padding: 60px 0;
+    }
+}

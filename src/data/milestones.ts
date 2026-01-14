@@ -1,9 +1,9 @@
 export const MILESTONES = [
     {
         id: 'inception-2016',
-        year: '2016',
-        title: 'Inception',
-        description: 'The Entrepreneurship Cell was founded with a vision to foster innovation.',
+        year: '28 Aug 2023',
+        title: ' The Spark Ignites',
+        description: ' Birth of E‑Cell MET, the campus launchpad for innovation.',
         images: [
             "/assets/tanmay.jpg",
             "/assets/tanmay.jpg",
@@ -14,9 +14,9 @@ export const MILESTONES = [
     },
     {
         id: 'first-mega-event-2017',
-        year: '2017',
-        title: 'First Mega Event',
-        description: 'Hosted our first state-level hackathon with over 500 participants.',
+        year: '18 Sep 2023',
+        title: 'Bonded with Giants',
+        description: 'Associated with IIT Bombay E‑Cell, joining India’s biggest network.',
         images: [
             "https://picsum.photos/seed/2017-1/800/600",
             "https://picsum.photos/seed/2017-2/800/600",
@@ -27,8 +27,8 @@ export const MILESTONES = [
     },
     {
         id: 'incubation-center-2018',
-        year: '2018',
-        title: 'Incubation Center',
+        year: 'Feb 2024',
+        title: 'AIR‑5 Breakthrough',
         description: 'Launched our dedicated incubation center to support early-stage startups.',
         images: [
             "https://picsum.photos/seed/2018-1/800/600",
@@ -40,8 +40,8 @@ export const MILESTONES = [
     },
     {
         id: 'national-recognition-2019',
-        year: '2019',
-        title: 'National Recognition',
+        year: '22 Nov 2024',
+        title: 'The Grand Carnival',
         description: 'Recognized as one of the top 10 E-Cells in the region.',
         images: [
             "https://picsum.photos/seed/2019-1/800/600",
@@ -52,8 +52,8 @@ export const MILESTONES = [
     },
     {
         id: 'virtual-transition-2020',
-        year: '2020',
-        title: 'Virtual Transition',
+        year: '2nd Feb 2025',
+        title: 'Crowned Champions',
         description: 'Successfully transitioned all operations online during the pandemic.',
         images: [
             "https://picsum.photos/seed/2020-1/800/600",
@@ -65,8 +65,8 @@ export const MILESTONES = [
     },
     {
         id: 'seed-funding-2021',
-        year: '2021',
-        title: 'Seed Funding',
+        year: '28 Feb 2025',
+        title: 'Igniting Innovation ',
         description: 'Facilitated seed funding for 5 student startups.',
         images: [
             "https://picsum.photos/seed/2021-1/800/600",
@@ -77,8 +77,8 @@ export const MILESTONES = [
     },
     {
         id: 'corporate-partnerships-2022',
-        year: '2022',
-        title: 'Corporate Partnerships',
+        year: '8 Apr 2025',
+        title: ' InspireX Sparks',
         description: 'Partnered with major industry players.',
         images: [
             "https://picsum.photos/seed/2022-1/800/600",
@@ -90,8 +90,8 @@ export const MILESTONES = [
     },
     {
         id: 'global-summit-2023',
-        year: '2023',
-        title: 'Global Summit',
+        year: '29 Apr 2025',
+        title: 'Runner‑Up Glory ',
         description: 'Hosted an international entrepreneurship summit.',
         images: [
             "https://picsum.photos/seed/2023-1/800/600",
@@ -102,23 +102,38 @@ export const MILESTONES = [
     },
     {
         id: 'sustainability-drive-2024',
-        year: '2024',
-        title: 'Sustainability Drive',
+        year: 'Sep 2025',
+        title: 'Scaling Heights',
         description: 'Launching clean-tech initiatives.',
-        images: ["https://picsum.photos/seed/future1/800/600"]
+         images: [
+            "https://picsum.photos/seed/2023-1/800/600",
+            "https://picsum.photos/seed/2023-2/800/600",
+            "https://picsum.photos/seed/2023-3/800/600",
+            "https://picsum.photos/seed/2023-4/800/600"
+        ]
     },
     {
         id: 'unicorn-pipeline-2025',
-        year: '2025',
-        title: 'Unicorn Pipeline',
+        year: '22 Nov 2025',
+        title: 'Auction Fever 2.0',
         description: 'Nurturing student-led unicorns.',
-        images: ["https://picsum.photos/seed/future2/800/600"]
+         images: [
+            "https://picsum.photos/seed/2023-1/800/600",
+            "https://picsum.photos/seed/2023-2/800/600",
+            "https://picsum.photos/seed/2023-3/800/600",
+            "https://picsum.photos/seed/2023-4/800/600"
+        ]
     },
     {
         id: 'state-honors-2026',
-        year: '2026',
-        title: 'State Honors',
+        year: '11 Dec 2025',
+        title: 'YESummit Nashik',
         description: 'Best E-Cell in the state.',
-        images: ["https://picsum.photos/seed/future3/800/600"]
+         images: [
+            "https://picsum.photos/seed/2023-1/800/600",
+            "https://picsum.photos/seed/2023-2/800/600",
+            "https://picsum.photos/seed/2023-3/800/600",
+            "https://picsum.photos/seed/2023-4/800/600"
+        ]
     }
 ]

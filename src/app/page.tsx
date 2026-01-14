@@ -2,9 +2,9 @@ import dynamic from 'next/dynamic'
 import Navbar from '@/components/Navbar'
 import Hero from '@/components/Hero'
 import Vision from '@/components/Vision'
-import Milestones from '@/components/Milestones'
 const AntiGravityMilestones = dynamic(() => import('@/components/AntiGravityMilestones'), { ssr: false })
 import Events from '@/components/Events'
+import EventShowcase from '@/components/EventShowcase'
 import TEC from '@/components/TEC'
 import Team from '@/components/Team'
 import Leadership from '@/components/Leadership'
@@ -18,9 +18,9 @@ export default function Home() {
       <Navbar />
       <Hero />
       <Vision />
-      <Milestones />
       <AntiGravityMilestones />
       <Events />
+      <EventShowcase />
       <TEC />
       <Team />
       <Leadership />

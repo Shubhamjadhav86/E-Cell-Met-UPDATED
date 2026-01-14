@@ -53,7 +53,7 @@ export default function StartupRegistration() {
 
     // Only swap on desktop if not already swapped
     if (isDesktop && !isSwapped) {
-      setTimeout(() => toggleSwap(), 100)
+      toggleSwap()
     }
   }
 
@@ -73,7 +73,7 @@ export default function StartupRegistration() {
       scale: [1, 1.05, 1.05, 1],
       zIndex: [1, 10, 10, 1],
       transition: {
-        duration: 0.8,
+        duration: 0.5,
         ease: [0.4, 0, 0.2, 1],
         times: [0, 0.2, 0.8, 1]
       }
@@ -84,7 +84,7 @@ export default function StartupRegistration() {
       scale: [1, 1.03, 1.03, 1],
       zIndex: [1, 5, 5, 1],
       transition: {
-        duration: 0.8,
+        duration: 0.5,
         ease: [0.4, 0, 0.2, 1],
         times: [0, 0.2, 0.8, 1]
       }
@@ -238,16 +238,6 @@ export default function StartupRegistration() {
                     </button>
                   </div>
 
-                  <div className="micro-stats">
-                    <div className="micro-stat">
-                      <span className="stat-val">50+</span>
-                      <span className="stat-lab">Startups</span>
-                    </div>
-                    <div className="micro-stat">
-                      <span className="stat-val">₹2Cr+</span>
-                      <span className="stat-lab">Funding</span>
-                    </div>
-                  </div>
                 </div>
               </motion.div>
             </div>
