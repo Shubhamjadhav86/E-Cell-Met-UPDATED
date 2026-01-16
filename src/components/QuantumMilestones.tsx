@@ -6,29 +6,6 @@ import Link from 'next/link'
 import { MILESTONES } from '../data/milestones'
 import '../styles/quantum-milestones.css'
 
-// 11 Milestones as requested
-const EXTENDED_MILESTONES = [
-    ...MILESTONES,
-    {
-        id: 'future-vision-1',
-        year: '2024',
-        title: 'Sustainability Drive',
-        images: ["https://picsum.photos/seed/future1/800/600"]
-    },
-    {
-        id: 'future-vision-2',
-        year: '2025',
-        title: 'Unicorn Pipeline',
-        images: ["https://picsum.photos/seed/future2/800/600"]
-    },
-    {
-        id: 'future-vision-3',
-        year: '2026',
-        title: 'State Honors',
-        images: ["https://picsum.photos/seed/future3/800/600"]
-    }
-]
-
 export default function QuantumMilestones() {
     return (
         <section className="quantum-milestones-section">
@@ -63,11 +40,11 @@ export default function QuantumMilestones() {
                 </motion.div>
 
                 {/* Orbiting Milestones */}
-                {EXTENDED_MILESTONES.map((milestone, index) => {
+                {MILESTONES.map((milestone, index) => {
                     // Different radii and speeds for a natural feel
                     const radius = 130 + (index * 35)
                     const duration = 20 + (index * 4) // Outer planets move slower
-                    const initialRotate = (index * (360 / EXTENDED_MILESTONES.length))
+                    const initialRotate = (index * (360 / MILESTONES.length))
 
                     return (
                         <React.Fragment key={milestone.id}>

@@ -1,18 +1,21 @@
 import React from 'react'
+import { notFound } from 'next/navigation'
 import { MILESTONES } from '../../../data/milestones'
 import MilestoneDetailView from '../components/MilestoneDetailView'
 
 export async function generateStaticParams() {
     return MILESTONES.map((milestone) => ({
-        id: milestone.id,
+        slug: milestone.id,
     }))
 }
 
-export default function MilestoneStartPage({ params }: { params: { id: string } }) {
-    const { id } = params
-    const milestone = MILESTONES.find(m => m.id === id)
+export default function MilestoneStartPage({ params }: { params: { slug: string } }) {
+    const { slug } = params
+    const milestone = MILESTONES.find(m => m.id === slug)
 
-    if (!milestone) return null
+    if (!milestone) {
+        notFound()
+    }
 
     return <MilestoneDetailView milestone={milestone} />
 }

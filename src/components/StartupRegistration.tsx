@@ -38,22 +38,50 @@ export default function StartupRegistration() {
     setFormData(prev => ({ ...prev, [fieldName]: value }))
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
 
-    // BACKEND INTEGRATION POINT
-    console.log('Submitting Form Data:', formData)
+    // Map frontend fields to backend schema
+    const payload = {
+      startupName: formData.startup,
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      stage: formData.stage,
+      domain: formData.domain,
+      website: formData.website,
+      idea: formData.pitch,
+      images: [] // Image upload logic can be added later
+    }
 
-    setIsSubmitted(true)
+    try {
+      const response = await fetch('/api/startup', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(payload),
+      })
 
-    // Auto-reset success message after 2 seconds
-    setTimeout(() => {
-      setIsSubmitted(false)
-    }, 2000)
+      const data = await response.json()
 
-    // Only swap on desktop if not already swapped
-    if (isDesktop && !isSwapped) {
-      toggleSwap()
+      if (data.success) {
+        setIsSubmitted(true)
+        // Auto-reset success message after 2 seconds
+        setTimeout(() => {
+          setIsSubmitted(false)
+        }, 2000)
+
+        // Only swap on desktop if not already swapped
+        if (isDesktop && !isSwapped) {
+          toggleSwap()
+        }
+      } else {
+        alert(`Registration failed: ${data.message || 'Unknown error'}`)
+      }
+    } catch (error) {
+      console.error('Error submitting form:', error)
+      alert('An error occurred while submitting the form. Please try again.')
     }
   }
 
