@@ -343,7 +343,26 @@ export default function AntiGravityMilestones() {
 
     return (
         <section ref={sectionRef} className="quantum-network-section" id="milestones-3d">
-            <video autoPlay loop muted playsInline preload="auto" className="milestones-bg-video" src="/assets/redbest.mp4"></video>
+            <div className="star-field">
+                {Array.from({ length: 200 }).map((_, i) => {
+                    const moveX = (Math.random() - 0.5) * 200;
+                    const moveY = (Math.random() - 0.5) * 200;
+                    return (
+                        <div
+                            key={i}
+                            className="star"
+                            style={{
+                                left: `${Math.random() * 100}%`,
+                                top: `${Math.random() * 100}%`,
+                                animationDelay: `${Math.random() * 3}s`,
+                                animationDuration: `${3 + Math.random() * 4}s`,
+                                ['--move-x' as any]: `${moveX}px`,
+                                ['--move-y' as any]: `${moveY}px`,
+                            }}
+                        />
+                    );
+                })}
+            </div>
 
             <div className="milestones-header-content">
                 <h2 className="milestones-main-title">Our <span className="highlight-red">Milestones</span></h2>
