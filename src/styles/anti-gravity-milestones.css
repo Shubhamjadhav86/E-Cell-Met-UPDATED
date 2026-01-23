@@ -13,17 +13,45 @@
     /* Allow touch interaction for 3D scene */
 }
 
-/* VIDEO LAYER - MUST REMAIN VISIBLE */
-.milestones-bg-video {
+/* STAR FIELD BACKGROUND */
+.star-field {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    object-fit: cover;
     z-index: 0;
     pointer-events: none;
-    opacity: 0.4;
+    background: radial-gradient(ellipse at center, #1a1a2e 0%, #000000 100%);
+    overflow: hidden;
+}
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: starMove linear infinite, twinkle linear infinite;
+    box-shadow: 0 0 3px rgba(255, 255, 255, 0.8);
+}
+
+@keyframes starMove {
+    0% {
+        transform: translate(0, 0);
+    }
+    100% {
+        transform: translate(var(--move-x, -100px), var(--move-y, 100px));
+    }
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: 0.2;
+    }
+    50% {
+        opacity: 1;
+    }
 }
 
 .milestones-header-content {
