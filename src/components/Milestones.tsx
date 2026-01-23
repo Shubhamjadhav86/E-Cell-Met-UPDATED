@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
 import '../styles/milestones.css'
-import { MILESTONES } from '../data/milestones'
+const MILESTONES: any[] = [] // Static data removed. Use API if revived.
 
 export default function Milestones() {
   // Infinite scroll list - Quadrupled for seamless looping

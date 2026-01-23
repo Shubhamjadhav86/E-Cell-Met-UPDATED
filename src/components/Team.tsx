@@ -125,7 +125,7 @@ export const TEAM_SEED = [
     role: 'Marketing Team',
     email: 'abhishekpawar2005@gmail.com',
     linkedin: 'https://linkedin.com/in/pawar-abhishek17',
-    image: '/assets/seed team/Abhishek M.png'
+    image: '/assets/Abhishek dada.jpeg'
   },
   {
     name: 'Snehal Deshmukh',

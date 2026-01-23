@@ -2,9 +2,13 @@
 
 import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { useRouter } from 'next/navigation'
 import '../styles/startup-registration.css'
 
 export default function StartupRegistration() {
+  const router = useRouter()
+  const fileInputRef = React.useRef<HTMLInputElement>(null)
+  const fileInputMobileRef = React.useRef<HTMLInputElement>(null)
   const [isSwapped, setIsSwapped] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [isDesktop, setIsDesktop] = useState(true)
@@ -41,7 +45,36 @@ export default function StartupRegistration() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
 
-    // Map frontend fields to backend schema
+    // 1. Upload images if any
+    let uploadedImagePaths: string[] = []
+    const fileInput = isDesktop ? fileInputRef.current : fileInputMobileRef.current
+
+    if (fileInput && fileInput.files && fileInput.files.length > 0) {
+      const uploadFormData = new FormData()
+      Array.from(fileInput.files).forEach(file => {
+        uploadFormData.append('files', file)
+      })
+
+      try {
+        const uploadResponse = await fetch('/api/upload/startup-images', {
+          method: 'POST',
+          body: uploadFormData,
+        })
+        const uploadData = await uploadResponse.json()
+        if (uploadData.success) {
+          uploadedImagePaths = uploadData.images
+        } else {
+          alert(`Image upload failed: ${uploadData.message}`)
+          return
+        }
+      } catch (error) {
+        console.error('Error uploading images:', error)
+        alert('An error occurred during image upload.')
+        return
+      }
+    }
+
+    // 2. Submit startup data
     const payload = {
       startupName: formData.startup,
       name: formData.name,
@@ -51,7 +84,7 @@ export default function StartupRegistration() {
       domain: formData.domain,
       website: formData.website,
       idea: formData.pitch,
-      images: [] // Image upload logic can be added later
+      images: uploadedImagePaths
     }
 
     try {
@@ -188,7 +221,14 @@ export default function StartupRegistration() {
                       <div className="form-group">
                         <label htmlFor="images">Images (Max 10)</label>
                         <div className="file-upload-wrapper">
-                          <input type="file" id="images" className="file-input" multiple accept="image/*" />
+                          <input
+                            type="file"
+                            id="images"
+                            className="file-input"
+                            multiple
+                            accept="image/*"
+                            ref={fileInputRef}
+                          />
                           <label htmlFor="images" className="file-label">
                             <div className="upload-icon">
                               <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -261,7 +301,7 @@ export default function StartupRegistration() {
                       )}
                     </AnimatePresence>
 
-                    <button type="button" className="btn-secondary" onClick={toggleSwap}>
+                    <button type="button" className="btn-secondary" onClick={() => router.push('/view-startups')}>
                       {isSwapped ? "View Form" : "View Startups"}
                     </button>
                   </div>
@@ -321,6 +361,17 @@ export default function StartupRegistration() {
                   </select>
                 </div>
                 <div className="form-group">
+                  <label htmlFor="images-m">Images (Max 10)</label>
+                  <input
+                    type="file"
+                    id="images-m"
+                    className="input-field"
+                    multiple
+                    accept="image/*"
+                    ref={fileInputMobileRef}
+                  />
+                </div>
+                <div className="form-group">
                   <label htmlFor="pitch-m">Description</label>
                   <textarea id="pitch-m" className="input-field textarea-field" placeholder="Describe your startup..." value={formData.pitch} onChange={handleInputChange} required></textarea>
                 </div>
@@ -349,7 +400,7 @@ export default function StartupRegistration() {
                     Register Startup
                     <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                   </button>
-                  <button type="button" className="btn-secondary btn-view-mobile" onClick={toggleSwap}>
+                  <button type="button" className="btn-secondary btn-view-mobile" onClick={() => router.push('/view-startups')}>
                     View Startups
                   </button>
                 </div>

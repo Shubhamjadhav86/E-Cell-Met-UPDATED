@@ -73,6 +73,32 @@
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 }
 
+/* Red Flow Animation (User Request) */
+.feature-card::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 23, 68, 0.08), transparent);
+    /* Subtle Red Shine */
+    transform: translateX(-100%);
+    animation: redFlow 3s infinite linear;
+    pointer-events: none;
+    z-index: 2;
+}
+
+@keyframes redFlow {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(100%);
+    }
+}
+
 .feature-header {
     display: flex;
     align-items: center;
@@ -144,27 +170,25 @@
         min-height: auto;
     }
 
+    /* Minimal Design Overrides (User Request) */
     .feature-card::before {
-        width: 150px;
-        height: 150px;
-        right: -60px;
-    }
-
-    .feature-header {
-        gap: 0.75rem;
-        /* Reduced gap */
-        margin-bottom: 0.5rem;
-    }
-
-    .feature-header h3 {
-        font-size: 1rem;
-        /* Reduced heading sizing */
+        display: none !important;
+        /* Remove colored glow */
     }
 
     .feature-icon-wrapper {
+        background: transparent !important;
+        border: 1px solid rgba(255, 255, 255, 0.2) !important;
+        color: #ffffff !important;
+        /* Force white icon */
         width: 2.5rem;
         /* Smaller icon wrapper */
         height: 2.5rem;
+    }
+
+    .feature-icon-wrapper svg {
+        stroke: #ffffff !important;
+        /* Ensure stroke is white */
     }
 
     .feature-content p {

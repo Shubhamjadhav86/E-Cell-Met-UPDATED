@@ -61,6 +61,14 @@
     touch-action: none;
 }
 
+@media (min-width: 1024px) {
+    .three-canvas-container {
+        transform: translateX(15%);
+        width: 100%;
+        /* Ensure it doesn't overflow horizontally if not desired, but overflow hidden is on parent */
+    }
+}
+
 .three-canvas-container.galaxy-bg {
     opacity: 0.8;
 }

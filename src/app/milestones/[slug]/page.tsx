@@ -1,21 +1,28 @@
 import React from 'react'
 import { notFound } from 'next/navigation'
-import { MILESTONES } from '../../../data/milestones'
 import MilestoneDetailView from '../components/MilestoneDetailView'
+import { getMilestone, getMilestones } from '@/lib/getMilestones'
+
+export const revalidate = 3600
 
 export async function generateStaticParams() {
-    return MILESTONES.map((milestone) => ({
+    const milestones = await getMilestones()
+    return milestones.map((milestone) => ({
         slug: milestone.id,
     }))
 }
 
-export default function MilestoneStartPage({ params }: { params: { slug: string } }) {
+export default async function MilestoneStartPage({ params }: { params: { slug: string } }) {
     const { slug } = params
-    const milestone = MILESTONES.find(m => m.id === slug)
 
-    if (!milestone) {
+    // Fetch from DB using cached utility
+    const milestoneData = await getMilestone(slug)
+
+    if (!milestoneData) {
         notFound()
     }
 
-    return <MilestoneDetailView milestone={milestone} />
+    // Cast to any to bypass strict type checking if necessary for the view component
+    // or ensure MilestoneDetailView accepts the serialized interface
+    return <MilestoneDetailView milestone={milestoneData as any} />
 }

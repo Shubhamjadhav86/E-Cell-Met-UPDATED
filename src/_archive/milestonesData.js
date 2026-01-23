@@ -1,3 +1,4 @@
+// [ARCHIVED] This file is an example/backup. Real data is fetched from the MongoDB database via /api/milestones.
 const milestonesData = [
 
     {

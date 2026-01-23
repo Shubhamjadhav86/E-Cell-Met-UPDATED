@@ -2,7 +2,6 @@
 
 import React from 'react'
 import { motion } from 'framer-motion'
-import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import '@/styles/events-page.css'
 
@@ -62,7 +61,6 @@ const EVENT_DATA = [
 export default function EventsPage() {
     return (
         <div className="events-page-container">
-            <Navbar />
 
             {/* HERO SECTION */}
             <section className="events-hero">

@@ -54,6 +54,17 @@ body {
   padding: 0 1rem;
 }
 
+/* Navbar spacing utility */
+.pt-navbar {
+  padding-top: 80px;
+}
+
+@media (max-width: 768px) {
+  .pt-navbar {
+    padding-top: 90px;
+  }
+}
+
 .text-primary {
   color: var(--primary-color) !important;
 }

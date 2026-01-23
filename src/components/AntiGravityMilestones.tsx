@@ -4,10 +4,10 @@ import React, { useRef, useState, useMemo, useEffect } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { OrbitControls, Sphere, Html } from '@react-three/drei'
 import * as THREE from 'three'
-import { MILESTONES } from '../data/milestones'
+// import { MILESTONES } from '../data/milestones' // REMOVED
 import '../styles/anti-gravity-milestones.css'
 
-const EXTENDED_MILESTONES = MILESTONES
+const EXTENDED_MILESTONES: any[] = [] // Removed static data fallback
 
 // Connection pairs for network lines
 const CONNECTIONS = [
@@ -99,7 +99,14 @@ function NetworkNode({ milestone, position, index, onHoverChange, onSelect }: { 
     const texture = useMemo(() => {
         if (typeof window === 'undefined') return null
         const loader = new THREE.TextureLoader()
-        const tex = loader.load(milestone.images[0])
+        // Use the first image if available, otherwise fallback to the E-Cell logo
+        const imagePath = (milestone.images && milestone.images.length > 0 && milestone.images[0])
+            ? milestone.images[0]
+            : '/assets/ecell png.png'
+
+        const tex = loader.load(imagePath, undefined, undefined, (err) => {
+            console.warn(`Failed to load texture for milestone ${milestone.title}:`, err)
+        })
         tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping
         return tex
     }, [milestone.images])
@@ -132,7 +139,7 @@ function NetworkNode({ milestone, position, index, onHoverChange, onSelect }: { 
                 <Html position={[0, -1.2, 0]} center className="quantum-node-label" pointerEvents="none">
                     <div className="quantum-label-content">
                         <div className="quantum-year">{milestone.year}</div>
-                        <div className="quantum-title">{milestone.title}</div>
+                        <div className="quantum-title">{milestone.title.replace(/([\u2600-\u27BF]|[\uD83C-\uD83E][\uDC00-\uDFFF])/g, '')}</div>
                     </div>
                 </Html>
             )}
@@ -186,7 +193,8 @@ function ParticleTrail({ start, end }: { start: [number, number, number]; end: [
     )
 }
 
-function Scene({ onSelect }: { onSelect: (index: number) => void }) {
+
+function Scene({ milestones, onSelect }: { milestones: any[]; onSelect: (index: number) => void }) {
     const [anyHovered, setAnyHovered] = useState(false)
     const [isMobile, setIsMobile] = useState(false)
 
@@ -196,12 +204,28 @@ function Scene({ onSelect }: { onSelect: (index: number) => void }) {
 
     const nodePositions = useMemo(() => {
         const radius = 8
-        return EXTENDED_MILESTONES.map((_, i) => {
-            const angle = (i / EXTENDED_MILESTONES.length) * Math.PI * 2
+        return milestones.map((_, i) => {
+            const angle = (i / milestones.length) * Math.PI * 2
             const height = Math.sin(i * 0.5) * 3
             return [Math.cos(angle) * radius, height, Math.sin(angle) * radius] as [number, number, number]
         })
-    }, [])
+    }, [milestones])
+
+    // Generate dynamic connections based on available milestones
+    const dynamicConnections = useMemo(() => {
+        const conns: [number, number][] = []
+        const len = milestones.length
+        if (len < 2) return conns
+
+        for (let i = 0; i < len; i++) {
+            // Sequential connection
+            if (i < len - 1) conns.push([i, i + 1])
+
+            // Cross connection (skip 2) - matching the original pattern roughly
+            if (i + 3 < len) conns.push([i, i + 3])
+        }
+        return conns
+    }, [milestones.length])
 
     return (
         <>
@@ -219,9 +243,9 @@ function Scene({ onSelect }: { onSelect: (index: number) => void }) {
             />
             <ambientLight intensity={0.3} />
             <pointLight position={[0, 0, 0]} intensity={1} color="#dc2626" />
-            {EXTENDED_MILESTONES.map((milestone, i) => (
+            {milestones.map((milestone, i) => (
                 <NetworkNode
-                    key={milestone.id}
+                    key={milestone._id || milestone.id}
                     milestone={milestone}
                     position={nodePositions[i]}
                     index={i}
@@ -229,7 +253,7 @@ function Scene({ onSelect }: { onSelect: (index: number) => void }) {
                     onSelect={onSelect}
                 />
             ))}
-            {CONNECTIONS.map(([start, end], i) => (
+            {dynamicConnections.map(([start, end], i) => (
                 <group key={i}>
                     <ConnectionLine start={nodePositions[start]} end={nodePositions[end]} />
                     <ParticleTrail start={nodePositions[start]} end={nodePositions[end]} />
@@ -239,7 +263,60 @@ function Scene({ onSelect }: { onSelect: (index: number) => void }) {
     )
 }
 
-export default function AntiGravityMilestones() {
+function NavCard({ milestone, index, isActive, onClick }: { milestone: any; index: number; isActive: boolean; onClick: () => void }) {
+    // Fixed image (no loop)
+    const currentImage = milestone.images && milestone.images.length > 0
+        ? milestone.images[0]
+        : '/assets/ecell png.png'
+
+    return (
+        <div
+            className={`milestone-nav-item ${isActive ? 'active' : ''}`}
+            onClick={onClick}
+        >
+            <div className="nav-globe-wrapper">
+                <img
+                    src={currentImage}
+                    alt={milestone.title}
+                    className="nav-globe-img"
+                />
+                <div className="nav-globe-glow"></div>
+            </div>
+            <div className="nav-label">
+                <span className="nav-year">{milestone.year.toString().split(' ').pop()}</span>
+                <span className="nav-title">{milestone.title.replace(/([\u2600-\u27BF]|[\uD83C-\uD83E][\uDC00-\uDFFF])/g, '')}</span>
+            </div>
+        </div>
+    )
+}
+
+export default function AntiGravityMilestones({ initialMilestones }: { initialMilestones?: any[] }) {
+    // Initialize with prop data or empty array
+    const [milestones, setMilestones] = useState(initialMilestones || [])
+
+    // Fetch data from API only if no initial data provided
+    useEffect(() => {
+        if (initialMilestones && initialMilestones.length > 0) return
+
+        const fetchMilestones = async () => {
+            try {
+                const res = await fetch('/api/milestones')
+                if (!res.ok) return
+                const data = await res.json()
+
+                // Only use API data if it's a non-empty array
+                if (Array.isArray(data) && data.length > 0) {
+                    setMilestones(data)
+                }
+            } catch (error) {
+                console.error("Failed to fetch milestones:", error)
+                // Here we could set a fallback if we had one imported
+            }
+        }
+
+        fetchMilestones()
+    }, [initialMilestones])
+
     const [isVisible, setIsVisible] = useState(false)
     const [isMobile, setIsMobile] = useState(false)
     const [activeIndex, setActiveIndex] = useState(0)
@@ -310,10 +387,12 @@ export default function AntiGravityMilestones() {
             return
         }
         const interval = setInterval(() => {
-            setCardImgIndex((prev) => (prev + 1) % selectedMilestone.images.length)
+            if (activeMilestone && activeMilestone.images && activeMilestone.images.length > 0) {
+                setCardImgIndex((prev) => (prev + 1) % activeMilestone.images.length)
+            }
         }, 3000)
         return () => clearInterval(interval)
-    }, [showCard, activeIndex])
+    }, [showCard, activeIndex, milestones])
 
     const isProgrammaticScroll = useRef(false)
 
@@ -339,11 +418,11 @@ export default function AntiGravityMilestones() {
         }
     }
 
-    const selectedMilestone = MILESTONES[activeIndex]
+    const activeMilestone = milestones[activeIndex] || milestones[0]
 
     return (
         <section ref={sectionRef} className="quantum-network-section" id="milestones-3d">
-            <video autoPlay loop muted playsInline preload="auto" className="milestones-bg-video" src="/assets/redbest.mp4"></video>
+            <video autoPlay loop muted playsInline preload="auto" className="milestones-bg-video" style={{ opacity: 0.15 }} src="/assets/redbest.mp4"></video>
 
             <div className="milestones-header-content">
                 <h2 className="milestones-main-title">Our <span className="highlight-red">Milestones</span></h2>
@@ -351,30 +430,24 @@ export default function AntiGravityMilestones() {
             </div>
 
             <div className="three-canvas-container galaxy-bg">
-                <Canvas camera={{ position: [0, 5, isMobile ? 22 : 15], fov: 60 }}>
+                {/* Shifted camera x-position to -5 on PC to move system to the right */}
+                <Canvas camera={{ position: [isMobile ? 0 : -10, 5, isMobile ? 38 : 50], fov: 60 }}>
                     <React.Suspense fallback={null}>
-                        <Scene onSelect={handleSelectMilestone} />
+                        <Scene milestones={milestones} onSelect={handleSelectMilestone} />
                     </React.Suspense>
                 </Canvas>
             </div>
 
             <div className="milestone-vertical-nav-container">
                 <div className="milestone-vertical-nav" ref={navRef}>
-                    {MILESTONES.map((m, i) => (
-                        <div
-                            key={m.id}
-                            className={`milestone-nav-item ${i === activeIndex ? 'active' : ''}`}
+                    {milestones.map((m, i) => (
+                        <NavCard
+                            key={m._id || m.id}
+                            milestone={m}
+                            index={i}
+                            isActive={i === activeIndex}
                             onClick={() => handleSelectMilestone(i)}
-                        >
-                            <div className="nav-globe-wrapper">
-                                <img src={m.images[0]} alt={m.title} className="nav-globe-img" />
-                                <div className="nav-globe-glow"></div>
-                            </div>
-                            <div className="nav-label">
-                                <span className="nav-year">{m.year.split(' ').pop()}</span>
-                                <span className="nav-title">{m.title}</span>
-                            </div>
-                        </div>
+                        />
                     ))}
                 </div>
             </div>
@@ -383,28 +456,34 @@ export default function AntiGravityMilestones() {
                 <div className="active-card-content" key={activeIndex}>
                     <div className="active-card-close" onClick={() => setShowCard(false)}>×</div>
 
-                    <div className="active-card-top">
-                        <div className="active-card-image-slider">
-                            {selectedMilestone.images.map((img, idx) => (
-                                <img
-                                    key={idx}
-                                    src={img}
-                                    alt={selectedMilestone.title}
-                                    className={`active-slider-img ${idx === cardImgIndex ? 'visible' : ''}`}
-                                />
-                            ))}
-                        </div>
-                        <div className="active-card-info">
-                            <div className="active-year">{selectedMilestone.year}</div>
-                            <h3 className="active-title">{selectedMilestone.title}</h3>
-                            <p className="active-description">{selectedMilestone.description}</p>
-                            <div className="active-actions">
-                                <button className="quantum-view-more" onClick={() => window.location.href = `/milestones/${selectedMilestone.id}`}>
-                                    READ FULL STORY
-                                </button>
+                    {activeMilestone && (
+                        <div className="active-card-top">
+                            <div className="active-card-image-slider">
+                                {activeMilestone.images && activeMilestone.images.length > 0 ? (
+                                    activeMilestone.images.map((img: string, idx: number) => (
+                                        <img
+                                            key={idx}
+                                            src={img}
+                                            alt={activeMilestone.title}
+                                            className={`active-slider-img ${idx === cardImgIndex ? 'visible' : ''}`}
+                                        />
+                                    ))
+                                ) : (
+                                    <div className="bg-gray-800 w-full h-full flex items-center justify-center text-gray-400">No Image</div>
+                                )}
+                            </div>
+                            <div className="active-card-info">
+                                <div className="active-year">{activeMilestone.year}</div>
+                                <h3 className="active-title">{activeMilestone.title.replace(/([\u2600-\u27BF]|[\uD83C-\uD83E][\uDC00-\uDFFF])/g, '')}</h3>
+                                <p className="active-description">{activeMilestone.description || activeMilestone.shortDescription || activeMilestone.longDescription}</p>
+                                <div className="active-actions">
+                                    <button className="quantum-view-more" onClick={() => window.location.href = `/milestones/${activeMilestone.id || activeMilestone._id}`}>
+                                        READ FULL STORY
+                                    </button>
+                                </div>
                             </div>
                         </div>
-                    </div>
+                    )}
                 </div>
             </div>
 
@@ -438,7 +517,7 @@ export default function AntiGravityMilestones() {
                         if (!nav) return
                         const isHorizontal = window.innerWidth <= 768
                         if (isHorizontal) {
-                            const newIndex = Math.min(MILESTONES.length - 1, activeIndex + 1)
+                            const newIndex = Math.min(milestones.length - 1, activeIndex + 1)
                             const item = nav.children[newIndex] as HTMLElement
                             nav.scrollTo({ left: item.offsetLeft - nav.offsetWidth / 2 + item.offsetWidth / 2, behavior: 'smooth' })
                         } else {

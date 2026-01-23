@@ -1,3 +1,5 @@
+// [ARCHIVED] This file is an example/backup. Real data is fetched from the MongoDB database via /api/milestones.
+
 export const MILESTONES = [
     {
         id: 'inception-2016',

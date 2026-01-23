@@ -105,6 +105,12 @@
     cursor: pointer;
 }
 
+.tec-select option {
+    background-color: #1a1a1a;
+    color: white;
+    padding: 10px;
+}
+
 .premium-success-icon {
     width: 100px;
     height: 100px;

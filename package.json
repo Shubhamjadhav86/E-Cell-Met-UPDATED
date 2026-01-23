@@ -6,12 +6,14 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "seed:milestones": "npx tsx scripts/seed-milestones.ts"
   },
   "dependencies": {
     "@react-three/drei": "^9.88.2",
     "@react-three/fiber": "^8.13.1",
     "@react-three/postprocessing": "^3.0.4",
+    "@types/dotenv": "^6.1.1",
     "@types/multer": "^1.4.11",
     "@types/node": "^20",
     "@types/react": "^18",
@@ -21,6 +23,7 @@
     "buffer": "^6.0.3",
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.0.0",
+    "dotenv": "^17.2.3",
     "eslint": "^8",
     "eslint-config-next": "14.0.0",
     "framer-motion": "^10.16.5",

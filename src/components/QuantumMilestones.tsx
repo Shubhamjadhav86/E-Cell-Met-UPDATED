@@ -3,7 +3,7 @@
 import React from 'react'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
-import { MILESTONES } from '../data/milestones'
+const MILESTONES: any[] = [] // Static data removed. Use API if revived.
 import '../styles/quantum-milestones.css'
 
 export default function QuantumMilestones() {
