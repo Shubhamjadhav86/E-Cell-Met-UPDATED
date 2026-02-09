@@ -18,17 +18,53 @@ export default function TECPage() {
         description: ''
     })
 
+    const [loading, setLoading] = useState(false)
+    const [error, setError] = useState('')
+    const [errors, setErrors] = useState<{ [key: string]: string }>({})
+
     const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target
         if (name === 'description' && value.length > 300) return
         setFormData(prev => ({ ...prev, [name]: value }))
+        // Clear error when typing
+        if (errors[name]) {
+            setErrors(prev => ({ ...prev, [name]: '' }))
+        }
     }
 
-    const [loading, setLoading] = useState(false)
-    const [error, setError] = useState('')
+    const validateForm = () => {
+        const newErrors: { [key: string]: string } = {}
+        if (!formData.fullName.trim()) newErrors.fullName = "Full name is required"
+
+        // Email validation
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+        if (!formData.email.trim()) {
+            newErrors.email = "Email is required"
+        } else if (!emailRegex.test(formData.email)) {
+            newErrors.email = "Please enter a valid email address"
+        }
+
+        // WhatsApp validation (10 digits)
+        if (!formData.whatsapp.trim()) {
+            newErrors.whatsapp = "WhatsApp number is required"
+        } else if (formData.whatsapp.replace(/\D/g, '').length < 10) {
+            newErrors.whatsapp = "Enter a valid 10-digit number"
+        }
+
+        if (!formData.startupName.trim()) newErrors.startupName = "Startup name is required"
+        if (!formData.domain) newErrors.domain = "Please select a domain"
+        if (!formData.stage) newErrors.stage = "Please select a stage"
+        if (!formData.description.trim()) newErrors.description = "Description is required"
+
+        setErrors(newErrors)
+        return Object.keys(newErrors).length === 0
+    }
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault()
+
+        if (!validateForm()) return
+
         setLoading(true)
         setError('')
 
@@ -149,17 +185,17 @@ export default function TECPage() {
                                                     viewport={{ once: true }}
                                                     transition={{ duration: 0.5, delay: 0.4 + (index * 0.1) }}
                                                 >
-                                                    <label htmlFor={field.id}>{field.label}</label>
+                                                    <label htmlFor={field.id}>{field.label} <span className="text-red-500">*</span></label>
                                                     <input
                                                         type={field.type}
                                                         id={field.id}
                                                         name={field.id}
-                                                        className="premium-input"
+                                                        className={`premium-input ${errors[field.id] ? 'border-red-500/50 focus:border-red-500' : ''}`}
                                                         placeholder={field.placeholder}
                                                         value={(formData as any)[field.id]}
                                                         onChange={handleInputChange}
-                                                        required
                                                     />
+                                                    {errors[field.id] && <span className="text-red-500 text-xs mt-1">{errors[field.id]}</span>}
                                                 </motion.div>
                                             ))}
 
@@ -170,14 +206,13 @@ export default function TECPage() {
                                                 viewport={{ once: true }}
                                                 transition={{ duration: 0.5, delay: 0.8 }}
                                             >
-                                                <label htmlFor="domain">Domain / Category</label>
+                                                <label htmlFor="domain">Domain / Category <span className="text-red-500">*</span></label>
                                                 <select
                                                     id="domain"
                                                     name="domain"
-                                                    className="premium-input tec-select"
+                                                    className={`premium-input tec-select ${errors.domain ? 'border-red-500/50 focus:border-red-500' : ''}`}
                                                     value={formData.domain}
                                                     onChange={handleInputChange}
-                                                    required
                                                 >
                                                     <option value="" disabled>Select domain</option>
                                                     <option value="Tech">Tech</option>
@@ -187,6 +222,7 @@ export default function TECPage() {
                                                     <option value="Agri">Agri</option>
                                                     <option value="Other">Other</option>
                                                 </select>
+                                                {errors.domain && <span className="text-red-500 text-xs mt-1">{errors.domain}</span>}
                                             </motion.div>
 
                                             <motion.div
@@ -196,14 +232,13 @@ export default function TECPage() {
                                                 viewport={{ once: true }}
                                                 transition={{ duration: 0.5, delay: 0.9 }}
                                             >
-                                                <label htmlFor="stage">Current Stage</label>
+                                                <label htmlFor="stage">Current Stage <span className="text-red-500">*</span></label>
                                                 <select
                                                     id="stage"
                                                     name="stage"
-                                                    className="premium-input tec-select"
+                                                    className={`premium-input tec-select ${errors.stage ? 'border-red-500/50 focus:border-red-500' : ''}`}
                                                     value={formData.stage}
                                                     onChange={handleInputChange}
-                                                    required
                                                 >
                                                     <option value="" disabled>Select stage</option>
                                                     <option value="Idea">Idea</option>
@@ -211,6 +246,7 @@ export default function TECPage() {
                                                     <option value="MVP">MVP</option>
                                                     <option value="Early Revenue">Early Revenue</option>
                                                 </select>
+                                                {errors.stage && <span className="text-red-500 text-xs mt-1">{errors.stage}</span>}
                                             </motion.div>
                                         </div>
 
@@ -221,19 +257,21 @@ export default function TECPage() {
                                             viewport={{ once: true }}
                                             transition={{ duration: 0.5, delay: 1.0 }}
                                         >
-                                            <label htmlFor="description">Short Description</label>
+                                            <label htmlFor="description">Short Description <span className="text-red-500">*</span></label>
                                             <textarea
                                                 id="description"
                                                 name="description"
-                                                className="premium-input tec-textarea"
+                                                className={`premium-input tec-textarea ${errors.description ? 'border-red-500/50 focus:border-red-500' : ''}`}
                                                 placeholder="Tell us about your startup vision..."
                                                 value={formData.description}
                                                 onChange={handleInputChange}
-                                                required
                                             ></textarea>
-                                            <span className="char-count text-gray-500 mt-2 block text-right font-medium">
-                                                {formData.description.length}/300
-                                            </span>
+                                            <div className="flex justify-between mt-2">
+                                                {errors.description && <span className="text-red-500 text-xs">{errors.description}</span>}
+                                                <span className="char-count text-gray-500 text-xs font-medium ml-auto">
+                                                    {formData.description.length}/300
+                                                </span>
+                                            </div>
                                         </motion.div>
 
                                         <motion.button
@@ -245,7 +283,13 @@ export default function TECPage() {
                                             viewport={{ once: true }}
                                             transition={{ duration: 0.5, delay: 1.1 }}
                                         >
-                                            <span>{loading ? 'Submitting...' : 'Send Join Request'}</span>
+                                            {loading && (
+                                                <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                                                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                                </svg>
+                                            )}
+                                            <span>{loading ? 'Submitting Request...' : 'Send Join Request'}</span>
                                             {!loading && (
                                                 <svg className="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />

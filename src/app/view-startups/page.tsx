@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Footer from '@/components/Footer'
 import { useRouter } from 'next/navigation'
+import TeamBackground from '@/components/TeamBackground'
 
 interface Startup {
     _id: string;
@@ -23,96 +24,103 @@ const StartupCard = ({ startup, index }: { startup: Startup; index: number }) =>
 
     useEffect(() => {
         if (!startup.images || startup.images.length <= 1) return;
-
         const interval = setInterval(() => {
             setCurrentImageIndex((prev) => (prev + 1) % startup.images.length);
-        }, 2000);
-
+        }, 3000);
         return () => clearInterval(interval);
     }, [startup.images]);
 
     return (
         <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.4, delay: index * 0.1 }}
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: index * 0.08 }}
             onClick={() => router.push(`/startups/${startup._id}`)}
-            className="group relative bg-[#1E1E1E] border border-white/10 rounded-2xl hover:border-[#FF1744]/30 transition-all duration-300 backdrop-blur-sm overflow-hidden flex flex-col cursor-pointer"
+            className="group relative bg-[#0F0F0F] border border-white/5 rounded-[2rem] hover:border-[#FF1744]/40 transition-all duration-500 backdrop-blur-xl overflow-hidden flex flex-col cursor-pointer shadow-2xl"
+            style={{
+                boxShadow: '0 20px 40px rgba(0,0,0,0.4)',
+            }}
         >
-            {/* Startup Image/Thumbnail Slider - Adjusted height for mobile */}
-            <div className="relative h-40 md:h-48 w-full overflow-hidden bg-black/40">
+            {/* --- INTERNAL THEME ELEMENTS --- */}
+            {/* Subtle Dot Grid */}
+            <div className="absolute inset-0 opacity-[0.03] pointer-events-none"
+                style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, white 1px, transparent 0)', backgroundSize: '24px 24px' }} />
+
+            {/* Background Glows */}
+            <div className="absolute -top-20 -right-20 w-40 h-40 bg-[#FF1744]/10 blur-[60px] rounded-full group-hover:bg-[#FF1744]/20 transition-all duration-700" />
+            <div className="absolute -bottom-20 -left-20 w-40 h-40 bg-[#FF1744]/5 blur-[60px] rounded-full group-hover:bg-[#FF1744]/15 transition-all duration-700" />
+
+            {/* --- TOP IMAGE SECTION --- */}
+            <div className="relative h-48 md:h-56 w-full overflow-hidden bg-[#151515]">
                 <AnimatePresence mode="wait">
                     {startup.images && startup.images.length > 0 ? (
                         <motion.img
                             key={`${startup._id}-${currentImageIndex}`}
                             src={startup.images[currentImageIndex]}
-                            alt={`${startup.startupName} image ${currentImageIndex + 1}`}
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            exit={{ opacity: 0 }}
-                            transition={{ duration: 0.5 }}
-                            className="absolute inset-0 w-full h-full object-cover"
+                            alt={startup.startupName}
+                            initial={{ opacity: 0, scale: 1.1 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            exit={{ opacity: 0, scale: 0.95 }}
+                            transition={{ duration: 0.8, ease: "easeOut" }}
+                            className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000"
                         />
                     ) : (
-                        <div className="w-full h-full flex items-center justify-center opacity-20">
-                            <svg width="48" height="48" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                            </svg>
+                        <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#1A1A1A] to-[#0A0A0A]">
+                            <div className="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-3">
+                                <svg width="32" height="32" fill="none" stroke="currentColor" viewBox="0 0 24 24" className="opacity-20 text-white">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                </svg>
+                            </div>
+                            <span className="text-[10px] font-bold text-white/20 uppercase tracking-[0.2em]">E-Cell Venture</span>
                         </div>
                     )}
                 </AnimatePresence>
 
-                {/* Image Indicator (only if multiple images) */}
-                {startup.images && startup.images.length > 1 && (
-                    <div className="absolute top-4 right-4 flex gap-1.5 z-10">
-                        {startup.images.map((_, i) => (
-                            <div
-                                key={i}
-                                className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${i === currentImageIndex ? 'bg-[#FF1744] w-4' : 'bg-white/30'
-                                    }`}
-                            />
-                        ))}
-                    </div>
-                )}
+                {/* Glassy Gradient Overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0F0F0F] via-transparent to-transparent opacity-90" />
 
-                <div className="absolute inset-0 bg-gradient-to-t from-[#1E1E1E] via-transparent to-transparent pointer-events-none"></div>
-            </div>
-
-            {/* Content Container - Adjusted Padding for Mobile */}
-            <div className="p-5 pt-2 md:p-8 md:pt-2 relative">
-                {/* Accent line */}
-                <div className="absolute top-0 left-8 right-8 h-[1px] bg-gradient-to-r from-transparent via-[#FF1744] to-transparent opacity-30"></div>
-
-                <div className="flex justify-between items-start mb-3 md:mb-6 mt-4">
-                    <div>
-                        <h3 className="text-xl md:text-2xl font-bold text-white group-hover:text-[#FF1744] transition-colors">{startup.startupName}</h3>
-                        <p className="text-[#FF1744] text-xs md:text-sm font-semibold mt-1 uppercase tracking-wider">{startup.domain}</p>
-                    </div>
-                    <span className="px-2 py-1 md:px-3 md:py-1 text-[9px] md:text-[10px] font-bold bg-[#FF1744]/10 text-[#FF1744] border border-[#FF1744]/20 rounded-md uppercase tracking-tighter">
+                {/* Stage Badge - Floating at top left */}
+                <div className="absolute top-4 left-4 z-20">
+                    <span className="px-3 py-1.5 text-[10px] font-black bg-black/60 backdrop-blur-md text-[#FF1744] border border-[#FF1744]/30 rounded-full uppercase tracking-widest shadow-lg">
                         {startup.stage.replace('_', ' ')}
                     </span>
                 </div>
 
-                <div className="space-y-3 md:space-y-4">
-                    <div>
-                        <p className="text-gray-500 text-[10px] md:text-xs uppercase font-bold tracking-widest mb-1">Founder</p>
-                        <p className="text-gray-200 text-sm md:text-base font-medium">{startup.name}</p>
+                {/* Image Indicator Dots */}
+                {startup.images && startup.images.length > 1 && (
+                    <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-1.5 z-20">
+                        {startup.images.map((_, i) => (
+                            <div key={i} className={`h-1 rounded-full transition-all duration-500 ${i === currentImageIndex ? 'bg-[#FF1744] w-6' : 'bg-white/20 w-2'}`} />
+                        ))}
+                    </div>
+                )}
+            </div>
+
+            {/* --- CONTENT SECTION --- */}
+            <div className="p-6 md:p-8 flex flex-col flex-grow relative z-10">
+                <div className="flex flex-col mb-4">
+                    <p className="text-[#FF1744] text-[10px] font-black uppercase tracking-[0.25em] mb-1 opacity-80">{startup.domain}</p>
+                    <h3 className="text-2xl md:text-3xl font-black text-white group-hover:text-[#FF1744] transition-colors tracking-tight leading-tight">
+                        {startup.startupName}
+                    </h3>
+                </div>
+
+                <div className="mt-auto space-y-4">
+                    <div className="pt-4 border-t border-white/5">
+                        <p className="text-gray-500 text-[10px] uppercase font-black tracking-[0.15em] mb-1">Founder</p>
+                        <p className="text-gray-100 text-base md:text-lg font-bold group-hover:translate-x-1 transition-transform duration-300">{startup.name}</p>
+                    </div>
+
+                    <div className="flex items-center justify-between group/link">
+                        <div className="h-px flex-grow bg-gradient-to-r from-red-600/20 to-transparent mr-4" />
+                        <span className="flex items-center gap-2 text-xs font-black text-[#FF1744] group-hover:text-white transition-all duration-300 uppercase tracking-widest whitespace-nowrap px-4 py-2 bg-red-500/5 rounded-full border border-red-500/10 group-hover:bg-red-500 group-hover:shadow-[0_0_20px_rgba(255,23,68,0.4)]">
+                            Explore Story
+                            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" className="w-4 h-4 transform group-hover:translate-x-1 transition-transform duration-300">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                            </svg>
+                        </span>
                     </div>
                 </div>
-
-                {/* Removed Impact Idea section to make cards shorter */}
-
-                <div className="mt-4 md:mt-8 flex justify-end">
-                    <span className="inline-flex items-center gap-2 text-xs md:text-sm font-bold text-[#FF1744] group-hover:text-white transition-colors duration-300">
-                        View Details
-                        <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24" className="w-3 h-3 md:w-4 md:h-4 group-hover:translate-x-1 transition-transform duration-300">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-                        </svg>
-                    </span>
-                </div>
-
-                {/* Decorative element */}
-                <div className="absolute -bottom-6 -right-6 w-24 h-24 bg-[#FF1744]/5 rounded-full blur-2xl group-hover:bg-[#FF1744]/10 transition-colors duration-300"></div>
             </div>
         </motion.div>
     );
@@ -149,8 +157,11 @@ export default function ViewStartupsPage() {
     }, [])
 
     return (
-        <main className="min-h-screen bg-[#121212] text-white font-['Plus_Jakarta_Sans',sans-serif] pt-navbar">
-            <div className="container mx-auto px-4 md:px-8">
+        <main className="min-h-screen bg-[#121212] text-white font-['Plus_Jakarta_Sans',sans-serif] pt-navbar relative overflow-hidden">
+            <div className="fixed inset-0 z-0 pointer-events-none opacity-60">
+                <TeamBackground />
+            </div>
+            <div className="container mx-auto px-4 md:px-8 relative z-10">
                 {/* Additional mobile spacing */}
                 <div className="h-4 md:h-8 w-full"></div>
                 <motion.div

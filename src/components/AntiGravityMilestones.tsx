@@ -129,10 +129,11 @@ function NetworkNode({ milestone, position, index, onHoverChange, onSelect }: { 
                 <sphereGeometry args={[1, 64, 64]} />
                 <meshStandardMaterial
                     map={texture || undefined}
-                    emissive={isClicked ? "#00d2ff" : "#000000"}
-                    emissiveIntensity={isClicked ? 0.2 : 0}
-                    metalness={0.4}
-                    roughness={0.3}
+                    emissive={isClicked ? "#00d2ff" : "#440000"}
+                    emissiveIntensity={isClicked ? 0.5 : 0.4}
+                    metalness={0.6}
+                    roughness={0.2}
+                    color={isClicked ? "#ffffff" : "#ffcccc"}
                 />
             </mesh>
             {isClient && hovered && (
@@ -166,7 +167,7 @@ function ConnectionLine({ start, end }: { start: [number, number, number]; end: 
                     itemSize={3}
                 />
             </bufferGeometry>
-            <lineBasicMaterial color="#dc2626" transparent opacity={0.2} />
+            <lineBasicMaterial color="#ff3333" transparent opacity={0.6} linewidth={2} />
         </line>
     )
 }
@@ -187,8 +188,8 @@ function ParticleTrail({ start, end }: { start: [number, number, number]; end: [
 
     return (
         <mesh ref={particleRef}>
-            <sphereGeometry args={[0.05, 8, 8]} />
-            <meshBasicMaterial color="#dc2626" />
+            <sphereGeometry args={[0.08, 8, 8]} />
+            <meshBasicMaterial color="#ff0000" toneMapped={false} />
         </mesh>
     )
 }
@@ -241,8 +242,9 @@ function Scene({ milestones, onSelect }: { milestones: any[]; onSelect: (index: 
                 dampingFactor={0.05}
                 zoomSpeed={0.5}
             />
-            <ambientLight intensity={0.3} />
-            <pointLight position={[0, 0, 0]} intensity={1} color="#dc2626" />
+            <ambientLight intensity={2.0} />
+            <pointLight position={[10, 10, 10]} intensity={2.5} color="#ff4444" />
+            <pointLight position={[-10, -10, -10]} intensity={1.0} color="#00d2ff" />
             {milestones.map((milestone, i) => (
                 <NetworkNode
                     key={milestone._id || milestone.id}
@@ -279,6 +281,7 @@ function NavCard({ milestone, index, isActive, onClick }: { milestone: any; inde
                     src={currentImage}
                     alt={milestone.title}
                     className="nav-globe-img"
+                    loading="lazy"
                 />
                 <div className="nav-globe-glow"></div>
             </div>
@@ -422,7 +425,7 @@ export default function AntiGravityMilestones({ initialMilestones }: { initialMi
 
     return (
         <section ref={sectionRef} className="quantum-network-section" id="milestones-3d">
-            <video autoPlay loop muted playsInline preload="auto" className="milestones-bg-video" style={{ opacity: 0.15 }} src="/assets/redbest.mp4"></video>
+            <video autoPlay loop muted playsInline preload="metadata" className="milestones-bg-video" style={{ opacity: 0.25 }} src="/assets/redbest.mp4"></video>
 
             <div className="milestones-header-content">
                 <h2 className="milestones-main-title">Our <span className="highlight-red">Milestones</span></h2>
@@ -430,8 +433,8 @@ export default function AntiGravityMilestones({ initialMilestones }: { initialMi
             </div>
 
             <div className="three-canvas-container galaxy-bg">
-                {/* Shifted camera x-position to -5 on PC to move system to the right */}
-                <Canvas camera={{ position: [isMobile ? 0 : -10, 5, isMobile ? 38 : 50], fov: 60 }}>
+                {/* Shifted camera closer (z: 35) and adjusted x-position for better desktop framing */}
+                <Canvas camera={{ position: [isMobile ? 0 : -8, 5, isMobile ? 18 : 14], fov: 60 }}>
                     <React.Suspense fallback={null}>
                         <Scene milestones={milestones} onSelect={handleSelectMilestone} />
                     </React.Suspense>
@@ -466,6 +469,7 @@ export default function AntiGravityMilestones({ initialMilestones }: { initialMi
                                             src={img}
                                             alt={activeMilestone.title}
                                             className={`active-slider-img ${idx === cardImgIndex ? 'visible' : ''}`}
+                                            loading="lazy"
                                         />
                                     ))
                                 ) : (
@@ -530,6 +534,6 @@ export default function AntiGravityMilestones({ initialMilestones }: { initialMi
                     </div>
                 </div>
             </div>
-        </section>
+        </section >
     )
 }

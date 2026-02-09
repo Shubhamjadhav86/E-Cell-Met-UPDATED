@@ -4,9 +4,8 @@ import React from 'react'
 import { motion } from 'framer-motion'
 import Footer from '@/components/Footer'
 import '@/styles/events-page.css'
+import TeamBackground from '@/components/TeamBackground'
 
-// Using raw data from eventsData.js (simulated import since it's a JS file in src/data)
-// In a real scenario, you'd import it, but for now I'll use the data I read.
 const EVENT_DATA = [
     {
         id: "1",
@@ -16,14 +15,7 @@ const EVENT_DATA = [
         category: "Flagship",
         image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=2070&auto=format&fit=crop"
     },
-    {
-        id: "2",
-        title: "EUREKA! 2024",
-        date: "September 30, 2024",
-        headline: "Zonal Business Model Competition",
-        category: "Competition",
-        image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=2070&auto=format&fit=crop"
-    },
+
     {
         id: "3",
         title: "IPL MOCK AUCTION",
@@ -60,92 +52,151 @@ const EVENT_DATA = [
 
 export default function EventsPage() {
     return (
-        <div className="events-page-container">
+        <div className="events-page-container relative">
+            <div className="fixed inset-0 z-0 pointer-events-none opacity-40">
+                <TeamBackground />
+            </div>
 
-            {/* HERO SECTION */}
-            <section className="events-hero">
-                <div className="events-hero-bg">
-                    <img
-                        src="/C:/Users/Yoga/.gemini/antigravity/brain/7b96a2d9-6e1f-4a69-b277-e8317dc53051/event_hero_bg_1768334667707.png"
-                        alt="Event Hero"
-                        className="w-full h-full object-cover opacity-50"
-                    />
-                </div>
-                <div className="events-hero-overlay" />
+            {/* Main Content Fade In */}
+            <div className="relative z-10">
 
-                <div className="events-hero-content">
-                    <motion.div
-                        initial={{ opacity: 0, y: 30 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8 }}
-                    >
-                        <span className="events-hero-badge uppercase">The Legacy Arena</span>
-                        <h1 className="events-hero-title">
-                            Experience <br />
-                            <span className="text-red-600">Innovation</span>
-                        </h1>
-                        <p className="events-hero-description max-w-2xl mx-auto mt-6">
-                            From high-stakes simulations to national entrepreneurship challenges,
-                            discover the events that shape the future leaders of MET.
-                        </p>
-                    </motion.div>
-                </div>
-            </section>
+                {/* HERO SECTION */}
+                <section className="events-hero">
+                    <div className="events-hero-bg">
+                        <img
+                            src="/C:/Users/Yoga/.gemini/antigravity/brain/7b96a2d9-6e1f-4a69-b277-e8317dc53051/event_hero_bg_1768334667707.png"
+                            alt="Event Hero"
+                            className="w-full h-full object-cover opacity-50"
+                        />
+                    </div>
+                    <div className="events-hero-overlay" />
 
-            {/* EVENT ARENA GRID */}
-            <section className="event-arena-section">
-                <div className="container mx-auto px-4">
-                    <div className="flex flex-col md:flex-row justify-between items-end mb-12">
-                        <div>
-                            <h2 className="text-4xl font-black mb-2 uppercase">Current & Past <span className="text-red-600">Arena</span></h2>
-                            <p className="text-gray-500">A journey through innovation and leadership.</p>
+                    <div className="events-hero-content">
+                        <motion.div
+                            initial={{ opacity: 0, y: 30 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.8 }}
+                        >
+                            <span className="events-hero-badge uppercase">The Legacy Arena</span>
+
+                            {/* Static Title */}
+                            <h1 className="events-hero-title">
+                                Experience <br />
+                                <span className="text-red-600">Innovations</span>
+                            </h1>
+
+                            <p className="events-hero-description max-w-2xl mx-auto mt-6">
+                                From high-stakes simulations to national entrepreneurship challenges,
+                                discover the events that shape the future leaders of MET.
+                            </p>
+                        </motion.div>
+                    </div>
+                </section>
+
+                {/* EVENT ARENA - EXTREME GRID */}
+                <section className="event-arena-section">
+                    <div className="container mx-auto px-4">
+                        <motion.h2
+                            className="event-arena-title"
+                            initial={{ opacity: 0, y: 30 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.6 }}
+                        >
+                            THE ARENA
+                        </motion.h2>
+
+                        <div className="event-grid">
+                            {EVENT_DATA.map((event, index) => (
+                                <motion.div
+                                    key={event.id}
+                                    className="arena-card"
+                                    initial={{ opacity: 0, y: 50 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true }}
+                                    transition={{ duration: 0.5, delay: index * 0.1 }}
+                                >
+                                    <div className="arena-card-image-container">
+                                        <img
+                                            src={event.image}
+                                            alt={event.title}
+                                            className="arena-card-image"
+                                        />
+                                    </div>
+                                    <div className="arena-card-overlay"></div>
+                                    <div className="arena-card-content">
+                                        <span className="arena-card-tag">{event.category}</span>
+                                        <h3 className="arena-card-title">{event.title}</h3>
+                                        <span className="arena-card-date">{event.date}</span>
+                                        <p className="arena-card-description">{event.headline}</p>
+                                        <a href={`/events/${event.id}`} className="arena-card-btn">
+                                            EXPLORE EVENT
+                                        </a>
+                                    </div>
+                                </motion.div>
+                            ))}
                         </div>
                     </div>
+                </section>
 
-                    <div className="event-grid">
-                        {EVENT_DATA.map((event, index) => (
+                {/* PREMIUM CTA SECTION */}
+                <section className="event-cta-section">
+                    <div className="event-cta-container">
+                        {/* Animated gradient background */}
+                        <div className="event-cta-gradient"></div>
+
+                        {/* Content */}
+                        <div className="event-cta-content">
                             <motion.div
-                                key={event.id}
-                                className="arena-card"
-                                initial={{ opacity: 0, y: 50 }}
+                                initial={{ opacity: 0, y: 20 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
-                                transition={{ delay: index * 0.1, duration: 0.6 }}
+                                transition={{ duration: 0.6 }}
                             >
-                                <div className="arena-card-image-container">
-                                    <img src={event.image} alt={event.title} className="arena-card-image" />
-                                    <div className="arena-card-overlay" />
+                                <span className="event-cta-badge">JOIN THE MOVEMENT</span>
+                                <h2 className="event-cta-title">
+                                    Ready to Shape the
+                                    <span className="event-cta-highlight"> Future?</span>
+                                </h2>
+                                <p className="event-cta-description">
+                                    Be part of something bigger. Join our events, build connections,
+                                    and transform ideas into reality.
+                                </p>
+
+                                {/* Dual CTAs */}
+                                <div className="event-cta-buttons">
+                                    <a href="#contact" className="event-cta-primary">
+                                        <span>Register Interest</span>
+                                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                            <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                                        </svg>
+                                    </a>
+                                    <a href="/contact" className="event-cta-secondary">
+                                        <span>Contact Us</span>
+                                    </a>
                                 </div>
 
-                                <div className="arena-card-content">
-                                    <span className="arena-card-tag">{event.category}</span>
-                                    <h3 className="arena-card-title">{event.title}</h3>
-                                    <span className="arena-card-date">{event.date}</span>
-                                    <p className="arena-card-description">{event.headline}</p>
-                                    <button className="arena-card-btn group flex items-center gap-2">
-                                        View Archive
-                                        <span className="group-hover:translate-x-1 transition-transform">→</span>
-                                    </button>
+                                {/* Stats */}
+                                <div className="event-cta-stats">
+                                    <div className="event-cta-stat">
+                                        <div className="event-cta-stat-number">50+</div>
+                                        <div className="event-cta-stat-label">Events Hosted</div>
+                                    </div>
+                                    <div className="event-cta-stat">
+                                        <div className="event-cta-stat-number">5K+</div>
+                                        <div className="event-cta-stat-label">Participants</div>
+                                    </div>
+                                    <div className="event-cta-stat">
+                                        <div className="event-cta-stat-number">100+</div>
+                                        <div className="event-cta-stat-label">Success Stories</div>
+                                    </div>
                                 </div>
                             </motion.div>
-                        ))}
+                        </div>
                     </div>
-                </div>
-            </section>
+                </section>
 
-            {/* CALL TO ACTION */}
-            <section className="py-24 bg-red-950/20 backdrop-blur-3xl border-y border-red-900/30">
-                <div className="container mx-auto px-4 text-center">
-                    <h2 className="text-5xl font-black mb-6 uppercase">Ready to enter the <span className="text-red-500 underline decoration-red-600">next arena?</span></h2>
-                    <p className="text-xl text-gray-400 mb-10 max-w-2xl mx-auto">
-                        Stay updated with our upcoming summits and workshops. Be the first to know when registrations open.
-                    </p>
-                    <a href="#contact" className="inline-block px-10 py-4 bg-red-600 text-white rounded-full font-black text-lg hover:bg-red-700 transition-colors shadow-2xl shadow-red-600/30">
-                        CONTACT FOR COLLABORATION
-                    </a>
-                </div>
-            </section>
-
+            </div>
             <Footer />
         </div>
     )

@@ -94,6 +94,10 @@ body {
   background-color: var(--bg-color);
 }
 
+.bg-surface {
+  background-color: var(--surface-color);
+}
+
 /* Button Styles */
 /* Button Styles */
 .btn {

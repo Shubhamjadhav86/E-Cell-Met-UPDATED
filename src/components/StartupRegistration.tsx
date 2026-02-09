@@ -12,6 +12,8 @@ export default function StartupRegistration() {
   const [isSwapped, setIsSwapped] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [isDesktop, setIsDesktop] = useState(true)
+  const [errors, setErrors] = useState<{ [key: string]: string }>({})
+  const [isSubmitting, setIsSubmitting] = useState(false)
 
   const [formData, setFormData] = useState({
     startup: '',
@@ -40,10 +42,46 @@ export default function StartupRegistration() {
     // Normalize ID for mobile (removing -m suffix)
     const fieldName = id.replace('-m', '')
     setFormData(prev => ({ ...prev, [fieldName]: value }))
+    // Clear error when user types
+    if (errors[fieldName]) {
+      setErrors(prev => ({ ...prev, [fieldName]: '' }))
+    }
+  }
+
+  const validateForm = () => {
+    const newErrors: { [key: string]: string } = {}
+    if (!formData.startup.trim()) newErrors.startup = "Startup name is required"
+    if (!formData.name.trim()) newErrors.name = "Founder name is required"
+
+    // Email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+    if (!formData.email.trim()) {
+      newErrors.email = "Email is required"
+    } else if (!emailRegex.test(formData.email)) {
+      newErrors.email = "Please enter a valid email address"
+    }
+
+    // Phone validation (simple length check for now)
+    if (!formData.phone.trim()) {
+      newErrors.phone = "Phone number is required"
+    } else if (formData.phone.replace(/\D/g, '').length < 10) {
+      newErrors.phone = "Please enter a valid 10-digit phone number"
+    }
+
+    if (!formData.stage) newErrors.stage = "Please select a stage"
+    if (!formData.domain) newErrors.domain = "Please select a domain"
+    if (!formData.pitch.trim()) newErrors.pitch = "Please describe your startup"
+
+    setErrors(newErrors)
+    return Object.keys(newErrors).length === 0
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+
+    if (!validateForm()) return
+
+    setIsSubmitting(true)
 
     // 1. Upload images if any
     let uploadedImagePaths: string[] = []
@@ -65,11 +103,13 @@ export default function StartupRegistration() {
           uploadedImagePaths = uploadData.images
         } else {
           alert(`Image upload failed: ${uploadData.message}`)
+          setIsSubmitting(false)
           return
         }
       } catch (error) {
         console.error('Error uploading images:', error)
         alert('An error occurred during image upload.')
+        setIsSubmitting(false)
         return
       }
     }
@@ -100,11 +140,6 @@ export default function StartupRegistration() {
 
       if (data.success) {
         setIsSubmitted(true)
-        // Auto-reset success message after 2 seconds
-        setTimeout(() => {
-          setIsSubmitted(false)
-        }, 2000)
-
         // Only swap on desktop if not already swapped
         if (isDesktop && !isSwapped) {
           toggleSwap()
@@ -115,6 +150,8 @@ export default function StartupRegistration() {
     } catch (error) {
       console.error('Error submitting form:', error)
       alert('An error occurred while submitting the form. Please try again.')
+    } finally {
+      setIsSubmitting(false)
     }
   }
 
@@ -171,45 +208,51 @@ export default function StartupRegistration() {
                   <form className="contact-form" onSubmit={handleSubmit}>
                     <div className="form-row">
                       <div className="form-group">
-                        <label htmlFor="startup">Startup Name</label>
-                        <input type="text" id="startup" className="input-field" placeholder="Enter name" value={formData.startup} onChange={handleInputChange} required />
+                        <label htmlFor="startup">Startup Name <span className="text-red-500">*</span></label>
+                        <input type="text" id="startup" className={`input-field ${errors.startup ? 'border-red-500' : ''}`} placeholder="Enter name" value={formData.startup} onChange={handleInputChange} />
+                        {errors.startup && <span className="text-red-500 text-xs mt-1">{errors.startup}</span>}
                       </div>
                       <div className="form-group">
-                        <label htmlFor="name">Founder Name</label>
-                        <input type="text" id="name" className="input-field" placeholder="Your name" value={formData.name} onChange={handleInputChange} required />
-                      </div>
-                    </div>
-
-                    <div className="form-row">
-                      <div className="form-group">
-                        <label htmlFor="email">Email Address</label>
-                        <input type="email" id="email" className="input-field" placeholder="startup@example.com" value={formData.email} onChange={handleInputChange} required />
-                      </div>
-                      <div className="form-group">
-                        <label htmlFor="phone">Phone Number</label>
-                        <input type="tel" id="phone" className="input-field" placeholder="+91 XXXXX XXXXX" value={formData.phone} onChange={handleInputChange} required />
+                        <label htmlFor="name">Founder Name <span className="text-red-500">*</span></label>
+                        <input type="text" id="name" className={`input-field ${errors.name ? 'border-red-500' : ''}`} placeholder="Your name" value={formData.name} onChange={handleInputChange} />
+                        {errors.name && <span className="text-red-500 text-xs mt-1">{errors.name}</span>}
                       </div>
                     </div>
 
                     <div className="form-row">
                       <div className="form-group">
-                        <label htmlFor="stage">Startup Stage</label>
-                        <select id="stage" className="input-field" value={formData.stage} onChange={handleInputChange} required>
+                        <label htmlFor="email">Email Address <span className="text-red-500">*</span></label>
+                        <input type="email" id="email" className={`input-field ${errors.email ? 'border-red-500' : ''}`} placeholder="startup@example.com" value={formData.email} onChange={handleInputChange} />
+                        {errors.email && <span className="text-red-500 text-xs mt-1">{errors.email}</span>}
+                      </div>
+                      <div className="form-group">
+                        <label htmlFor="phone">Phone Number <span className="text-red-500">*</span></label>
+                        <input type="tel" id="phone" className={`input-field ${errors.phone ? 'border-red-500' : ''}`} placeholder="+91 XXXXX XXXXX" value={formData.phone} onChange={handleInputChange} />
+                        {errors.phone && <span className="text-red-500 text-xs mt-1">{errors.phone}</span>}
+                      </div>
+                    </div>
+
+                    <div className="form-row">
+                      <div className="form-group">
+                        <label htmlFor="stage">Startup Stage <span className="text-red-500">*</span></label>
+                        <select id="stage" className={`input-field ${errors.stage ? 'border-red-500' : ''}`} value={formData.stage} onChange={handleInputChange}>
                           <option value="" disabled>Select stage</option>
                           <option value="ideation">Ideation</option>
                           <option value="mvp">MVP</option>
                           <option value="early_traction">Early Traction</option>
                           <option value="growth">Growth</option>
                         </select>
+                        {errors.stage && <span className="text-red-500 text-xs mt-1">{errors.stage}</span>}
                       </div>
                       <div className="form-group">
-                        <label htmlFor="domain">Domain / Industry</label>
-                        <select id="domain" className="input-field" value={formData.domain} onChange={handleInputChange} required>
+                        <label htmlFor="domain">Domain / Industry <span className="text-red-500">*</span></label>
+                        <select id="domain" className={`input-field ${errors.domain ? 'border-red-500' : ''}`} value={formData.domain} onChange={handleInputChange}>
                           <option value="" disabled>Select domain</option>
                           <option value="fintech">Fintech</option>
                           <option value="saas">SaaS / AI</option>
                           <option value="other">Other</option>
                         </select>
+                        {errors.domain && <span className="text-red-500 text-xs mt-1">{errors.domain}</span>}
                       </div>
                     </div>
 
@@ -244,8 +287,9 @@ export default function StartupRegistration() {
                     </div>
 
                     <div className="form-group">
-                      <label htmlFor="pitch">Description</label>
-                      <textarea id="pitch" className="input-field textarea-field" placeholder="Describe your startup..." value={formData.pitch} onChange={handleInputChange} required></textarea>
+                      <label htmlFor="pitch">Description <span className="text-red-500">*</span></label>
+                      <textarea id="pitch" className={`input-field textarea-field ${errors.pitch ? 'border-red-500' : ''}`} placeholder="Describe your startup..." value={formData.pitch} onChange={handleInputChange}></textarea>
+                      {errors.pitch && <span className="text-red-500 text-xs mt-1">{errors.pitch}</span>}
                     </div>
                   </form>
                 </div>
@@ -290,19 +334,32 @@ export default function StartupRegistration() {
                         <motion.button
                           key="submit-btn"
                           type="submit"
-                          className="btn-submit"
+                          className={`btn-submit ${isSubmitting ? 'opacity-70 cursor-not-allowed' : ''}`}
                           onClick={handleSubmit}
-                          whileHover={{ scale: 1.02 }}
-                          whileTap={{ scale: 0.98 }}
+                          disabled={isSubmitting}
+                          whileHover={{ scale: isSubmitting ? 1 : 1.02 }}
+                          whileTap={{ scale: isSubmitting ? 1 : 0.98 }}
                         >
-                          Register Startup
-                          <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                          {isSubmitting ? (
+                            <span className="flex items-center gap-2">
+                              <svg className="animate-spin h-5 w-5" viewBox="0 0 24 24">
+                                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
+                                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                              </svg>
+                              Registering...
+                            </span>
+                          ) : (
+                            <>
+                              Register Startup
+                              <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                            </>
+                          )}
                         </motion.button>
                       )}
                     </AnimatePresence>
 
                     <button type="button" className="btn-secondary" onClick={() => router.push('/view-startups')}>
-                      {isSwapped ? "View Form" : "View Startups"}
+                      View Startups
                     </button>
                   </div>
 
@@ -326,39 +383,45 @@ export default function StartupRegistration() {
             <div className="mobile-form-box">
               <form className="contact-form" onSubmit={handleSubmit}>
                 <div className="form-group">
-                  <label htmlFor="startup-m">Startup Name</label>
-                  <input type="text" id="startup-m" className="input-field" placeholder="Enter name" value={formData.startup} onChange={handleInputChange} required />
+                  <label htmlFor="startup-m">Startup Name <span className="text-red-500">*</span></label>
+                  <input type="text" id="startup-m" className={`input-field ${errors.startup ? 'border-red-500' : ''}`} placeholder="Enter name" value={formData.startup} onChange={handleInputChange} />
+                  {errors.startup && <span className="text-red-500 text-xs mt-1">{errors.startup}</span>}
                 </div>
                 <div className="form-group">
-                  <label htmlFor="name-m">Founder Name</label>
-                  <input type="text" id="name-m" className="input-field" placeholder="Your name" value={formData.name} onChange={handleInputChange} required />
+                  <label htmlFor="name-m">Founder Name <span className="text-red-500">*</span></label>
+                  <input type="text" id="name-m" className={`input-field ${errors.name ? 'border-red-500' : ''}`} placeholder="Your name" value={formData.name} onChange={handleInputChange} />
+                  {errors.name && <span className="text-red-500 text-xs mt-1">{errors.name}</span>}
                 </div>
                 <div className="form-group">
-                  <label htmlFor="email-m">Email Address</label>
-                  <input type="email" id="email-m" className="input-field" placeholder="startup@example.com" value={formData.email} onChange={handleInputChange} required />
+                  <label htmlFor="email-m">Email Address <span className="text-red-500">*</span></label>
+                  <input type="email" id="email-m" className={`input-field ${errors.email ? 'border-red-500' : ''}`} placeholder="startup@example.com" value={formData.email} onChange={handleInputChange} />
+                  {errors.email && <span className="text-red-500 text-xs mt-1">{errors.email}</span>}
                 </div>
                 <div className="form-group">
-                  <label htmlFor="phone-m">Phone Number</label>
-                  <input type="tel" id="phone-m" className="input-field" placeholder="+91 XXXXX XXXXX" value={formData.phone} onChange={handleInputChange} required />
+                  <label htmlFor="phone-m">Phone Number <span className="text-red-500">*</span></label>
+                  <input type="tel" id="phone-m" className={`input-field ${errors.phone ? 'border-red-500' : ''}`} placeholder="+91 XXXXX XXXXX" value={formData.phone} onChange={handleInputChange} />
+                  {errors.phone && <span className="text-red-500 text-xs mt-1">{errors.phone}</span>}
                 </div>
                 <div className="form-group">
-                  <label htmlFor="stage-m">Startup Stage</label>
-                  <select id="stage-m" className="input-field" value={formData.stage} onChange={handleInputChange} required>
+                  <label htmlFor="stage-m">Startup Stage <span className="text-red-500">*</span></label>
+                  <select id="stage-m" className={`input-field ${errors.stage ? 'border-red-500' : ''}`} value={formData.stage} onChange={handleInputChange}>
                     <option value="" disabled>Select stage</option>
                     <option value="ideation">Ideation</option>
                     <option value="mvp">MVP</option>
                     <option value="early_traction">Early Traction</option>
                     <option value="growth">Growth</option>
                   </select>
+                  {errors.stage && <span className="text-red-500 text-xs mt-1">{errors.stage}</span>}
                 </div>
                 <div className="form-group">
-                  <label htmlFor="domain-m">Domain / Industry</label>
-                  <select id="domain-m" className="input-field" value={formData.domain} onChange={handleInputChange} required>
+                  <label htmlFor="domain-m">Domain / Industry <span className="text-red-500">*</span></label>
+                  <select id="domain-m" className={`input-field ${errors.domain ? 'border-red-500' : ''}`} value={formData.domain} onChange={handleInputChange}>
                     <option value="" disabled>Select domain</option>
                     <option value="fintech">Fintech</option>
                     <option value="saas">SaaS / AI</option>
                     <option value="other">Other</option>
                   </select>
+                  {errors.domain && <span className="text-red-500 text-xs mt-1">{errors.domain}</span>}
                 </div>
                 <div className="form-group">
                   <label htmlFor="images-m">Images (Max 10)</label>
@@ -372,8 +435,9 @@ export default function StartupRegistration() {
                   />
                 </div>
                 <div className="form-group">
-                  <label htmlFor="pitch-m">Description</label>
-                  <textarea id="pitch-m" className="input-field textarea-field" placeholder="Describe your startup..." value={formData.pitch} onChange={handleInputChange} required></textarea>
+                  <label htmlFor="pitch-m">Description <span className="text-red-500">*</span></label>
+                  <textarea id="pitch-m" className={`input-field textarea-field ${errors.pitch ? 'border-red-500' : ''}`} placeholder="Describe your startup..." value={formData.pitch} onChange={handleInputChange}></textarea>
+                  {errors.pitch && <span className="text-red-500 text-xs mt-1">{errors.pitch}</span>}
                 </div>
 
                 {/* 3. SUCCESS MESSAGE & BUTTONS AT END */}
@@ -396,9 +460,9 @@ export default function StartupRegistration() {
                     )}
                   </AnimatePresence>
 
-                  <button type="submit" className="btn-submit btn-submit-mobile">
-                    Register Startup
-                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                  <button type="submit" className={`btn-submit btn-submit-mobile ${isSubmitting ? 'opacity-70 cursor-not-allowed' : ''}`} disabled={isSubmitting}>
+                    {isSubmitting ? 'Registering...' : 'Register Startup'}
+                    {!isSubmitting && <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>}
                   </button>
                   <button type="button" className="btn-secondary btn-view-mobile" onClick={() => router.push('/view-startups')}>
                     View Startups

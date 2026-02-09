@@ -11,8 +11,8 @@ const FEATURED_EVENTS = [
         title: "E-SUMMIT '24",
         tagline: "The Entrepreneurship Flagship",
         description: "Experience the grandest celebration of innovation with AIR-05 Achievement and 5000+ attendees.",
-        image: "/assets/events/event1.jpg", // We'll use local assets or placeholders
-        gradient: "from-red-600/20 to-transparent"
+        image: "/assets/events/event1.jpg",
+        color: "rgb(64, 122, 255)"
     },
     {
         id: 2,
@@ -20,7 +20,7 @@ const FEATURED_EVENTS = [
         tagline: "Zonal B-Model Competition",
         description: "Where business models meet reality. The ultimate testing ground for your startup idea.",
         image: "/assets/events/event2.jpg",
-        gradient: "from-blue-600/20 to-transparent"
+        color: "rgb(221, 62, 88)"
     },
     {
         id: 3,
@@ -28,7 +28,7 @@ const FEATURED_EVENTS = [
         tagline: "Strategic Resource Allocation",
         description: "A high-stakes simulation of decision making, bidding, and financial strategy.",
         image: "/assets/events/event3.jpg",
-        gradient: "from-orange-600/20 to-transparent"
+        color: "rgb(186, 113, 245)"
     },
     {
         id: 4,
@@ -36,95 +36,152 @@ const FEATURED_EVENTS = [
         tagline: "Western Entrp. Challenge",
         description: "Bringing together the brightest minds from the western region to solve global problems.",
         image: "/assets/events/event4.jpg",
-        gradient: "from-purple-600/20 to-transparent"
+        color: "rgb(247, 92, 208)"
     }
 ]
 
 export default function EventShowcase() {
-    const [activeIndex, setActiveIndex] = useState(0)
+    // State to manage the order of cards
+    const [cards, setCards] = useState(FEATURED_EVENTS)
+    const [isAnimating, setIsAnimating] = useState(false)
+
+    // Handle card click - move front card to back
+    const handleCardClick = () => {
+        if (isAnimating) return // Prevent multiple clicks during animation
+
+        setIsAnimating(true)
+
+        // Play light swipe sound
+        playSwipeSound()
+
+        // Move first card to the end
+        setCards(prevCards => {
+            const newCards = [...prevCards]
+            const firstCard = newCards.shift()
+            if (firstCard) newCards.push(firstCard)
+            return newCards
+        })
+
+        // Reset animation lock after animation completes
+        setTimeout(() => setIsAnimating(false), 600)
+    }
+
+    // Swoosh swipe sound using Web Audio API
+    const playSwipeSound = () => {
+        try {
+            const audioContext = new (window.AudioContext || (window as any).webkitAudioContext)()
+
+            // Create white noise for swipe effect
+            const bufferSize = audioContext.sampleRate * 0.35 // 350ms
+            const buffer = audioContext.createBuffer(1, bufferSize, audioContext.sampleRate)
+            const data = buffer.getChannelData(0)
+
+            // Generate noise with quick attack and decay for swoosh
+            for (let i = 0; i < bufferSize; i++) {
+                const t = i / bufferSize
+                // Quick rise, slow fall envelope for "swish"
+                const envelope = t < 0.1 ? t * 10 : Math.exp(-(t - 0.1) * 8)
+                data[i] = (Math.random() * 2 - 1) * envelope
+            }
+
+            const noise = audioContext.createBufferSource()
+            noise.buffer = buffer
+
+            // Bandpass filter for "ssshhh" swoosh sound
+            const filter = audioContext.createBiquadFilter()
+            filter.type = 'bandpass'
+            filter.frequency.value = 1200 // Higher frequency for airy swish
+            filter.Q.value = 2 // More focused
+
+            const gainNode = audioContext.createGain()
+            gainNode.gain.setValueAtTime(0.12, audioContext.currentTime)
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.35)
+
+            noise.connect(filter)
+            filter.connect(gainNode)
+            gainNode.connect(audioContext.destination)
+
+            noise.start(audioContext.currentTime)
+            noise.stop(audioContext.currentTime + 0.35)
+        } catch (error) {
+            console.log('Audio not supported')
+        }
+    }
 
     return (
-        <section className="event-showcase-section">
-            <div className="container mx-auto px-4">
-                <div className="event-showcase-header text-center">
-                    <motion.span
-                        className="showcase-badge"
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                    >
-                        THE EVENT ARENA
-                    </motion.span>
-                    <motion.h2
-                        className="showcase-title"
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: 0.1 }}
-                    >
-                        Beyond the <span className="gradient-text">Horizon</span>
-                    </motion.h2>
-                    <motion.div
-                        className="w-24 h-1 bg-red-600 mx-auto rounded-full"
-                        initial={{ width: 0 }}
-                        whileInView={{ width: 96 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: 0.3, duration: 0.8 }}
-                    />
-                </div>
+        <div
+            id="events"
+            className="stack-area"
+        >
+            {/* Left Side - Info */}
+            <div className="left-section">
+                <motion.div
+                    initial={{ opacity: 0, x: -50 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6 }}
+                >
+                    <h2 className="events-main-title">
+                        Event <span className="gradient-text">Arena</span>
+                    </h2>
+                    <p className="events-subtitle">
+                        Experience the grandest celebration of innovation, entrepreneurship, and leadership.
+                        From flagship summits to strategic competitions, discover events that shape the future.
+                    </p>
 
-                <div className="showcase-container">
-                    {FEATURED_EVENTS.map((event, index) => (
-                        <motion.div
-                            key={event.id}
-                            className={`showcase-item ${activeIndex === index ? 'active' : ''}`}
-                            onMouseEnter={() => setActiveIndex(index)}
-                            initial={{ opacity: 0, x: -20 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: index * 0.1 }}
-                        >
-                            <div className="showcase-bg-container">
-                                <div className={`absolute inset-0 bg-gradient-to-t ${event.gradient} z-10`} />
-                                <img
-                                    src={event.image}
-                                    alt={event.title}
-                                    className="showcase-bg"
-                                    onError={(e) => {
-                                        // Fallback for missing images
-                                        (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=2070&auto=format&fit=crop'
-                                    }}
-                                />
-                            </div>
-
-                            <div className="showcase-content">
-                                <h3 className="showcase-item-title">{event.title}</h3>
-                                <div className="showcase-item-details">
-                                    <p className="text-red-500 font-bold mb-2">{event.tagline}</p>
-                                    <p className="text-gray-300 text-sm">{event.description}</p>
-                                    <Link href="/events" className="inline-block mt-4 text-white hover:text-red-500 transition-colors text-sm font-bold uppercase tracking-widest">
-                                        View Details →
-                                    </Link>
-                                </div>
-                            </div>
-
-                            {activeIndex !== index && (
-                                <div className="absolute inset-0 bg-black/40 backdrop-blur-[2px] z-20 pointer-events-none" />
-                            )}
-                        </motion.div>
-                    ))}
-                </div>
-
-                <div className="showcase-footer">
-                    <Link href="/events" className="explore-arena-btn group relative overflow-hidden">
-                        <span className="relative z-10">Explore Entire Arena</span>
+                    <Link href="/events" className="events-cta-btn">
+                        Explore All Events
                     </Link>
-                </div>
+                </motion.div>
             </div>
 
-            {/* Background Decorative Elements */}
-            <div className="absolute top-0 right-0 w-96 h-96 bg-red-600/5 blur-[120px] -z-10 rounded-full" />
-            <div className="absolute bottom-0 left-0 w-96 h-96 bg-red-900/5 blur-[120px] -z-10 rounded-full" />
-        </section>
+            {/* Right Side - Interactive Stacked Cards */}
+            <div className="right-section">
+                <AnimatePresence mode="popLayout">
+                    {cards.map((event, index) => {
+                        const rotation = -10 * index
+                        const zIndex = cards.length - index
+                        const isFrontCard = index === 0
+
+                        return (
+                            <motion.div
+                                key={event.id}
+                                className={`stacked-card ${isFrontCard ? 'front-card' : ''}`}
+                                style={{
+                                    zIndex,
+                                    background: event.color,
+                                }}
+                                initial={{
+                                    opacity: 0,
+                                    y: 100,
+                                    rotate: rotation
+                                }}
+                                animate={{
+                                    opacity: 1,
+                                    y: 0,
+                                    rotate: rotation,
+                                    scale: isFrontCard ? 1 : 0.95 - (index * 0.02)
+                                }}
+                                exit={{
+                                    opacity: 0,
+                                    x: 300,
+                                    rotate: 20,
+                                    transition: { duration: 0.5, ease: "easeInOut" }
+                                }}
+                                transition={{
+                                    duration: 0.5,
+                                    ease: "easeOut"
+                                }}
+                                onClick={isFrontCard ? handleCardClick : undefined}
+                            >
+                                <div className="card-tag">{event.tagline}</div>
+                                <div className="card-main-title">{event.title}</div>
+
+                            </motion.div>
+                        )
+                    })}
+                </AnimatePresence>
+            </div>
+        </div>
     )
 }

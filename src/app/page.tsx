@@ -2,7 +2,7 @@ import dynamic from 'next/dynamic'
 import Hero from '@/components/Hero'
 import Vision from '@/components/Vision'
 const AntiGravityMilestones = dynamic(() => import('@/components/AntiGravityMilestones'), { ssr: false })
-import Events from '@/components/Events'
+const EventShowcase = dynamic(() => import('@/components/EventShowcase'), { ssr: false })
 import TEC from '@/components/TEC'
 import Team from '@/components/Team'
 import Leadership from '@/components/Leadership'
@@ -19,7 +19,7 @@ export default async function Home() {
       <Hero />
       <Vision />
       <AntiGravityMilestones initialMilestones={milestones} />
-      <Events />
+      <EventShowcase />
       <TEC />
       <Leadership />
       <Team />

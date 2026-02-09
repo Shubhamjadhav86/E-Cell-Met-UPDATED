@@ -4,6 +4,7 @@ import React, { useState } from 'react'
 import Link from 'next/link'
 import Footer from '@/components/Footer'
 import '../styles/common-milestone.css'
+import TeamBackground from '@/components/TeamBackground'
 
 type Stat = {
     value: string;
@@ -50,9 +51,12 @@ export default function MilestoneDetailView({ milestone }: { milestone: Mileston
 
     return (
         <div
-            className="milestone-detail-wrapper"
+            className="milestone-detail-wrapper relative overflow-hidden"
             style={{ '--ms-accent': accentColor, '--ms-accent-rgb': accentRgb } as React.CSSProperties}
         >
+            <div className="fixed inset-0 z-0 pointer-events-none opacity-50">
+                <TeamBackground />
+            </div>
             <div className="detail-bg-glow" />
 
             <div className="container relative z-10 pb-20">

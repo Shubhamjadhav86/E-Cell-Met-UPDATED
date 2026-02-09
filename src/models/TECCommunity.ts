@@ -8,6 +8,8 @@ export interface ITECCommunity extends Document {
     domain: string;
     stage: string;
     message: string;
+    status: 'pending' | 'approved' | 'rejected';
+    formType: 'TEC';
     createdAt: Date;
 }
 
@@ -39,6 +41,15 @@ const TECCommunitySchema: Schema = new Schema({
     message: {
         type: String,
         required: true,
+    },
+    status: {
+        type: String,
+        enum: ['pending', 'approved', 'rejected'],
+        default: 'pending',
+    },
+    formType: {
+        type: String,
+        default: 'TEC',
     },
     createdAt: {
         type: Date,

@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useParams, useRouter } from 'next/navigation'
 import Footer from '@/components/Footer'
+import TeamBackground from '@/components/TeamBackground'
 
 interface Startup {
     _id: string;
@@ -118,9 +119,12 @@ export default function StartupDetailPage() {
         : startup.idea.substring(0, MAX_CHARS) + '...';
 
     return (
-        <main className="min-h-screen bg-[#121212] text-white font-['Plus_Jakarta_Sans',sans-serif] pt-navbar">
+        <main className="min-h-screen bg-[#121212] text-white font-['Plus_Jakarta_Sans',sans-serif] pt-navbar relative overflow-hidden">
+            <div className="fixed inset-0 z-0 pointer-events-none opacity-50">
+                <TeamBackground />
+            </div>
 
-            <div className="container mx-auto px-4">
+            <div className="container mx-auto px-4 relative z-10">
                 {/* Additional mobile spacing */}
                 <div className="h-4 md:h-8 w-full"></div>
 

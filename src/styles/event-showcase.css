@@ -1,179 +1,312 @@
-/* Event Showcase Section Styles */
-.event-showcase-section {
-    padding: 120px 0;
-    background: #050505;
-    position: relative;
-    overflow: hidden;
-}
+/* Stacked Cards Event Section */
 
-.event-showcase-header {
-    margin-bottom: 60px;
-    position: relative;
-    z-index: 2;
-}
-
-.showcase-badge {
-    font-size: 0.8rem;
-    color: #dc2626;
-    font-weight: 800;
-    letter-spacing: 5px;
-    text-transform: uppercase;
-    margin-bottom: 20px;
-    display: block;
-}
-
-.showcase-title {
-    font-size: clamp(2.5rem, 5vw, 4rem);
-    font-weight: 900;
-    line-height: 1;
-    margin-bottom: 24px;
-}
-
-.showcase-container {
-    display: flex;
-    gap: 30px;
-    min-height: 600px;
-    position: relative;
-    z-index: 2;
-}
-
-.showcase-item {
-    flex: 1;
-    position: relative;
-    border-radius: 30px;
-    overflow: hidden;
-    cursor: pointer;
-    transition: all 0.7s cubic-bezier(0.23, 1, 0.32, 1);
-    background: #111;
-}
-
-.showcase-item.active {
-    flex: 2.5;
-}
-
-.showcase-bg-container {
-    position: absolute;
-    inset: 0;
-}
-
-.showcase-bg {
+.stack-area {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0.5;
-    transition: transform 1s ease;
+    height: 100vh;
+    position: relative;
+    background: radial-gradient(circle at center, #0a0a0a 0%, #050505 100%);
+    display: flex;
+    border-top: 1px solid rgba(255, 23, 68, 0.1);
+    border-bottom: 1px solid rgba(255, 23, 68, 0.1);
 }
 
-.showcase-item:hover .showcase-bg {
-    transform: scale(1.05);
+/* Left Section - Info */
+.left-section {
+    height: 100vh;
+    flex-basis: 50%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 80px;
 }
 
-.showcase-content {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    padding: 40px;
-    background: linear-gradient(0deg, rgba(0, 0, 0, 0.9) 0%, transparent 100%);
-    z-index: 3;
-}
-
-.showcase-item-title {
-    font-size: 2rem;
-    font-weight: 800;
-    margin-bottom: 10px;
+.events-main-title {
+    font-size: clamp(3rem, 8vw, 5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: #fff;
+    margin-bottom: 30px;
     white-space: nowrap;
 }
 
-.showcase-item-details {
-    opacity: 0;
-    max-height: 0;
-    transition: all 0.5s ease;
+.gradient-text {
+    background: linear-gradient(135deg, #dc2626 0%, #f87171 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
-.showcase-item.active .showcase-item-details {
-    opacity: 1;
-    max-height: 200px;
-    margin-top: 20px;
+.events-subtitle {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #d1d5db;
+    margin-bottom: 20px;
+    max-width: 500px;
 }
 
-.showcase-footer {
-    display: flex;
-    justify-content: center;
-    margin-top: 80px;
+.events-hint {
+    font-size: 0.9rem;
+    color: #f87171;
+    font-weight: 600;
+    margin-bottom: 30px;
+    animation: pulse 2s infinite;
 }
 
-.explore-arena-btn {
-    padding: 18px 45px;
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.6;
+    }
+}
+
+.events-cta-btn {
+    display: inline-block;
+    padding: 18px 40px;
     background: #dc2626;
     color: #fff;
     border-radius: 50px;
     font-weight: 800;
-    font-size: 1.1rem;
+    font-size: 0.95rem;
     text-transform: uppercase;
     letter-spacing: 2px;
     box-shadow: 0 10px 40px rgba(220, 38, 38, 0.4);
-    transition: color 0.3s ease;
+    transition: all 0.3s ease;
     position: relative;
-    z-index: 1;
     overflow: hidden;
 }
 
-.explore-arena-btn::after {
+.events-cta-btn::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: black;
+    background: #000;
     border-radius: 50px;
     transform: scaleX(0);
     transform-origin: left;
-    transition: transform 0.3s ease-out;
+    transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
     z-index: -1;
 }
 
-.explore-arena-btn:hover::after {
+.events-cta-btn:hover::after {
     transform: scaleX(1);
 }
 
-.explore-arena-btn:hover {
-    color: #fff;
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+.events-cta-btn:hover {
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.6);
 }
 
+/* Right Section - Stacked Cards */
+.right-section {
+    height: 100vh;
+    flex-basis: 50%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Individual Stacked Card */
+.stacked-card {
+    width: 340px;
+    height: 450px;
+    border-radius: 30px;
+    position: absolute;
+    top: calc(50% - 225px);
+    left: calc(50% - 150px);
+    transition: 0.5s ease-in-out;
+    box-sizing: border-box;
+    padding: 40px;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+    transform-origin: bottom left;
+    box-shadow:
+        0 25px 50px rgba(0, 0, 0, 0.5),
+        0 0 30px rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.card-tag {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.95);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.card-main-title {
+    font-size: 3rem;
+    font-weight: 900;
+    line-height: 1.2;
+    color: #fff;
+}
+
+/* Interactive Card Styles */
+.front-card {
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.front-card:hover {
+    transform: scale(1.02) !important;
+    box-shadow:
+        0 30px 60px rgba(0, 0, 0, 0.7),
+        0 0 40px rgba(255, 255, 255, 0.15) !important;
+}
+
+.card-click-indicator {
+    position: absolute;
+    bottom: 20px;
+    right: 30px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.8);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    pointer-events: none;
+}
+
+/* Mobile Responsive */
 @media (max-width: 1024px) {
-    .showcase-container {
+    .stack-area {
         flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .left-section {
+        position: relative;
+        height: auto;
+        min-height: 60vh;
+        padding: 60px 40px;
+        flex-basis: auto;
+    }
+
+    .right-section {
+        position: relative;
+        height: 80vh;
+        min-height: 600px;
+        flex-basis: auto;
+        overflow: hidden;
+    }
+
+    .events-main-title {
+        font-size: 3rem;
+    }
+
+    .stacked-card {
+        width: 85vw;
+        max-width: 380px;
+        height: 480px;
+        top: calc(50% - 240px);
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .card-main-title {
+        font-size: 2.2rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .left-section {
+        padding: 60px 28px 10px 28px;
         min-height: auto;
     }
 
-    .showcase-item {
-        height: 250px;
+    .right-section {
+        height: 60vh;
+        min-height: 450px;
     }
 
-    .showcase-item.active {
-        flex: none;
-        height: 400px;
+    .events-main-title {
+        font-size: 3.2rem !important;
+        margin-bottom: 20px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 
-    .showcase-title {
-        font-size: 2.2rem;
-        margin-bottom: 30px;
+    .events-subtitle {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin-bottom: 16px;
     }
 
-    .explore-arena-btn {
-        width: 100%;
-        text-align: center;
-        padding: 15px 30px;
+    .events-hint {
+        font-size: 0.85rem;
+        margin-bottom: 24px;
+    }
+
+    .events-cta-btn {
+        padding: 14px 32px;
+        font-size: 0.85rem;
+        letter-spacing: 1.5px;
+        margin-top: 24px;
+    }
+
+    .stacked-card {
+        width: 65vw;
+        max-width: 300px;
+        height: 340px;
+        padding: 18px 20px;
+        top: calc(50% - 100px);
+        right: 20px;
+        left: auto;
+        transform: none;
+        border-radius: 22px;
+    }
+
+    .card-tag {
         font-size: 1rem;
+        margin-bottom: 0;
+    }
+
+    .card-main-title {
+        font-size: 1.85rem;
+        line-height: 1.15;
+    }
+
+    .card-click-indicator {
+        font-size: 0.75rem;
+        bottom: 16px;
+        right: 24px;
     }
 }
 
+/* Extra small phones */
 @media (max-width: 480px) {
-    .showcase-item-title {
-        font-size: 1.5rem;
+    .left-section {
+        padding: 40px 20px;
     }
 
-    .event-showcase-section {
-        padding: 60px 0;
+    .events-main-title {
+        font-size: 2.2rem;
+    }
+
+    .stacked-card {
+        width: 72vw;
+        max-width: 280px;
+        height: 360px;
+        padding: 16px 18px;
+        top: calc(50% - 130px);
+        right: 15px;
+        left: auto;
+        transform: none;
+    }
+
+    .card-tag {
+        font-size: 0.9rem;
+    }
+
+    .card-main-title {
+        font-size: 1.7rem;
     }
 }

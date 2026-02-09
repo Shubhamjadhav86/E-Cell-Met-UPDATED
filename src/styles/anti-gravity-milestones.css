@@ -3,14 +3,48 @@
     position: relative;
     width: 100%;
     min-height: 100vh;
-    background: #000;
-    overflow: hidden;
+    background: #050505;
+    /* User Fix: Match Events section BG exactly for seamless blend */
+    overflow: visible;
+    /* User Fix: Remove hidden overflow to allow blur */
     color: white;
     display: flex;
     align-items: center;
     justify-content: center;
     touch-action: pan-y pinch-zoom;
+    padding-bottom: 0;
+    /* User Fix: Remove gap completely so sections touch */
     /* Allow touch interaction for 3D scene */
+}
+
+/* Smooth Bottom Transition (Matches Vision Section Style) */
+/* Smooth Bottom Transition (Matches Vision Section Style) */
+.quantum-network-section::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 250px;
+    background: linear-gradient(to bottom, transparent, #050505);
+    /* Smooth continuous fade - no gaps */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    mask-image: linear-gradient(to bottom, transparent, black 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, black 100%);
+    z-index: 10;
+    pointer-events: none;
+}
+
+.milestones-bg-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    pointer-events: none;
 }
 
 /* STAR FIELD BACKGROUND */
@@ -40,15 +74,19 @@
     0% {
         transform: translate(0, 0);
     }
+
     100% {
         transform: translate(var(--move-x, -100px), var(--move-y, 100px));
     }
 }
 
 @keyframes twinkle {
-    0%, 100% {
+
+    0%,
+    100% {
         opacity: 0.2;
     }
+
     50% {
         opacity: 1;
     }

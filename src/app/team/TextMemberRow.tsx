@@ -1,8 +1,14 @@
-import { TeamMember } from './teamData'
 import styles from './team.module.css'
 
+interface TeamMemberDisplay {
+    name: string
+    role: string
+    emailLink: string
+    linkedinLink: string
+}
+
 interface TextMemberRowProps {
-    member: TeamMember
+    member: TeamMemberDisplay
     isLead?: boolean
 }
 

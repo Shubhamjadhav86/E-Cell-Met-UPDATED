@@ -10,6 +10,8 @@ export interface IStartupForm extends Document {
     website?: string;
     idea: string;
     images: string[];
+    status: 'pending' | 'approved' | 'rejected';
+    formType: 'STARTUP';
     createdAt: Date;
 }
 
@@ -48,6 +50,15 @@ const StartupFormSchema: Schema = new Schema({
     images: {
         type: [String],
         default: [],
+    },
+    status: {
+        type: String,
+        enum: ['pending', 'approved', 'rejected'],
+        default: 'pending',
+    },
+    formType: {
+        type: String,
+        default: 'STARTUP',
     },
     createdAt: {
         type: Date,

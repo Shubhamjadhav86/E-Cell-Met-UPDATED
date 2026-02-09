@@ -2,9 +2,11 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 
 
 export default function Navbar() {
+  const pathname = usePathname()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   // Lock scroll when menu is open
@@ -19,6 +21,27 @@ export default function Navbar() {
     }
   }, [isMenuOpen])
 
+  const handleScroll = (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>, href: string) => {
+    // Only handle smooth scroll for home link when already on home page
+    if (href === '/' && pathname === '/') {
+      e.preventDefault();
+      const homeSection = document.getElementById('home');
+      if (homeSection) {
+        homeSection.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      setIsMenuOpen(false);
+    } else if (href.startsWith('/#')) {
+      // Handle other hash links if needed, but Next.js usually handles them. 
+      // We can add smooth scroll for them too if desired, but user specifically asked for Home.
+      setIsMenuOpen(false);
+    }
+    else {
+      setIsMenuOpen(false);
+    }
+  };
+
   return (
     <>
       <nav className="nav-wrapper">
@@ -31,9 +54,9 @@ export default function Navbar() {
           </div>
 
           <div className="nav-links md-flex hidden-mobile">
-            <Link href="/">Home <span></span></Link>
-            <Link href="/#events">Events <span></span></Link>
-            <Link href="#">Resources <span></span></Link>
+            <Link href="/" onClick={(e) => handleScroll(e, '/')}>Home <span></span></Link>
+            <Link href="/events">Events <span></span></Link>
+            <Link href="/view-startups">Startups <span></span></Link>
             <Link href="/#startup-registration">Startup Registration <span></span></Link>
             <Link href="/#team">Team <span></span></Link>
             <Link href="/#contact">Contact <span></span></Link>
@@ -72,9 +95,9 @@ export default function Navbar() {
             </svg>
           </button>
 
-          <Link href="/" className="mobile-nav-link" onClick={() => setIsMenuOpen(false)}>Home</Link>
-          <Link href="/#events" className="mobile-nav-link" onClick={() => setIsMenuOpen(false)}>Events</Link>
-          <Link href="#" className="mobile-nav-link" onClick={() => setIsMenuOpen(false)}>Resources</Link>
+          <Link href="/" className="mobile-nav-link" onClick={(e) => handleScroll(e, '/')}>Home</Link>
+          <Link href="/events" className="mobile-nav-link" onClick={() => setIsMenuOpen(false)}>Events</Link>
+          <Link href="/view-startups" className="mobile-nav-link" onClick={() => setIsMenuOpen(false)}>Startups</Link>
           <Link href="/#startup-registration" className="mobile-nav-link" onClick={() => setIsMenuOpen(false)}>Startup Registration</Link>
           <Link href="/#team" className="mobile-nav-link" onClick={() => setIsMenuOpen(false)}>Team</Link>
           <Link href="/#contact" className="mobile-nav-link" onClick={() => setIsMenuOpen(false)}>Contact</Link>
