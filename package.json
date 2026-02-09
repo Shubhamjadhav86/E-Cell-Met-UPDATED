@@ -10,6 +10,7 @@
     "seed:milestones": "npx tsx scripts/seed-milestones.ts"
   },
   "dependencies": {
+    "@google-analytics/data": "^5.2.1",
     "@react-three/drei": "^9.88.2",
     "@react-three/fiber": "^8.13.1",
     "@react-three/postprocessing": "^3.0.4",

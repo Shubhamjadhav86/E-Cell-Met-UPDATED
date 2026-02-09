@@ -6,6 +6,7 @@ import { OrbitControls, Sphere, Html } from '@react-three/drei'
 import * as THREE from 'three'
 // import { MILESTONES } from '../data/milestones' // REMOVED
 import '../styles/anti-gravity-milestones.css'
+import NextImage from 'next/image'
 
 const EXTENDED_MILESTONES: any[] = [] // Removed static data fallback
 
@@ -277,11 +278,13 @@ function NavCard({ milestone, index, isActive, onClick }: { milestone: any; inde
             onClick={onClick}
         >
             <div className="nav-globe-wrapper">
-                <img
+                <NextImage
                     src={currentImage}
                     alt={milestone.title}
                     className="nav-globe-img"
-                    loading="lazy"
+                    width={100}
+                    height={100}
+                    style={{ objectFit: 'cover' }}
                 />
                 <div className="nav-globe-glow"></div>
             </div>
@@ -464,12 +467,14 @@ export default function AntiGravityMilestones({ initialMilestones }: { initialMi
                             <div className="active-card-image-slider">
                                 {activeMilestone.images && activeMilestone.images.length > 0 ? (
                                     activeMilestone.images.map((img: string, idx: number) => (
-                                        <img
+                                        <NextImage
                                             key={idx}
                                             src={img}
                                             alt={activeMilestone.title}
                                             className={`active-slider-img ${idx === cardImgIndex ? 'visible' : ''}`}
-                                            loading="lazy"
+                                            width={800}
+                                            height={500}
+                                            style={{ objectFit: 'cover' }}
                                         />
                                     ))
                                 ) : (

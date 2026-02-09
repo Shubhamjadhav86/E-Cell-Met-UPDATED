@@ -1,4 +1,4 @@
-/* EVENTS PAGE - FRESH START (NO OVERRIDES) */
+/* EVENTS PAGE - UPDATED HERO */
 
 /* ============================================
    RESET & BASE
@@ -12,83 +12,84 @@
 }
 
 /* ============================================
-   HERO SECTION
+   SPLIT HERO SECTION
    ============================================ */
-.events-hero {
+.events-hero-split {
     position: relative;
     height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    min-height: 700px;
+    width: 100%;
     overflow: hidden;
+    padding-top: 80px;
+    /* Navbar height spacing */
+    background: radial-gradient(circle at top right, #111 0%, #000 70%);
 }
 
-.events-hero-bg {
+.events-hero-bg-overlay {
     position: absolute;
     inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 1;
     z-index: 0;
 }
 
-.events-hero-bg img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+.hero-split-left {
+    flex: 1;
+    z-index: 10;
+    padding-right: 40px;
 }
 
-.events-hero-overlay {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at center,
-            rgba(10, 10, 10, 0.3) 0%,
-            rgba(0, 0, 0, 0.85) 100%);
-    z-index: 1;
+.hero-split-right {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
 }
 
-.events-hero-content {
-    position: relative;
-    z-index: 2;
-    text-align: center;
-    max-width: 1000px;
-    padding: 0 40px;
+.hero-split-title {
+    font-size: 5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    letter-spacing: -2px;
 }
 
-.events-hero-badge {
-    display: inline-block;
-    padding: 10px 24px;
-    background: rgba(220, 38, 38, 0.15);
-    border: 1px solid rgba(220, 38, 38, 0.4);
-    border-radius: 30px;
-    color: #ff5555;
-    font-size: 0.85rem;
-    font-weight: 700;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    margin-bottom: 30px;
-    backdrop-filter: blur(10px);
-}
-
-.events-hero-title {
-    font-size: 7rem;
-    font-weight: 900;
-    line-height: 0.95;
-    margin-bottom: 30px;
-    letter-spacing: -3px;
-}
-
-.events-hero-description {
+.hero-split-desc {
     font-size: 1.25rem;
     color: rgba(255, 255, 255, 0.7);
-    line-height: 1.7;
-    max-width: 700px;
-    margin: 0 auto;
+    line-height: 1.6;
+    margin-bottom: 40px;
+    max-width: 500px;
+}
+
+.hero-split-cta {
+    display: inline-block;
+    padding: 16px 36px;
+    background: #dc2626;
+    color: #fff;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 20px rgba(220, 38, 38, 0.3);
+}
+
+.hero-split-cta:hover {
+    background: #ef4444;
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px rgba(220, 38, 38, 0.5);
 }
 
 /* ============================================
-   EVENT CARDS SECTION
+   EVENT CARDS SECTION (Preserved)
    ============================================ */
 .event-arena-section {
     padding: 120px 40px;
     position: relative;
+    background: #000;
 }
 
 .event-arena-title {
@@ -226,6 +227,8 @@
     backdrop-filter: blur(10px);
     transition: all 0.4s ease;
     text-decoration: none;
+    border: none;
+    cursor: pointer;
 }
 
 .arena-card:hover .arena-card-btn {
@@ -244,18 +247,32 @@
     }
 }
 
+@media (max-width: 900px) {
+    .hero-split-title {
+        font-size: 3.5rem;
+    }
+
+    .hero-split-left {
+        padding-right: 0;
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .hero-split-desc {
+        margin: 0 auto 30px;
+    }
+}
+
 @media (max-width: 768px) {
-    .events-hero {
-        height: 80vh;
+    .events-hero-split {
+        height: auto;
+        min-height: 100vh;
+        padding-top: 100px;
+        padding-bottom: 60px;
     }
 
-    .events-hero-title {
-        font-size: 4rem;
-        letter-spacing: -2px;
-    }
-
-    .events-hero-description {
-        font-size: 1.1rem;
+    .hero-split-title {
+        font-size: 3rem;
     }
 
     .event-arena-section {
@@ -283,8 +300,8 @@
 }
 
 @media (max-width: 480px) {
-    .events-hero-title {
-        font-size: 3rem;
+    .hero-split-title {
+        font-size: 2.5rem;
     }
 
     .event-arena-title {
@@ -402,6 +419,8 @@
     font-size: 1rem;
     transition: all 0.3s ease;
     box-shadow: 0 10px 30px rgba(220, 38, 38, 0.3);
+    border: none;
+    cursor: pointer;
 }
 
 .event-cta-primary:hover {
@@ -421,6 +440,7 @@
     font-weight: 700;
     font-size: 1rem;
     transition: all 0.3s ease;
+    cursor: pointer;
 }
 
 .event-cta-secondary:hover {

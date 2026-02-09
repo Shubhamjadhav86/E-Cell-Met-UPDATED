@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import NextImage from 'next/image'
 import { usePathname } from 'next/navigation'
 
 
@@ -47,7 +48,7 @@ export default function Navbar() {
       <nav className="nav-wrapper">
         <div className="nav-card glass-panel">
           <div className="flex items-center gap-3">
-            <img src="/assets/ecell png.png" alt="E-Cell MET" className="nav-logo" />
+            <NextImage src="/assets/ecell png.png" alt="E-Cell MET" className="nav-logo" width={40} height={40} />
             <div className="text-xl font-bold tracking-tight">
               ECell <span className="text-primary">MET</span>
             </div>
@@ -55,7 +56,7 @@ export default function Navbar() {
 
           <div className="nav-links md-flex hidden-mobile">
             <Link href="/" onClick={(e) => handleScroll(e, '/')}>Home <span></span></Link>
-            <Link href="/events">Events <span></span></Link>
+            <Link href="/#events" onClick={(e) => handleScroll(e, '/#events')}>Events <span></span></Link>
             <Link href="/view-startups">Startups <span></span></Link>
             <Link href="/#startup-registration">Startup Registration <span></span></Link>
             <Link href="/#team">Team <span></span></Link>
@@ -96,7 +97,7 @@ export default function Navbar() {
           </button>
 
           <Link href="/" className="mobile-nav-link" onClick={(e) => handleScroll(e, '/')}>Home</Link>
-          <Link href="/events" className="mobile-nav-link" onClick={() => setIsMenuOpen(false)}>Events</Link>
+          <Link href="/#events" className="mobile-nav-link" onClick={(e) => handleScroll(e, '/#events')}>Events</Link>
           <Link href="/view-startups" className="mobile-nav-link" onClick={() => setIsMenuOpen(false)}>Startups</Link>
           <Link href="/#startup-registration" className="mobile-nav-link" onClick={() => setIsMenuOpen(false)}>Startup Registration</Link>
           <Link href="/#team" className="mobile-nav-link" onClick={() => setIsMenuOpen(false)}>Team</Link>

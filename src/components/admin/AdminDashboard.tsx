@@ -14,7 +14,8 @@ import {
     Activity,
     Loader2,
     RefreshCw,
-    AlertCircle
+    AlertCircle,
+    Home
 } from "lucide-react";
 import AdminTable from "./AdminTable";
 import DetailPanel from "./DetailPanel";
@@ -83,6 +84,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
         pendingReview: 0,
         approved: 0,
         rejected: 0,
+        totalVisits: 0,
     });
 
     const fetchData = async () => {
@@ -112,10 +114,9 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
                 startupPromise
             ]);
 
-            setStats(statsData);
-            setTecApplications(tecData);
+            setStats(prev => ({ ...prev, ...statsData }));
+            setTecApplications(tecData); // Fixed variable name
             setStartupRegistrations(startupData);
-
         } catch (error) {
             console.error("Failed to fetch data:", error);
             setError("Unable to load dashboard data. Please check your connection.");
@@ -124,6 +125,23 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
             setStatsLoading(false);
         }
     };
+
+    // Separate fetch for Analytics to not block main dashboard
+    useEffect(() => {
+        const fetchAnalytics = async () => {
+            try {
+                const res = await fetch("/api/visitors");
+                if (res.ok) {
+                    const data = await res.json();
+                    // API returns { visitors: "123" }
+                    setStats(prev => ({ ...prev, totalVisits: parseInt(data.visitors) || 0 }));
+                }
+            } catch (error) {
+                console.error("Failed to load analytics:", error);
+            }
+        };
+        fetchAnalytics();
+    }, []);
 
     useEffect(() => {
         fetchData();
@@ -261,7 +279,16 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
                     })}
                 </nav>
 
-                <div className="p-4 border-t border-white/5">
+                <div className="p-4 border-t border-white/5 space-y-2">
+                    <button
+                        onClick={() => window.location.href = '/'}
+                        className={`w-full flex items-center gap-4 px-3 py-3 rounded-xl text-gray-400 hover:text-white transition-all duration-200 hover:bg-white/5`}
+                        title={!sidebarOpen ? "Back to Website" : ""}
+                    >
+                        <Home size={20} className="flex-shrink-0" />
+                        {sidebarOpen && <span className="font-medium whitespace-nowrap">Back to Website</span>}
+                    </button>
+
                     <button
                         onClick={onLogout}
                         className={`w-full flex items-center gap-4 px-3 py-3 rounded-xl text-red-400/80 hover:text-red-400 transition-all duration-200 hover:bg-red-500/10`}
@@ -325,6 +352,16 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
                                                 {item.label}
                                             </button>
                                         ))}
+                                        <button
+                                            onClick={() => {
+                                                window.location.href = '/';
+                                                setMobileMenuOpen(false);
+                                            }}
+                                            className="w-full flex items-center gap-3 px-4 py-3 text-sm text-left text-gray-400 hover:bg-white/5 hover:text-white"
+                                        >
+                                            <Home size={16} />
+                                            Back to Website
+                                        </button>
                                         <div className="h-px bg-white/5 my-1" />
                                         <button
                                             onClick={onLogout}
@@ -396,6 +433,14 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
                                         </>
                                     ) : (
                                         <>
+                                            <QuickStat
+                                                onClick={() => { }}
+                                                icon={Activity}
+                                                label="Total Website Visits"
+                                                value={stats.totalVisits || "0"}
+                                                change="Analytics"
+                                                color="blue"
+                                            />
                                             <QuickStat
                                                 onClick={() => handleFilter('all')}
                                                 icon={Users}

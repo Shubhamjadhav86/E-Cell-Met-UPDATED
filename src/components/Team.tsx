@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
+import NextImage from 'next/image'
 import '../styles/team.css'
 import '../styles/team-button.css'
 
@@ -168,20 +169,20 @@ export default function Team() {
         <Link href={`/team?tab=${tabMapping[activeYear] || 'core2025'}`} className="block">
           <div className="team-slideshow-container mb-12 relative w-full h-[250px] md:h-[400px] rounded-[20px] overflow-hidden shadow-2xl group cursor-pointer" style={{ marginTop: '20px' }}>
             {teamImages[activeYear].map((imgSrc, index) => (
-              <div key={index} style={{
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                width: '100%',
-                height: '100%',
-                backgroundImage: `url(${imgSrc})`,
-                backgroundSize: 'cover',
-                backgroundPosition: 'center',
-                opacity: currentImageIndex === index ? 1 : 0,
-                transition: 'opacity 0.8s ease-in-out',
-                zIndex: currentImageIndex === index ? 1 : 0
-              }}>
-              </div>
+              <NextImage
+                key={index}
+                src={imgSrc}
+                alt={`Team ${activeYear} Slide ${index + 1}`}
+                fill
+                style={{
+                  objectFit: 'cover',
+                  opacity: currentImageIndex === index ? 1 : 0,
+                  transition: 'opacity 0.8s ease-in-out',
+                  zIndex: currentImageIndex === index ? 1 : 0
+                }}
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 1200px"
+                priority={index === 0}
+              />
             ))}
 
             {/* Hover Overlay */}

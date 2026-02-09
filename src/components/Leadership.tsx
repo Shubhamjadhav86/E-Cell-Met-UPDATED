@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useEffect } from 'react'
+import NextImage from 'next/image'
 import '../styles/leadership.css'
 
 export default function Leadership() {
@@ -111,7 +112,7 @@ export default function Leadership() {
           <div className="faculty-advisor-card-wrapper">
             <div className="faculty-advisor-testimonial-card">
               <div className="faculty-advisor-image-container">
-                <img src="/assets/Pathak sir .jpeg" alt="Prof. Umesh Pathak" className="faculty-advisor-profile" />
+                <NextImage src="/assets/Pathak sir .jpeg" alt="Prof. Umesh Pathak" className="faculty-advisor-profile" width={150} height={150} style={{ objectFit: 'cover' }} />
               </div>
               <div
                 className="faculty-advisor-content"
@@ -137,7 +138,7 @@ export default function Leadership() {
             {/* New Card: Nayan Sir */}
             <div className="faculty-advisor-testimonial-card">
               <div className="faculty-advisor-image-container">
-                <img src="/assets/nayansir.jpeg" alt="Prof. Nayan" className="faculty-advisor-profile" />
+                <NextImage src="/assets/nayansir.jpeg" alt="Prof. Nayan" className="faculty-advisor-profile" width={150} height={150} style={{ objectFit: 'cover' }} />
               </div>
               <div
                 className="faculty-advisor-content"

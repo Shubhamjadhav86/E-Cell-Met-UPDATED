@@ -1,8 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
-    domains: ['images.unsplash.com', 'via.placeholder.com'],
-    unoptimized: true, // For static export compatibility
+    domains: ['images.unsplash.com', 'via.placeholder.com', 'picsum.photos', 'placehold.co'],
   },
   // Enable static exports for Netlify deployment
 
