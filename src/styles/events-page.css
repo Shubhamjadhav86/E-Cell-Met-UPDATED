@@ -9,6 +9,7 @@
     color: #fff;
     overflow-x: hidden;
     position: relative;
+    /* contain: paint; Remove this as well to be safe */
 }
 
 /* ============================================
@@ -19,10 +20,26 @@
     height: 100vh;
     min-height: 700px;
     width: 100%;
-    overflow: hidden;
     padding-top: 80px;
     /* Navbar height spacing */
     background: radial-gradient(circle at top right, #111 0%, #000 70%);
+}
+
+/* Utilities for 3D */
+.perspective-2000 {
+    perspective: 2000px;
+}
+
+.transform-style-3d {
+    transform-style: preserve-3d;
+}
+
+.backface-visible {
+    backface-visibility: visible;
+}
+
+.backface-hidden {
+    backface-visibility: hidden;
 }
 
 .events-hero-bg-overlay {
@@ -37,6 +54,24 @@
     flex: 1;
     z-index: 10;
     padding-right: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+@media (max-width: 768px) {
+    .hero-split-left {
+        padding-right: 0;
+        align-items: center;
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .hero-split-title {
+        justify-content: center;
+        width: 100%;
+    }
 }
 
 .hero-split-right {

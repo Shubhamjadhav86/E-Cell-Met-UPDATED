@@ -28,7 +28,7 @@ function HolographicRing({ radius, speed }: { radius: number; speed: number }) {
     return (
         <mesh ref={ringRef} rotation={[Math.PI / 2, 0, 0]}>
             <torusGeometry args={[radius, 0.02, 16, 100]} />
-            <meshBasicMaterial color="#00f3ff" transparent opacity={0.3} />
+            <meshBasicMaterial color="#00f3ff" transparent opacity={0.6} />
         </mesh>
     )
 }
@@ -168,7 +168,7 @@ function ConnectionLine({ start, end }: { start: [number, number, number]; end: 
                     itemSize={3}
                 />
             </bufferGeometry>
-            <lineBasicMaterial color="#ff3333" transparent opacity={0.6} linewidth={2} />
+            <lineBasicMaterial color="#00f3ff" transparent opacity={0.6} linewidth={2} />
         </line>
     )
 }
@@ -190,7 +190,7 @@ function ParticleTrail({ start, end }: { start: [number, number, number]; end: [
     return (
         <mesh ref={particleRef}>
             <sphereGeometry args={[0.08, 8, 8]} />
-            <meshBasicMaterial color="#ff0000" toneMapped={false} />
+            <meshBasicMaterial color="#00ffff" toneMapped={false} />
         </mesh>
     )
 }
@@ -244,7 +244,7 @@ function Scene({ milestones, onSelect }: { milestones: any[]; onSelect: (index: 
                 zoomSpeed={0.5}
             />
             <ambientLight intensity={2.0} />
-            <pointLight position={[10, 10, 10]} intensity={2.5} color="#ff4444" />
+            <pointLight position={[10, 10, 10]} intensity={2.5} color="#00e5ff" />
             <pointLight position={[-10, -10, -10]} intensity={1.0} color="#00d2ff" />
             {milestones.map((milestone, i) => (
                 <NetworkNode
@@ -289,7 +289,7 @@ function NavCard({ milestone, index, isActive, onClick }: { milestone: any; inde
                 <div className="nav-globe-glow"></div>
             </div>
             <div className="nav-label">
-                <span className="nav-year">{milestone.year.toString().split(' ').pop()}</span>
+                <span className="nav-year" style={{ color: '#00e5ff' }}>{milestone.year.toString().split(' ').pop()}</span>
                 <span className="nav-title">{milestone.title.replace(/([\u2600-\u27BF]|[\uD83C-\uD83E][\uDC00-\uDFFF])/g, '')}</span>
             </div>
         </div>
@@ -428,7 +428,7 @@ export default function AntiGravityMilestones({ initialMilestones }: { initialMi
 
     return (
         <section ref={sectionRef} className="quantum-network-section" id="milestones-3d">
-            <video autoPlay loop muted playsInline preload="metadata" className="milestones-bg-video" style={{ opacity: 0.25 }} src="/assets/redbest.mp4"></video>
+            <video autoPlay loop muted playsInline preload="metadata" className="milestones-bg-video" style={{ opacity: 0.25 }} src="/assets/milestone.mp4"></video>
 
             <div className="milestones-header-content">
                 <h2 className="milestones-main-title">Our <span className="highlight-red">Milestones</span></h2>
@@ -500,8 +500,8 @@ export default function AntiGravityMilestones({ initialMilestones }: { initialMi
             <div className={`quantum-scroll-nav ${isVisible ? 'is-visible' : ''}`}>
                 <div className="scroll-indicator">
                     <svg width="24" height="60" viewBox="0 0 24 60">
-                        <line x1="12" y1="0" x2="12" y2="60" stroke="#dc2626" strokeWidth="2" opacity="0.4" />
-                        <circle cx="12" cy="30" r="6" fill="#dc2626" className="scroll-dot" />
+                        <line x1="12" y1="0" x2="12" y2="60" stroke="#00e5ff" strokeWidth="2" opacity="0.4" />
+                        <circle cx="12" cy="30" r="6" fill="#00e5ff" className="scroll-dot" />
                     </svg>
                 </div>
                 <div className="scroll-hints">
@@ -517,7 +517,7 @@ export default function AntiGravityMilestones({ initialMilestones }: { initialMi
                             nav.scrollBy({ top: -150, behavior: 'smooth' })
                         }
                     }}>
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" style={{ color: '#00e5ff' }}>
                             <polyline points="18 15 12 9 6 15"></polyline>
                         </svg>
                     </div>
@@ -533,7 +533,7 @@ export default function AntiGravityMilestones({ initialMilestones }: { initialMi
                             nav.scrollBy({ top: 150, behavior: 'smooth' })
                         }
                     }}>
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" style={{ color: '#00e5ff' }}>
                             <polyline points="6 9 12 15 18 9"></polyline>
                         </svg>
                     </div>

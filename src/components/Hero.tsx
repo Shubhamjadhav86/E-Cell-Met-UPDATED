@@ -16,7 +16,7 @@ export default function Hero() {
         </h1>
 
         <p className="hero-description">
-          We are the driving force for aspiring entrepreneurs at MET, fostering creativity, collaboration, and a premium startup culture in nashik and beyond.
+          We are the driving force for aspiring entrepreneurs at MET, fostering creativity, collaboration, and a premium startup culture in Nashik and beyond.
         </p>
 
         <div className="hero-buttons">

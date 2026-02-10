@@ -38,19 +38,21 @@
 }
 
 .hero-title {
-    font-size: 1rem;
-    /* Reduced size per request */
+    font-size: 1.2rem;
     font-weight: 800;
+    /* Reverted to 800 (pehele jaise) */
     line-height: 1.1;
     margin-bottom: 2rem;
     text-align: center;
     position: relative;
     z-index: 10;
+    /* Removed Glow, Increased Base Size */
+    letter-spacing: -0.02em;
 }
 
+/* Hero Description Restored */
 .hero-description {
     font-size: 1.1rem;
-    /* Reduced from 1.20rem */
     color: var(--text-gray-400, rgba(255, 255, 255, 0.7));
     margin-bottom: 3rem;
     max-width: 44rem;
@@ -58,6 +60,8 @@
     margin-right: auto;
     text-align: center;
     line-height: 1.6;
+    text-wrap: balance;
+    text-wrap: pretty;
     position: relative;
     z-index: 10;
 }
@@ -68,6 +72,41 @@
     display: inline-block;
     color: var(--primary-color);
     font-style: italic;
+    font-weight: 900;
+    /* Removed intense glow */
+}
+
+
+
+/* Mobile Responsive */
+@media (min-width: 768px) {
+    .hero-title {
+        font-size: 6rem;
+        /* Increased from 4.5rem */
+    }
+
+    /* ... */
+}
+
+@media (max-width: 767px) {
+
+    /* ... */
+    .hero-title {
+        font-size: 3.5rem;
+        /* Increased from 3rem */
+        margin-bottom: 1.5rem;
+    }
+
+    /* ... */
+}
+
+@media (min-width: 768px) {
+    .hero-title {
+        font-size: 6rem;
+        /* Increased from 4.5rem */
+    }
+
+    /* ... */
 }
 
 .swoosh-underline::after {
@@ -142,8 +181,8 @@
 /* Mobile Responsive */
 @media (min-width: 768px) {
     .hero-title {
-        font-size: 5.5rem;
-        /* Reduced from 7rem */
+        font-size: 4.5rem;
+        /* Reverted to 4.5rem (pehele jaise) */
     }
 
     .animate-float-slow {
@@ -168,6 +207,7 @@
 
     .hero-title {
         font-size: 3rem;
+        /* Reverted to 3rem (pehele jaise) */
         margin-bottom: 1.5rem;
     }
 
@@ -224,7 +264,7 @@
 @media (min-width: 768px) {
     .hero-title {
         font-size: 4.5rem;
-        /* Reduced from 7rem */
+        /* Reverted to 4.5rem (pehele jaise) */
     }
 
     .animate-float-slow {

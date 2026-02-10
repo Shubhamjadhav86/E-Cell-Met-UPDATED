@@ -1,10 +1,13 @@
 'use client'
 
-import React from 'react'
-import { motion } from 'framer-motion'
+import React, { useState, useEffect } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
 import Footer from '@/components/Footer'
 import '@/styles/events-page.css'
-import HeroEventsStack from '@/components/events/HeroEventsStack'
+import Hero3DComposition from '@/components/events/Hero3DComposition'
+import IntroCube from '@/components/events/IntroCube'
+import SmokeText from '@/components/events/SmokeText'
+import CircularGallery from '@/components/events/CircularGallery'
 
 // Existing Event Data (Preserved)
 const EVENT_DATA = [
@@ -51,8 +54,53 @@ const EVENT_DATA = [
 ]
 
 export default function EventsPage() {
+    const [showIntro, setShowIntro] = useState(false)
+    const [mounted, setMounted] = useState(false)
+
+    useEffect(() => {
+        try {
+            // Check if localStorage is available and accessible
+            const hasSeenIntro = window.localStorage.getItem('events_intro_seen_v1')
+            if (!hasSeenIntro) {
+                setShowIntro(true)
+            }
+        } catch (error) {
+            // Fallback: If localStorage is blocked (e.g. privacy settings), show intro by default
+            console.warn('LocalStorage access denied, showing intro.')
+            setShowIntro(true)
+        }
+        setMounted(true)
+    }, [])
+
+    const handleIntroComplete = () => {
+        try {
+            window.localStorage.setItem('events_intro_seen_v1', 'true')
+        } catch (error) {
+            console.warn('LocalStorage access denied, could not save state.')
+        }
+        setShowIntro(false)
+    }
+
+    if (!mounted) {
+        return <div className="bg-black min-h-screen w-full" />
+    }
+
     return (
         <div className="events-page-container relative">
+            <AnimatePresence mode="wait">
+                {showIntro && (
+                    <motion.div
+                        key="intro-cube"
+                        initial={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 1.5, ease: "easeInOut" }}
+                        className="fixed inset-0 z-50 bg-black"
+                    >
+                        <IntroCube onComplete={handleIntroComplete} />
+                    </motion.div>
+                )}
+            </AnimatePresence>
+
             {/* Main Content */}
             <div className="relative z-10 bg-black">
 
@@ -63,41 +111,60 @@ export default function EventsPage() {
                     <div className="container mx-auto px-4 h-full">
                         <div className="flex flex-col md:flex-row h-full items-center justify-between gap-12">
 
-                            {/* Left Side: Text Content */}
-                            <motion.div
-                                className="hero-split-left"
-                                initial={{ opacity: 0, x: -50 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                transition={{ duration: 0.8 }}
-                            >
-                                <h1 className="hero-split-title">
-                                    Event <span className="text-red-600">Arena</span>
-                                </h1>
-                                <p className="hero-split-desc">
-                                    Discover a world of innovation, leadership, and entrepreneurship.
-                                    From flagship summits to hands-on workshops and high-stakes competitions,
-                                    our events are designed to ignite your potential.
-                                </p>
-                                <button onClick={() => {
-                                    const arena = document.getElementById('event-arena-grid');
-                                    arena?.scrollIntoView({ behavior: 'smooth' });
-                                }} className="hero-split-cta">
-                                    Explore All Events
-                                </button>
-                            </motion.div>
+                            {/* Left Side: Text Content - ANIMATED */}
+                            {/* Left Side: Text Content - ANIMATED */}
+                            <div className="hero-split-left z-20">
+                                <motion.div
+                                    initial={{ opacity: 0, x: -250 }}
+                                    animate={showIntro ? { opacity: 0, x: -250 } : { opacity: 1, x: 0 }}
+                                    transition={{ duration: 2, delay: 1.5, ease: "easeOut" }}
+                                >
+                                    <h1 className="hero-split-title text-7xl md:text-9xl font-black tracking-tighter drop-shadow-2xl flex flex-wrap gap-4">
+                                        <SmokeText text="Event" startScroll={50} stagger={30} />
+                                        <span className="text-red-600">
+                                            <SmokeText text="Arena" startScroll={200} stagger={30} />
+                                        </span>
+                                    </h1>
+                                </motion.div>
 
-                            {/* Right Side: Stack Visual */}
+                                <motion.p
+                                    className="hero-split-desc"
+                                    initial={{ opacity: 0, x: -180 }}
+                                    animate={showIntro ? { opacity: 0, x: -180 } : { opacity: 1, x: 0 }}
+                                    transition={{ duration: 2, delay: 2.5, ease: "easeOut" }}
+                                >
+                                    Flagship summits, hands-on workshops, and high-stakes competitions designed to ignite your potential.
+                                </motion.p>
+
+                                <motion.div
+                                    initial={{ opacity: 0, x: -120 }}
+                                    animate={showIntro ? { opacity: 0, x: -120 } : { opacity: 1, x: 0 }}
+                                    transition={{ duration: 2, delay: 3.5, ease: "easeOut" }}
+                                >
+                                    <button onClick={() => {
+                                        const arena = document.getElementById('event-arena-grid');
+                                        arena?.scrollIntoView({ behavior: 'smooth' });
+                                    }} className="hero-split-cta">
+                                        Explore All Events
+                                    </button>
+                                </motion.div>
+                            </div>
+
+                            {/* Right Side: Stack Visual -> Now 3D Composition */}
                             <motion.div
-                                className="hero-split-right"
+                                className="hero-split-right w-full h-[500px] md:h-full"
                                 initial={{ opacity: 0, x: 50 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                transition={{ duration: 0.8, delay: 0.2 }}
+                                animate={showIntro ? { opacity: 0, x: 50 } : { opacity: 1, x: 0 }}
+                                transition={{ duration: 1, delay: 1.5, ease: "easeOut" }}
                             >
-                                <HeroEventsStack />
+                                <Hero3DComposition reassemble={!showIntro} />
                             </motion.div>
                         </div>
                     </div>
                 </section>
+
+                {/* Circular Gallery Section */}
+                <CircularGallery />
 
                 {/* EVENT ARENA - GRID (Preserved Logic, Updated ID) */}
                 <section id="event-arena-grid" className="event-arena-section">
