@@ -1,7 +1,24 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
-    domains: ['images.unsplash.com', 'via.placeholder.com', 'picsum.photos', 'placehold.co'],
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'images.unsplash.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'via.placeholder.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'picsum.photos',
+      },
+      {
+        protocol: 'https',
+        hostname: 'placehold.co',
+      },
+    ],
   },
   // Enable static exports for Netlify deployment
 
@@ -13,6 +30,9 @@ const nextConfig = {
   },
   trailingSlash: true,
   transpilePackages: ['three', '@react-three/fiber', '@react-three/drei'],
+  experimental: {
+    serverComponentsExternalPackages: ['mongoose'],
+  },
 }
 
 module.exports = nextConfig

@@ -1,0 +1,24 @@
+{
+  "spark": {
+    "title": "The Spark Ignites 🔥",
+    "year": "28 August 2023",
+    "snapshots": [
+      "Event: Official launch of E‑Cell MET",
+      "Date: 28 August 2023",
+      "Category: Foundational Milestone",
+      "Founding Members: Abhishek Pawar, Samarth Kuwar, Siddarth Perkar, Tanmay Hirodkar"
+    ],
+    "isUnique": true
+  },
+  "champions": {
+    "title": "Crowned Champions 👑",
+    "year": "February 2025",
+    "snapshots": [
+      "Event: NEC Advanced Track 24–25",
+      "Date: February 2025",
+      "Category: National Victory",
+      "Highlight: Winners of NEC Advanced Track"
+    ],
+    "isUnique": true
+  }
+}

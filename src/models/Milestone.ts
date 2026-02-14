@@ -17,6 +17,7 @@ export interface IMilestone extends Document {
     coverImage?: string;
 
     images: string[];
+    snapshots?: string[];
     themeColor?: string;
     createdAt: Date;
 }
@@ -56,6 +57,10 @@ const MilestoneSchema: Schema = new Schema({
     longDescription: String,
     coverImage: String,
     images: {
+        type: [String],
+        default: [],
+    },
+    snapshots: {
         type: [String],
         default: [],
     },

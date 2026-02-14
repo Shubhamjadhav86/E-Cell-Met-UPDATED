@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
 
 export default function TeamBackground() {
@@ -16,6 +16,7 @@ export default function TeamBackground() {
   // Automatic drifting animation state
   const [driftX, setDriftX] = useState(0)
   const [driftY, setDriftY] = useState(0)
+  const animationFrameRef = useRef<number>()
 
   useEffect(() => {
     const handleResize = () => {
@@ -31,13 +32,17 @@ export default function TeamBackground() {
 
     // Auto-drift for mobile or when mouse isn't moving
     let angle = 0
-    const driftInterval = setInterval(() => {
-      angle += 0.015
+    const animate = () => {
+      angle += 0.005 // Slower drift
       const dx = Math.cos(angle) * 0.15
       const dy = Math.sin(angle * 0.8) * 0.15
       setDriftX(dx)
       setDriftY(dy)
-    }, 30)
+      animationFrameRef.current = requestAnimationFrame(animate)
+    }
+
+    // Start loop
+    animationFrameRef.current = requestAnimationFrame(animate)
 
     handleResize()
     window.addEventListener('resize', handleResize)
@@ -46,7 +51,7 @@ export default function TeamBackground() {
     return () => {
       window.removeEventListener('resize', handleResize)
       window.removeEventListener('mousemove', handleMouseMove)
-      clearInterval(driftInterval)
+      if (animationFrameRef.current) cancelAnimationFrame(animationFrameRef.current)
     }
   }, [mouseX, mouseY])
 
@@ -56,7 +61,7 @@ export default function TeamBackground() {
 
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none" style={{ zIndex: 0 }}>
-      {/* cursor Spotlight Effect */}
+      {/* cursor Spotlight Effect - Reduced blur for perf */}
       <motion.div
         style={{
           position: 'fixed',
@@ -64,16 +69,17 @@ export default function TeamBackground() {
           left: 0,
           width: '600px',
           height: '600px',
-          background: 'radial-gradient(circle, rgba(255, 23, 68, 0.18) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(255, 23, 68, 0.15) 0%, transparent 70%)',
           borderRadius: '50%',
-          filter: 'blur(80px)',
+          filter: 'blur(50px)', // Reduced from 60px
           x: useTransform(finalX, [-0.65, 0.65], [windowSize.width * 0 - 300, windowSize.width * 1 - 300]),
           y: useTransform(finalY, [-0.65, 0.65], [windowSize.height * 0 - 300, windowSize.height * 1 - 300]),
-          zIndex: 1
+          zIndex: 1,
+          willChange: 'transform'
         }}
       />
 
-      {/* Large Colorful Glows - Red & Deep Purple */}
+      {/* Large Colorful Glows - Reduced blur and opacity */}
       <motion.div
         style={{
           position: 'absolute',
@@ -81,11 +87,12 @@ export default function TeamBackground() {
           left: '5%',
           width: '900px',
           height: '900px',
-          background: 'radial-gradient(circle, rgba(76, 29, 149, 0.15) 0%, transparent 70%)', // Deep Purple
-          filter: 'blur(120px)',
+          background: 'radial-gradient(circle, rgba(76, 29, 149, 0.12) 0%, transparent 70%)',
+          filter: 'blur(60px)', // Reduced from 80px
           borderRadius: '50%',
           x: useTransform(finalX, [0.65, -0.65], [120, -120]),
           y: useTransform(finalY, [0.65, -0.65], [80, -80]),
+          willChange: 'transform'
         }}
       />
 
@@ -96,11 +103,12 @@ export default function TeamBackground() {
           right: '5%',
           width: '1000px',
           height: '1000px',
-          background: 'radial-gradient(circle, rgba(185, 28, 28, 0.22) 0%, transparent 70%)', // Deep Red
-          filter: 'blur(140px)',
+          background: 'radial-gradient(circle, rgba(185, 28, 28, 0.18) 0%, transparent 70%)',
+          filter: 'blur(80px)', // Reduced from 100px
           borderRadius: '50%',
           x: useTransform(finalX, [0.65, -0.65], [-140, 140]),
           y: useTransform(finalY, [0.65, -0.65], [-100, 100]),
+          willChange: 'transform'
         }}
       />
 
@@ -121,8 +129,8 @@ export default function TeamBackground() {
         }}
       />
 
-      {/* Primary Floating Elements - Distinct Geometric Outlines */}
-      {[...Array(12)].map((_, i) => {
+      {/* Primary Floating Elements - REMOVED MANY FOR PERFORMANCE */}
+      {[...Array(6)].map((_, i) => { // Reduced from 12 to 6
         const startX = (i * 23.5) % 100
         const startY = (i * 31.7) % 100
         const depth = 1 + (i % 3) * 0.6
@@ -134,7 +142,7 @@ export default function TeamBackground() {
             animate={{
               y: [0, -50, 0],
               x: [0, (i % 2 === 0 ? 30 : -30), 0],
-              opacity: [0.25, 0.55, 0.25],
+              opacity: [0.25, 0.45, 0.25],
               rotate: [0, i % 2 === 0 ? 360 : -360],
             }}
             transition={{
@@ -146,18 +154,18 @@ export default function TeamBackground() {
               position: 'absolute',
               width: 70 + (i % 4) * 45,
               height: 70 + (i % 4) * 45,
-              border: `2.5px solid ${i % 2 === 0 ? 'rgba(255, 23, 68, 0.5)' : 'rgba(76, 29, 149, 0.5)'}`,
+              border: `2.5px solid ${i % 2 === 0 ? 'rgba(255, 23, 68, 0.4)' : 'rgba(76, 29, 149, 0.4)'}`,
               background: i % 4 === 0 ? 'rgba(255, 23, 68, 0.03)' : 'transparent',
               borderRadius: i % 3 === 0 ? '50%' : i % 3 === 1 ? '16px' : '35% 65% 65% 35% / 35% 35% 65% 65%',
-              boxShadow: '0 0 30px rgba(255, 23, 68, 0.12)',
+              boxShadow: '0 0 20px rgba(255, 23, 68, 0.08)', // Reduced shadow
               x: useTransform(finalX, [0.65, -0.65], [depth * 70, depth * -70]),
             }}
           />
         )
       })}
 
-      {/* Secondary Particle Field - More Vibrant */}
-      {[...Array(40)].map((_, i) => {
+      {/* Secondary Particle Field - More Vibrant but fewer */}
+      {[...Array(15)].map((_, i) => { // Reduced from 40 to 15
         const depth = 0.6 + (i % 5) * 0.5
         const color = i % 3 === 0 ? 'rgba(255, 255, 255, 0.7)' : i % 3 === 1 ? 'rgba(255, 23, 68, 0.7)' : 'rgba(76, 29, 149, 0.7)'
 
@@ -171,21 +179,21 @@ export default function TeamBackground() {
               scale: 0.5
             }}
             animate={{
-              opacity: [0.3, 0.9, 0.3],
-              scale: [0.6, 1.8, 0.6],
+              opacity: [0.3, 0.8, 0.3],
+              scale: [0.6, 1.5, 0.6],
             }}
             transition={{
-              duration: 2.5 + (i % 3),
+              duration: 3 + (i % 3),
               repeat: Infinity,
               delay: i * 0.1,
             }}
             style={{
               position: 'absolute',
-              width: '5px',
-              height: '5px',
+              width: '4px',
+              height: '4px',
               backgroundColor: color,
               borderRadius: '50%',
-              boxShadow: `0 0 12px ${color}`,
+              boxShadow: `0 0 8px ${color}`,
               x: useTransform(finalX, [0.65, -0.65], [depth * 100, depth * -100]),
               y: useTransform(finalY, [0.65, -0.65], [depth * 70, depth * -70]),
             }}
@@ -195,10 +203,10 @@ export default function TeamBackground() {
 
       {/* Subtle Scanline Effect - Color Accent */}
       <div
-        className="absolute inset-0 w-full h-full opacity-[0.08]"
+        className="absolute inset-0 w-full h-full opacity-[0.05]"
         style={{
           background: 'linear-gradient(to bottom, transparent 50%, rgba(255, 23, 68, 0.25) 50%)',
-          backgroundSize: '100% 6px',
+          backgroundSize: '100% 4px', // Tighter lines
           pointerEvents: 'none'
         }}
       />

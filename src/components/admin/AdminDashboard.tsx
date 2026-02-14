@@ -37,20 +37,12 @@ const QuickStat = ({ icon: Icon, label, value, change, color, onClick }: any) =>
         red: "text-red-500 bg-red-500/10 border-red-500/20",
         yellow: "text-yellow-500 bg-yellow-500/10 border-yellow-500/20",
         green: "text-green-500 bg-green-500/10 border-green-500/20",
+        indigo: "text-indigo-500 bg-indigo-500/10 border-indigo-500/20",
+        orange: "text-orange-500 bg-orange-500/10 border-orange-500/20",
     };
 
-    return (
-        <motion.button
-            onClick={onClick}
-            variants={{
-                hidden: { opacity: 0, y: 20 },
-                visible: { opacity: 1, y: 0 }
-            }}
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            transition={{ duration: 0.4 }}
-            className="w-full text-left rounded-2xl border border-white/5 bg-[#0F0F0F] p-6 hover:border-white/10 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-black focus:ring-white/10"
-        >
+    const Content = () => (
+        <div className="w-full h-full flex flex-col justify-between p-6">
             <div className="flex items-start justify-between mb-4">
                 <div className={`p-3 rounded-xl ${(colorClasses as any)[color]}`}>
                     <Icon size={24} />
@@ -59,9 +51,42 @@ const QuickStat = ({ icon: Icon, label, value, change, color, onClick }: any) =>
                     {change}
                 </span>
             </div>
-            <h3 className="text-3xl font-bold text-white mb-1">{value}</h3>
-            <p className="text-sm text-gray-500 font-medium tracking-wide">{label}</p>
-        </motion.button>
+            <div>
+                <h3 className="text-3xl font-bold text-white mb-1">{value}</h3>
+                <p className="text-sm text-gray-500 font-medium tracking-wide">{label}</p>
+            </div>
+        </div>
+    );
+
+    return (
+        <motion.div
+            onClick={onClick}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="group h-[180px] perspective-[1000px] cursor-pointer"
+        >
+            <div className="relative w-full h-full transition-all duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)]">
+                {/* Front Face */}
+                <div
+                    className="absolute inset-0 rounded-2xl border border-white/5 bg-[#0F0F0F] hover:border-white/10 transition-colors"
+                    style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
+                >
+                    <Content />
+                </div>
+
+                {/* Back Face */}
+                <div
+                    className="absolute inset-0 rounded-2xl border border-white/5 bg-[#0F0F0F] hover:border-white/10 transition-colors"
+                    style={{
+                        backfaceVisibility: 'hidden',
+                        WebkitBackfaceVisibility: 'hidden',
+                        transform: 'rotateY(180deg)'
+                    }}
+                >
+                    <Content />
+                </div>
+            </div>
+        </motion.div>
     );
 };
 
@@ -73,10 +98,14 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
     const [detailType, setDetailType] = useState<"TEC" | "STARTUP">("TEC");
     const [filterStatus, setFilterStatus] = useState<string | null>(null);
 
+    const [deleteModalOpen, setDeleteModalOpen] = useState(false);
+    const [itemToDelete, setItemToDelete] = useState<any>(null);
+    const [deleteType, setDeleteType] = useState<"TEC" | "STARTUP" | null>(null);
+
     const [tecApplications, setTecApplications] = useState([]);
     const [startupRegistrations, setStartupRegistrations] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [statsLoading, setStatsLoading] = useState(true);
+    const [loading, setLoading] = useState(false);
+    const [statsLoading, setStatsLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
     const [stats, setStats] = useState({
@@ -85,38 +114,77 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
         approved: 0,
         rejected: 0,
         totalVisits: 0,
+        tecCount: 0,
+        startupCount: 0
     });
+
+    const handleDeleteConfirm = async () => {
+        if (!itemToDelete || !deleteType) return;
+
+        try {
+            const res = await fetch(`/api/admin/applications?id=${itemToDelete._id}&formType=${deleteType}`, {
+                method: "DELETE",
+            });
+
+            if (res.ok) {
+                // Remove from local state
+                if (deleteType === "TEC") {
+                    setTecApplications((prev: any) => prev.filter((i: any) => i._id !== itemToDelete._id));
+                } else {
+                    setStartupRegistrations((prev: any) => prev.filter((i: any) => i._id !== itemToDelete._id));
+                }
+
+                // Close panels if the deleted item was selected
+                if (selectedItem && selectedItem._id === itemToDelete._id) {
+                    setSelectedItem(null);
+                }
+
+                setDeleteModalOpen(false);
+                setItemToDelete(null);
+                setDeleteType(null);
+                refreshData();
+            } else {
+                throw new Error("Failed to delete");
+            }
+        } catch (error) {
+            console.error("Failed to delete application:", error);
+            alert("Failed to delete application. Please try again.");
+        }
+    };
+
+    const confirmDelete = (item: any, type: "TEC" | "STARTUP") => {
+        setItemToDelete(item);
+        setDeleteType(type);
+        setDeleteModalOpen(true);
+    };
 
     const fetchData = async () => {
         setLoading(true);
+        setStatsLoading(true);
         setError(null);
         try {
-            // Fetch Stats concurrently
-            const statsPromise = fetch("/api/admin/dashboard-stats").then(res => {
-                if (!res.ok) throw new Error("Failed to load stats");
-                return res.json();
-            });
+            // First, load stats quickly (typically faster)
+            const statsRes = await fetch("/api/admin/dashboard-stats");
+            let statsData = {};
+            if (statsRes.ok) {
+                statsData = await statsRes.json();
+            }
 
-            // Fetch Applications concurrently
-            const tecPromise = fetch("/api/admin/applications?formType=TEC").then(res => {
-                if (!res.ok) throw new Error("Failed to load TEC applications");
-                return res.json();
-            });
-
-            const startupPromise = fetch("/api/admin/applications?formType=STARTUP").then(res => {
-                if (!res.ok) throw new Error("Failed to load startup registrations");
-                return res.json();
-            });
-
-            const [statsData, tecData, startupData] = await Promise.all([
-                statsPromise,
-                tecPromise,
-                startupPromise
+            // Then load applications in background
+            const [tecData, startupData] = await Promise.all([
+                fetch("/api/admin/applications?formType=TEC").then(r => r.ok ? r.json() : []),
+                fetch("/api/admin/applications?formType=STARTUP").then(r => r.ok ? r.json() : [])
             ]);
 
-            setStats(prev => ({ ...prev, ...statsData }));
-            setTecApplications(tecData); // Fixed variable name
+            setTecApplications(tecData);
             setStartupRegistrations(startupData);
+
+            setStats(prev => ({
+                ...prev,
+                ...statsData,
+                tecCount: tecData.length,
+                startupCount: startupData.length
+            }));
         } catch (error) {
             console.error("Failed to fetch data:", error);
             setError("Unable to load dashboard data. Please check your connection.");
@@ -187,6 +255,11 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
     const handleStatusUpdate = async (status: "approved" | "rejected") => {
         if (!selectedItem || !detailType) return;
 
+        if (status === "rejected") {
+            confirmDelete(selectedItem, detailType);
+            return;
+        }
+
         try {
             const res = await fetch("/api/admin/applications", {
                 method: "PATCH",
@@ -221,12 +294,47 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
         }
     };
 
+    const handleQuickUpdate = async (item: any, type: "TEC" | "STARTUP", status: "approved" | "rejected") => {
+        if (status === "rejected") {
+            confirmDelete(item, type);
+            return;
+        }
+
+        try {
+            // Optimistic update
+            const updateState = (prev: any) => prev.map((i: any) => i._id === item._id ? { ...i, status } : i);
+            if (type === "TEC") setTecApplications(updateState);
+            else setStartupRegistrations(updateState);
+
+            const res = await fetch("/api/admin/applications", {
+                method: "PATCH",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    id: item._id,
+                    formType: type,
+                    status: status
+                })
+            });
+
+            if (!res.ok) throw new Error("Failed to update");
+
+            // Refetch to ensure consistency
+            refreshData();
+        } catch (error) {
+            console.error("Failed to update status:", error);
+            // Revert on error (could implement more complex revert logic, but refresh handles it)
+            refreshData();
+            alert("Failed to update status. Please try again.");
+        }
+    };
+
     const activeItem = sidebarItems.find(item => item.id === activeTab) || sidebarItems[0];
 
     return (
         <div className="flex h-screen w-full bg-[#050505] text-white overflow-hidden font-sans">
+            {/* Sidebar code remains same... omitted for brevity if unmodified, but replace tool needs context */}
+            {/* ... (retaining sidebar code via context match if possible, or I'll just target the render part) */}
 
-            {/* Sidebar - Hidden on Mobile, Accessible via Dropdown */}
             <motion.aside
                 initial={false}
                 animate={{
@@ -234,6 +342,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
                 }}
                 className={`hidden md:flex flex-col h-full bg-[#0A0A0A] border-r border-white/5 transition-all duration-300 relative z-40`}
             >
+                {/* ... Sidebar content ... */}
                 <div className="p-6 flex items-center justify-between border-b border-white/5">
                     {sidebarOpen && (
                         <motion.div
@@ -302,9 +411,9 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
 
             {/* Main Content */}
             <main className="flex-1 flex flex-col min-w-0 bg-[#050505] relative h-screen overflow-hidden">
+                {/* ... Header omitted ... */}
                 <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-[0.02] pointer-events-none" />
 
-                {/* Header - Sticky & Animated */}
                 <motion.header
                     initial={{ y: -50, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
@@ -312,14 +421,11 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
                     className="h-16 border-b border-white/5 flex items-center justify-between px-4 md:px-8 bg-[#050505] relative z-50 shrink-0"
                 >
                     <div className="flex items-center gap-4 text-gray-400 text-sm">
-
-                        {/* Desktop Search Placeholder (Hidden on Mobile) */}
                         <span className="hidden md:flex items-center gap-2">
                             <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
                             <span>System Online</span>
                         </span>
-
-                        {/* Mobile Dropdown Menu */}
+                        {/* Mobile Menu Omitted for brevity, assuming replace finds match */}
                         <div className="md:hidden relative z-50">
                             <button
                                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -329,8 +435,6 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
                                 <span>{activeItem.label}</span>
                                 <Menu size={16} className="text-gray-400 ml-1" />
                             </button>
-
-                            {/* Dropdown Content */}
                             {mobileMenuOpen && (
                                 <>
                                     <div className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm" onClick={() => setMobileMenuOpen(false)} />
@@ -352,6 +456,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
                                                 {item.label}
                                             </button>
                                         ))}
+                                        {/* Mobile menu extras */}
                                         <button
                                             onClick={() => {
                                                 window.location.href = '/';
@@ -374,7 +479,6 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
                                 </>
                             )}
                         </div>
-
                     </div>
                     <div className="flex items-center gap-3 md:gap-6">
                         <div className="relative hidden md:block">
@@ -395,7 +499,6 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
                     </div>
                 </motion.header>
 
-                {/* Dashboard Views - With Top Padding & Animations */}
                 <div className="flex-1 p-8 overflow-y-auto custom-scrollbar relative z-10 scroll-smooth">
                     <motion.div
                         key={activeTab}
@@ -418,55 +521,19 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
                                         }
                                     }}
                                 >
-                                    {statsLoading ? (
+                                    {!statsLoading && (
                                         <>
-                                            {[1, 2, 3].map((i) => (
-                                                <div key={i} className="rounded-2xl border border-white/5 bg-[#0F0F0F] p-6 h-[130px] animate-pulse">
-                                                    <div className="flex justify-between mb-4">
-                                                        <div className="w-10 h-10 bg-white/10 rounded-xl" />
-                                                        <div className="w-16 h-6 bg-white/10 rounded-full" />
-                                                    </div>
-                                                    <div className="w-12 h-10 bg-white/10 rounded-md mb-2" />
-                                                    <div className="w-24 h-4 bg-white/10 rounded-md" />
-                                                </div>
-                                            ))}
-                                        </>
-                                    ) : (
-                                        <>
-                                            <QuickStat
-                                                onClick={() => { }}
-                                                icon={Activity}
-                                                label="Total Website Visits"
-                                                value={stats.totalVisits || "0"}
-                                                change="Analytics"
-                                                color="blue"
-                                            />
-                                            <QuickStat
-                                                onClick={() => handleFilter('all')}
-                                                icon={Users}
-                                                label="Total Applications"
-                                                value={stats.totalApplications}
-                                                change="All Time"
-                                                color="blue"
-                                            />
-                                            <QuickStat
-                                                onClick={() => handleFilter('pending')}
-                                                icon={Activity}
-                                                label="Pending Review"
-                                                value={stats.pendingReview}
-                                                change="Action Req."
-                                                color="yellow"
-                                            />
-                                            <QuickStat
-                                                onClick={() => handleFilter('approved')}
-                                                icon={Rocket}
-                                                label="Approved Startups/TEC"
-                                                value={stats.approved}
-                                                change="Accepted"
-                                                color="green"
-                                            />
+                                            <QuickStat onClick={() => { }} icon={Activity} label="Total Website Visits" value={stats.totalVisits || "0"} change="Analytics" color="blue" />
+                                            <QuickStat onClick={() => handleFilter('all')} icon={Users} label="Total Applications" value={stats.totalApplications} change="All Time" color="blue" />
+
+                                            <QuickStat onClick={() => handleFilter('pending')} icon={Activity} label="Pending Review" value={stats.pendingReview} change="Action Req." color="yellow" />
+                                            <QuickStat onClick={() => handleFilter('approved')} icon={Rocket} label="Approved Total" value={stats.approved} change="Accepted" color="green" />
+
+                                            <QuickStat onClick={() => setActiveTab('tec')} icon={Files} label="TEC Applications" value={stats.tecCount || 0} change="TEC Only" color="indigo" />
+                                            <QuickStat onClick={() => setActiveTab('startups')} icon={Rocket} label="Startup Registrations" value={stats.startupCount || 0} change="Startups" color="orange" />
                                         </>
                                     )}
+                                    {statsLoading && [1, 2, 3, 4, 5, 6].map(i => <div key={i} className="rounded-2xl border border-white/5 bg-[#0F0F0F] p-6 h-[180px] animate-pulse" />)}
                                 </motion.div>
 
                                 {error && (
@@ -479,10 +546,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
                                             <AlertCircle size={20} />
                                             <span>{error}</span>
                                         </div>
-                                        <button
-                                            onClick={refreshData}
-                                            className="px-4 py-2 bg-red-500/10 hover:bg-red-500/20 text-red-500 rounded-lg text-sm font-medium transition-colors flex items-center gap-2"
-                                        >
+                                        <button onClick={refreshData} className="px-4 py-2 bg-red-500/10 hover:bg-red-500/20 text-red-500 rounded-lg text-sm font-medium transition-colors flex items-center gap-2">
                                             <RefreshCw size={16} />
                                             Retry
                                         </button>
@@ -497,31 +561,17 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
                                 >
                                     {!filterStatus ? (
                                         <div className="flex items-center justify-center h-64 overflow-hidden w-full relative">
-                                            {loading ? (
-                                                <div className="absolute inset-0 flex items-center justify-center bg-black/20 backdrop-blur-sm z-10">
-                                                    <Loader2 className="w-8 h-8 text-red-500 animate-spin" />
-                                                </div>
-                                            ) : (
-                                                <AnalyticsChart stats={stats} />
-                                            )}
+                                            {loading ? <div className="absolute inset-0 flex items-center justify-center bg-black/20 backdrop-blur-sm z-10"><Loader2 className="w-8 h-8 text-red-500 animate-spin" /></div> : <AnalyticsChart stats={stats} />}
                                         </div>
                                     ) : (
                                         <div className="space-y-8 w-full">
                                             <div className="flex items-center justify-between">
                                                 <h3 className="text-xl font-bold text-white tracking-wide">
-                                                    {filterStatus === 'all' ? 'All Applications' :
-                                                        filterStatus === 'pending' ? 'Pending Applications' :
-                                                            'Approved Applications'}
+                                                    {filterStatus === 'all' ? 'All Applications' : filterStatus === 'pending' ? 'Pending Applications' : 'Approved Applications'}
                                                 </h3>
-                                                <button
-                                                    onClick={() => setFilterStatus(null)}
-                                                    className="text-sm text-gray-400 hover:text-white px-3 py-1 bg-white/5 rounded-full hover:bg-white/10 transition-colors"
-                                                >
-                                                    Clear Filter
-                                                </button>
+                                                <button onClick={() => setFilterStatus(null)} className="text-sm text-gray-400 hover:text-white px-3 py-1 bg-white/5 rounded-full hover:bg-white/10 transition-colors">Clear Filter</button>
                                             </div>
 
-                                            {/* TEC Table */}
                                             {getFilteredData(tecApplications, "TEC").length > 0 && (
                                                 <AdminTable
                                                     title={`TEC Applications (${filterStatus})`}
@@ -535,10 +585,11 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
                                                     ]}
                                                     loading={loading}
                                                     onView={(item) => handleView(item, "TEC")}
+                                                    onApprove={(item) => handleQuickUpdate(item, "TEC", "approved")}
+                                                    onReject={(item) => handleQuickUpdate(item, "TEC", "rejected")}
                                                 />
                                             )}
 
-                                            {/* Startup Table */}
                                             {getFilteredData(startupRegistrations, "STARTUP").length > 0 && (
                                                 <AdminTable
                                                     title={`Startup Registrations (${filterStatus})`}
@@ -551,13 +602,9 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
                                                     ]}
                                                     loading={loading}
                                                     onView={(item) => handleView(item, "STARTUP")}
+                                                    onApprove={(item) => handleQuickUpdate(item, "STARTUP", "approved")}
+                                                    onReject={(item) => handleQuickUpdate(item, "STARTUP", "rejected")}
                                                 />
-                                            )}
-
-                                            {getFilteredData(tecApplications, "TEC").length === 0 && getFilteredData(startupRegistrations, "STARTUP").length === 0 && (
-                                                <div className="text-center py-12 text-gray-500">
-                                                    {loading ? "Loading applications..." : `No applications found with status "${filterStatus}".`}
-                                                </div>
                                             )}
                                         </div>
                                     )}
@@ -578,6 +625,8 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
                                 ]}
                                 loading={loading}
                                 onView={(item) => handleView(item, "TEC")}
+                                onApprove={(item) => handleQuickUpdate(item, "TEC", "approved")}
+                                onReject={(item) => handleQuickUpdate(item, "TEC", "rejected")}
                             />
                         )}
 
@@ -593,6 +642,8 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
                                 ]}
                                 loading={loading}
                                 onView={(item) => handleView(item, "STARTUP")}
+                                onApprove={(item) => handleQuickUpdate(item, "STARTUP", "approved")}
+                                onReject={(item) => handleQuickUpdate(item, "STARTUP", "rejected")}
                             />
                         )}
                     </motion.div>
@@ -607,6 +658,40 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
                 onApprove={() => handleStatusUpdate("approved")}
                 onReject={() => handleStatusUpdate("rejected")}
             />
+
+            {/* Delete Confirmation Modal */}
+            {deleteModalOpen && (
+                <div className="fixed inset-0 z-[60] flex items-center justify-center p-4">
+                    <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setDeleteModalOpen(false)} />
+                    <motion.div
+                        initial={{ opacity: 0, scale: 0.95 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        className="relative bg-[#0F0F0F] border border-red-500/20 rounded-2xl p-8 max-w-sm w-full shadow-2xl"
+                    >
+                        <div className="w-12 h-12 rounded-full bg-red-500/10 flex items-center justify-center mb-4 mx-auto border border-red-500/20">
+                            <AlertCircle size={24} className="text-red-500" />
+                        </div>
+                        <h3 className="text-xl font-bold text-white text-center mb-2">Confirm Deletion</h3>
+                        <p className="text-gray-400 text-center text-sm mb-6 leading-relaxed">
+                            Are you sure you want to permanently delete this application? This action cannot be undone.
+                        </p>
+                        <div className="flex gap-3">
+                            <button
+                                onClick={() => setDeleteModalOpen(false)}
+                                className="flex-1 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 font-medium transition-colors"
+                            >
+                                Cancel
+                            </button>
+                            <button
+                                onClick={handleDeleteConfirm}
+                                className="flex-1 px-4 py-2 rounded-xl bg-red-500 hover:bg-red-600 text-white font-medium transition-colors shadow-lg shadow-red-500/20"
+                            >
+                                Delete
+                            </button>
+                        </div>
+                    </motion.div>
+                </div>
+            )}
         </div>
     );
 };

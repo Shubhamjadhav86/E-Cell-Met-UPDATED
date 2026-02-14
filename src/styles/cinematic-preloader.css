@@ -1,0 +1,190 @@
+.cinematic-preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: #000000;
+    z-index: 10000;
+    overflow: hidden;
+}
+
+/* Starfield Background */
+.starfield {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image:
+        radial-gradient(2px 2px at 20% 30%, white, transparent),
+        radial-gradient(2px 2px at 60% 70%, white, transparent),
+        radial-gradient(1px 1px at 50% 50%, white, transparent),
+        radial-gradient(1px 1px at 80% 10%, white, transparent),
+        radial-gradient(2px 2px at 90% 60%, white, transparent),
+        radial-gradient(1px 1px at 33% 75%, white, transparent),
+        radial-gradient(1px 1px at 15% 60%, white, transparent),
+        radial-gradient(1px 1px at 70% 40%, white, transparent);
+    background-size: 200% 200%;
+    opacity: 0.3;
+    animation: starTwinkle 20s linear infinite;
+}
+
+@keyframes starTwinkle {
+
+    0%,
+    100% {
+        opacity: 0.3;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* Launch UI Container */
+.launch-ui {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    z-index: 100;
+}
+
+/* Status Text */
+.status-text {
+    color: #FFFFFF;
+    font-size: 1.2rem;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-shadow:
+        0 0 10px rgba(255, 255, 255, 0.5),
+        0 0 20px rgba(255, 0, 0, 0.3);
+    margin: 0;
+    position: absolute;
+    bottom: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Initiate Launch Button */
+.initiate-button {
+    position: relative;
+    background: linear-gradient(135deg, #CC0000 0%, #FF0000 50%, #CC0000 100%);
+    border: 3px solid #FF3333;
+    color: #FFFFFF;
+    font-size: 1.8rem;
+    font-weight: 800;
+    padding: 25px 60px;
+    border-radius: 60px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    box-shadow:
+        0 0 40px rgba(255, 51, 51, 0.6),
+        0 0 80px rgba(255, 0, 0, 0.4),
+        inset 0 -6px 15px rgba(0, 0, 0, 0.4);
+    transition: all 0.3s ease;
+    outline: none;
+    overflow: hidden;
+}
+
+.initiate-button:hover {
+    background: linear-gradient(135deg, #FF0000 0%, #FF3333 50%, #FF0000 100%);
+    box-shadow:
+        0 0 60px rgba(255, 51, 51, 0.9),
+        0 0 120px rgba(255, 0, 0, 0.6),
+        inset 0 -6px 15px rgba(0, 0, 0, 0.4);
+    transform: translateY(-3px);
+}
+
+.initiate-button:active {
+    transform: translateY(0);
+    box-shadow:
+        0 0 30px rgba(255, 51, 51, 0.7),
+        0 0 60px rgba(255, 0, 0, 0.4),
+        inset 0 3px 15px rgba(0, 0, 0, 0.6);
+}
+
+/* Button Glow Animation */
+.button-glow {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.3),
+            transparent);
+    animation: buttonShine 3s infinite;
+}
+
+@keyframes buttonShine {
+    0% {
+        left: -100%;
+    }
+
+    50%,
+    100% {
+        left: 100%;
+    }
+}
+
+/* Logo Text Formation */
+.logo-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 200;
+}
+
+.ecell-text {
+    font-size: 7rem;
+    font-weight: 900;
+    letter-spacing: 16px;
+    margin: 0;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    text-shadow:
+        0 0 40px rgba(255, 255, 255, 1),
+        0 0 80px rgba(255, 0, 0, 0.8),
+        0 6px 12px rgba(0, 0, 0, 0.9);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .initiate-button {
+        font-size: 1.3rem;
+        padding: 20px 45px;
+        letter-spacing: 3px;
+    }
+
+    .status-text {
+        font-size: 1rem;
+        letter-spacing: 2px;
+    }
+
+    .ecell-text {
+        font-size: 3.5rem;
+        letter-spacing: 4px;
+        gap: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .initiate-button {
+        font-size: 1.1rem;
+        padding: 15px 35px;
+    }
+
+    .ecell-text {
+        font-size: 2.5rem;
+        flex-direction: column;
+        gap: 5px;
+    }
+}

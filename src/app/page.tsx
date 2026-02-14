@@ -2,11 +2,14 @@ import { Suspense } from 'react'
 import dynamic from 'next/dynamic'
 import Hero from '@/components/Hero'
 import Vision from '@/components/Vision'
-// AntiGravityMilestones is now loaded inside MilestonesContainer
 import MilestonesContainer from '@/components/MilestonesContainer'
 import Loading from '@/components/Loading'
 
-const EventShowcase = dynamic(() => import('@/components/EventShowcase'), { ssr: false })
+const EventShowcase = dynamic(() => import('@/components/EventShowcase'), {
+  ssr: false,
+  loading: () => <Loading />
+})
+
 import TEC from '@/components/TEC'
 import Team from '@/components/Team'
 import Leadership from '@/components/Leadership'

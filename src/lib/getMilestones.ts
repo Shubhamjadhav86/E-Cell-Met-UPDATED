@@ -1,3 +1,4 @@
+import 'server-only'
 import { cache } from 'react'
 import dbConnect from '@/lib/db'
 import Milestone, { IMilestone } from '@/models/Milestone'

@@ -9,33 +9,68 @@ export async function GET(req: NextRequest) {
     try {
         await connect();
 
-        // Fetch all documents with createdAt
-        const [tecApps, startupApps] = await Promise.all([
-            TECCommunity.find({}, 'status createdAt'),
-            StartupForm.find({}, 'status createdAt'),
+        const today = new Date();
+        const sevenDaysAgo = new Date(today);
+        sevenDaysAgo.setDate(today.getDate() - 6);
+        sevenDaysAgo.setHours(0, 0, 0, 0);
+
+        // Parallel execution of optimized queries
+        const [
+            totalTec,
+            totalStartup,
+            pendingTec,
+            pendingStartup,
+            approvedTec,
+            approvedStartup,
+            rejectedTec,
+            rejectedStartup,
+            tecHistory,
+            startupHistory
+        ] = await Promise.all([
+            TECCommunity.countDocuments({}),
+            StartupForm.countDocuments({}),
+            TECCommunity.countDocuments({ status: { $in: [null, 'pending'] } }),
+            StartupForm.countDocuments({ status: { $in: [null, 'pending'] } }),
+            TECCommunity.countDocuments({ status: 'approved' }),
+            StartupForm.countDocuments({ status: 'approved' }),
+            TECCommunity.countDocuments({ status: 'rejected' }),
+            StartupForm.countDocuments({ status: 'rejected' }),
+            TECCommunity.aggregate([
+                { $match: { createdAt: { $gte: sevenDaysAgo } } },
+                {
+                    $group: {
+                        _id: { $dateToString: { format: "%Y-%m-%d", date: "$createdAt" } },
+                        count: { $sum: 1 }
+                    }
+                }
+            ]),
+            StartupForm.aggregate([
+                { $match: { createdAt: { $gte: sevenDaysAgo } } },
+                {
+                    $group: {
+                        _id: { $dateToString: { format: "%Y-%m-%d", date: "$createdAt" } },
+                        count: { $sum: 1 }
+                    }
+                }
+            ])
         ]);
 
-        const allApps = [...tecApps, ...startupApps];
-
-        // Process history (Last 7 days)
-        const historyMap = new Map();
-        const today = new Date();
+        // Merge history data
+        const historyMap = new Map<string, number>();
 
         // Initialize last 7 days with 0
         for (let i = 6; i >= 0; i--) {
             const d = new Date(today);
             d.setDate(today.getDate() - i);
-            const dateStr = d.toISOString().split('T')[0]; // YYYY-MM-DD
+            const dateStr = d.toISOString().split('T')[0];
             historyMap.set(dateStr, 0);
         }
 
-        // Fill with actual data
-        allApps.forEach(app => {
-            if (app.createdAt) {
-                const dateStr = new Date(app.createdAt).toISOString().split('T')[0];
-                if (historyMap.has(dateStr)) {
-                    historyMap.set(dateStr, historyMap.get(dateStr) + 1);
-                }
+        // Add actual data
+        [...tecHistory, ...startupHistory].forEach((item: any) => {
+            const dateStr = item._id;
+            if (historyMap.has(dateStr)) {
+                historyMap.set(dateStr, (historyMap.get(dateStr) || 0) + item.count);
             }
         });
 
@@ -45,13 +80,13 @@ export async function GET(req: NextRequest) {
         }));
 
         const stats = {
-            totalApplications: allApps.length,
-            pendingReview: allApps.filter(app => !app.status || app.status === 'pending').length,
-            approved: allApps.filter(app => app.status === 'approved').length,
-            rejected: allApps.filter(app => app.status === 'rejected').length,
-            tecCount: tecApps.length,
-            startupCount: startupApps.length,
-            history // Add history for line graph
+            totalApplications: totalTec + totalStartup,
+            pendingReview: pendingTec + pendingStartup,
+            approved: approvedTec + approvedStartup,
+            rejected: rejectedTec + rejectedStartup,
+            tecCount: totalTec,
+            startupCount: totalStartup,
+            history
         };
 
         return NextResponse.json(stats, { status: 200 });

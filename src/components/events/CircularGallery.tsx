@@ -25,24 +25,11 @@ const RAW_IMAGES = [
 const GALLERY_IMAGES = [...RAW_IMAGES, ...RAW_IMAGES].slice(0, 20); // Exactly 20 images
 
 export default function CircularGallery() {
-    const [rotation, setRotation] = useState(0);
-
-    // Constant Auto-rotation loop (No Scroll Velocity)
-    useEffect(() => {
-        let animationFrameId: number;
-        const animate = () => {
-            // Rotate "backwards" to simulate items moving left-to-right or right-to-left
-            // +0.2 moves images to the left
-            setRotation(prev => (prev + 0.2) % 360);
-            animationFrameId = requestAnimationFrame(animate);
-        };
-        animationFrameId = requestAnimationFrame(animate);
-        return () => cancelAnimationFrame(animationFrameId);
-    }, []);
-
-    // CONFIGURATION
+    const rotationRef = useRef(0);
+    const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
     const [radius, setRadius] = useState(1500);
 
+    // CONFIGURATION
     useEffect(() => {
         const handleResize = () => {
             if (window.innerWidth < 768) {
@@ -61,6 +48,47 @@ export default function CircularGallery() {
 
     const count = GALLERY_IMAGES.length;
     const angleStep = 360 / count;
+
+    // Constant Auto-rotation loop (No Scroll Velocity)
+    useEffect(() => {
+        let animationFrameId: number;
+
+        const animate = () => {
+            // Rotate "backwards" to simulate items moving left-to-right or right-to-left
+            // +0.2 moves images to the left
+            rotationRef.current = (rotationRef.current + 0.2) % 360;
+
+            // Update styles directly
+            const rotation = rotationRef.current;
+
+            cardsRef.current.forEach((card, index) => {
+                if (!card) return;
+
+                const baseAngle = index * angleStep;
+                let currentAngle = (baseAngle - rotation) % 360;
+                if (currentAngle < 0) currentAngle += 360;
+
+                let normalizedAngle = currentAngle;
+                if (normalizedAngle > 180) normalizedAngle -= 360;
+
+                const distanceFromCenter = Math.abs(normalizedAngle) / 180;
+                const scale = 0.9 + (distanceFromCenter * 0.25);
+                const opacity = Math.max(0.5, 1 - (distanceFromCenter * 0.6));
+                const zIndex = Math.round(100 - Math.abs(normalizedAngle));
+
+                const transform = `rotateY(${baseAngle - rotation}deg) translateZ(-${radius}px) scale(${scale})`;
+
+                card.style.transform = transform;
+                card.style.opacity = opacity.toString();
+                card.style.zIndex = zIndex.toString();
+            });
+
+            animationFrameId = requestAnimationFrame(animate);
+        };
+
+        animationFrameId = requestAnimationFrame(animate);
+        return () => cancelAnimationFrame(animationFrameId);
+    }, [radius, angleStep]); // Re-start animation if radius changes
 
     return (
         <section className="relative w-full h-[600px] md:h-[700px] bg-black overflow-hidden flex items-center justify-center py-2 md:py-6 perspective-2000">
@@ -81,31 +109,19 @@ export default function CircularGallery() {
                 // ... comments preserved ...
                 >
                     {GALLERY_IMAGES.map((src, index) => {
-                        // ... calculation logic preserved ...
-                        const baseAngle = index * angleStep;
-                        let currentAngle = (baseAngle - rotation) % 360;
-                        if (currentAngle < 0) currentAngle += 360;
-
-                        let normalizedAngle = currentAngle;
-                        if (normalizedAngle > 180) normalizedAngle -= 360;
-
-                        const distanceFromCenter = Math.abs(normalizedAngle) / 180;
-                        const scale = 0.9 + (distanceFromCenter * 0.25);
-                        const opacity = Math.max(0.5, 1 - (distanceFromCenter * 0.6));
-
-                        const transform = `rotateY(${baseAngle - rotation}deg) translateZ(-${radius}px) scale(${scale})`;
-
                         return (
                             <div
                                 key={index}
+                                ref={(el) => { cardsRef.current[index] = el; }}
                                 // Adjusted Sizes:
                                 // Mobile: w-[260px] h-[400px] (Taller & slightly narrower to fit one line heading above)
                                 // Desktop: w-[400px] h-[500px] (Shorter to avoid clipping in 700px section)
                                 className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[260px] h-[400px] md:w-[400px] md:h-[500px] bg-neutral-900 rounded-xl overflow-hidden border border-white/10 shadow-2xl backface-hidden transition-all duration-0"
                                 style={{
-                                    transform: transform,
-                                    zIndex: Math.round(100 - Math.abs(normalizedAngle)), // Center items on top
-                                    opacity: opacity
+                                    // Initial styles will be overwritten by RAF immediately
+                                    transform: `rotateY(${index * angleStep}deg) translateZ(-${radius}px) scale(0.9)`,
+                                    zIndex: 10,
+                                    opacity: 1
                                 }}
                             >
                                 <img

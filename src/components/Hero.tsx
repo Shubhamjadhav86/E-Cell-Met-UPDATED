@@ -3,6 +3,8 @@
 import React from 'react'
 
 
+
+
 export default function Hero() {
   return (
     <main id="home" className="hero-section">
@@ -10,12 +12,12 @@ export default function Hero() {
       {/* Main Content */}
       <div className="relative z-10 w-full container flex flex-col items-center justify-center">
 
-        <h1 className="hero-title text-white">
+        <h1 className="hero-title text-white animate-slide-down">
           Igniting the Spirit of <br />
           <span className="swoosh-underline">Innovation</span>
         </h1>
 
-        <p className="hero-description">
+        <p className="hero-description animate-slide-up">
           We are the driving force for aspiring entrepreneurs at MET, fostering creativity, collaboration, and a premium startup culture in Nashik and beyond.
         </p>
 
@@ -34,6 +36,8 @@ export default function Hero() {
 
       {/* Floating Elements (Absolute Positioned) */}
       <div className="absolute inset-0 pointer-events-none">
+
+
 
         {/* Badge 1: IITB Winner (Top Left) */}
         <div className="floating-badge badge-pos-1 animate-float-slow">

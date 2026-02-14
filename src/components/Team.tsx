@@ -186,7 +186,7 @@ export default function Team() {
             ))}
 
             {/* Hover Overlay */}
-            <div className="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10">
+            <div className="absolute inset-0 bg-black/60 hidden md:flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10">
               <span className="btn btn-white shadow-[0_0_20px_rgba(255,255,255,0.4)] text-black text-xl md:text-2xl font-bold px-8 py-4 rounded-full flex items-center gap-3 transition-transform hover:scale-105">
                 View Directory &rarr;
               </span>

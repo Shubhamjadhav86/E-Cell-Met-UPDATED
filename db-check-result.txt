@@ -1,0 +1,28 @@
+🔌 Connecting to MongoDB Atlas...
+✅ Connected to database: EcellDB
+
+📊 Total milestones in database: 11
+
+📝 Sample milestones (first 5):
+
+1. Year: 28 August 2023
+   Title: The Spark Ignites 🔥
+   ID: spark-ignites-2023
+
+2. Year: February 2025
+   Title: Crowned Champions 👑
+   ID: crowned-champions-2025
+
+3. Year: 28 February 2025
+   Title: Igniting Innovation ✨
+   ID: igniting-innovation-2025
+
+4. Year: 29 April 2025
+   Title: Runner‑Up Glory 🏆
+   ID: runner-up-glory-2025
+
+5. Year: 11 December 2025
+   Title: YESummit Nashik 🌟
+   ID: yesummit-nashik-2025
+
+✅ Disconnected from database

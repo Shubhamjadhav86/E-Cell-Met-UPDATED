@@ -13,11 +13,13 @@ interface AdminTableProps {
     data: any[];
     columns: Column[];
     onView: (item: any) => void;
+    onApprove?: (item: any) => void;
+    onReject?: (item: any) => void;
     title: string;
     loading?: boolean;
 }
 
-const AdminTable: React.FC<AdminTableProps> = ({ data, columns, onView, title, loading = false }) => {
+const AdminTable: React.FC<AdminTableProps> = ({ data, columns, onView, onApprove, onReject, title, loading = false }) => {
     const getStatusColor = (status: string) => {
         if (!status) return "text-yellow-400 bg-yellow-400/10 border-yellow-400/20";
         switch (status.toLowerCase()) {
@@ -106,7 +108,7 @@ const AdminTable: React.FC<AdminTableProps> = ({ data, columns, onView, title, l
                                             )}
                                         </td>
                                     ))}
-                                    <td className="p-4 text-right">
+                                    <td className="p-4 text-right flex items-center justify-end gap-2">
                                         <button
                                             onClick={() => onView(item)}
                                             className="p-2 rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition-all active:scale-95 border border-transparent hover:border-white/10"
@@ -114,6 +116,25 @@ const AdminTable: React.FC<AdminTableProps> = ({ data, columns, onView, title, l
                                         >
                                             <Eye size={18} />
                                         </button>
+
+                                        {(onApprove && onReject && (!item.status || item.status === 'pending')) && (
+                                            <>
+                                                <button
+                                                    onClick={(e) => { e.stopPropagation(); onApprove(item); }}
+                                                    className="p-2 rounded-lg text-green-500/70 hover:text-green-400 hover:bg-green-500/10 transition-all active:scale-95 border border-transparent hover:border-green-500/20"
+                                                    title="Approve"
+                                                >
+                                                    <CheckCircle size={18} />
+                                                </button>
+                                                <button
+                                                    onClick={(e) => { e.stopPropagation(); onReject(item); }}
+                                                    className="p-2 rounded-lg text-red-500/70 hover:text-red-400 hover:bg-red-500/10 transition-all active:scale-95 border border-transparent hover:border-red-500/20"
+                                                    title="Reject"
+                                                >
+                                                    <XCircle size={18} />
+                                                </button>
+                                            </>
+                                        )}
                                     </td>
                                 </motion.tr>
                             ))

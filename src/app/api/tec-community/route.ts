@@ -4,6 +4,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import dbConnect from '@/lib/db';
 import TECCommunity from '@/models/TECCommunity';
 
+import { sendEmail, getConfirmationTemplate } from '@/lib/mailer';
+
 export async function POST(req: NextRequest) {
     try {
         await dbConnect();
@@ -31,6 +33,13 @@ export async function POST(req: NextRequest) {
         });
 
         await newSubmission.save();
+
+        // Send Confirmation Email
+        await sendEmail(
+            email,
+            'Application Received - TEC Community',
+            getConfirmationTemplate(name, 'TEC')
+        );
 
         return NextResponse.json({ success: true, message: 'Application submitted successfully' }, { status: 201 });
     } catch (error: any) {

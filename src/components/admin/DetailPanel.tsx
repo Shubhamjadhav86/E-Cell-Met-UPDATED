@@ -13,6 +13,63 @@ interface DetailPanelProps {
     onReject: () => void;
 }
 
+const CollapsibleText = ({ text }: { text: string }) => {
+    const [isExpanded, setIsExpanded] = React.useState(false);
+
+    if (!text) return <div className="text-gray-500 italic">N/A</div>;
+
+    const shouldCollapse = text.length > 150;
+
+    return (
+        <div className="text-white bg-white/5 border border-white/10 rounded-lg p-3 text-sm leading-relaxed relative">
+            <p className={`whitespace-pre-wrap ${!isExpanded && shouldCollapse ? 'line-clamp-3' : ''}`}>
+                {text}
+            </p>
+            {shouldCollapse && (
+                <button
+                    onClick={() => setIsExpanded(!isExpanded)}
+                    className="mt-2 text-xs font-bold text-blue-400 hover:text-blue-300 flex items-center gap-1"
+                >
+                    {isExpanded ? "View Less" : "View More"}
+                </button>
+            )}
+        </div>
+    );
+};
+
+const CollapsibleImages = ({ images }: { images: string[] }) => {
+    const [isExpanded, setIsExpanded] = React.useState(false);
+
+    const visibleImages = isExpanded ? images : images.slice(0, 2);
+    const hasMore = images.length > 2;
+
+    return (
+        <div className="mb-6">
+            <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider block mb-2">
+                Images
+            </label>
+            <div className="grid grid-cols-2 gap-2">
+                {visibleImages.map((img: string, idx: number) => (
+                    <a key={idx} href={img} target="_blank" rel="noopener noreferrer" className="block relative aspect-video rounded-lg overflow-hidden border border-white/10 hover:border-white/30 transition-colors group">
+                        <img src={img} alt={`Startup Image ${idx + 1}`} className="w-full h-full object-cover" />
+                        <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <ExternalLink size={16} className="text-white" />
+                        </div>
+                    </a>
+                ))}
+            </div>
+            {hasMore && (
+                <button
+                    onClick={() => setIsExpanded(!isExpanded)}
+                    className="mt-2 text-xs font-bold text-blue-400 hover:text-blue-300 flex items-center gap-1"
+                >
+                    {isExpanded ? "View Less" : `View ${images.length - 2} More`}
+                </button>
+            )}
+        </div>
+    );
+};
+
 const DetailPanel: React.FC<DetailPanelProps> = ({ isOpen, onClose, data, type, onApprove, onReject }) => {
     if (!data) return null;
 
@@ -99,7 +156,16 @@ const DetailPanel: React.FC<DetailPanelProps> = ({ isOpen, onClose, data, type, 
                                     {renderField("Startup Stage", data.stage)}
                                     {renderField("Domain", data.domain)}
                                     {renderField("Website / Pitch Link", data.website, true)}
-                                    {renderField("Description", data.idea)}
+                                    <div className="mb-6">
+                                        <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider block mb-2">
+                                            Description
+                                        </label>
+                                        <CollapsibleText text={data.idea} />
+                                    </div>
+
+                                    {data.images && data.images.length > 0 && (
+                                        <CollapsibleImages images={data.images} />
+                                    )}
                                 </>
                             )}
                         </div>

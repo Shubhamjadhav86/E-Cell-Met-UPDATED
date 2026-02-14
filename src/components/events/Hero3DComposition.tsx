@@ -1,6 +1,6 @@
 'use client'
 
-import React, { Suspense, useRef, useState } from 'react'
+import React, { Suspense, useRef } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { Environment, Float, PerspectiveCamera, PresentationControls, Sparkles } from '@react-three/drei'
 import * as THREE from 'three'
@@ -8,8 +8,12 @@ import DecorativeCube from './DecorativeCube'
 
 function Composition({ reassemble }: { reassemble: boolean }) {
     const groupRef = useRef<THREE.Group>(null)
-    const [expansion, setExpansion] = useState(10) // Start exploded
-    const [sparkleScale, setSparkleScale] = useState(15)
+    const sparklesGroupRef = useRef<THREE.Group>(null)
+
+    // Animation state via Refs (No Re-renders)
+    const expansionRef = useRef(10) // Start exploded
+    const satelliteExpansionRef = useRef(5) // Half of expansion
+    const sparkleScaleRef = useRef(15)
 
     useFrame((state, delta) => {
         if (groupRef.current) {
@@ -35,19 +39,24 @@ function Composition({ reassemble }: { reassemble: boolean }) {
             targetExpansion += breath
         }
 
+        const currentExpansion = expansionRef.current
+        const currentSparkle = sparkleScaleRef.current
+
         // Adjust lerp speed: Slow for cinematic assembly, Fast for breathing response
-        const isClose = expansion < 1.0
+        const isClose = currentExpansion < 1.0
         const lerpSpeed = isClose ? 2.5 : 0.4
 
-        const newExpansion = THREE.MathUtils.lerp(expansion, targetExpansion, delta * lerpSpeed)
-        const newSparkle = THREE.MathUtils.lerp(sparkleScale, targetSparkle, delta * 0.4)
+        const newExpansion = THREE.MathUtils.lerp(currentExpansion, targetExpansion, delta * lerpSpeed)
+        const newSparkle = THREE.MathUtils.lerp(currentSparkle, targetSparkle, delta * 0.4)
 
-        // Update state (Always update if reassembling to keep breathing loop active)
-        if (reassemble || Math.abs(newExpansion - expansion) > 0.001) {
-            setExpansion(newExpansion)
-        }
-        if (Math.abs(newSparkle - sparkleScale) > 0.01) {
-            setSparkleScale(newSparkle)
+        // Update Refs
+        expansionRef.current = newExpansion
+        satelliteExpansionRef.current = newExpansion * 0.5
+        sparkleScaleRef.current = newSparkle
+
+        // Apply Sparkle Scale imperatively
+        if (sparklesGroupRef.current) {
+            sparklesGroupRef.current.scale.setScalar(newSparkle)
         }
     })
 
@@ -60,36 +69,39 @@ function Composition({ reassemble }: { reassemble: boolean }) {
                     position={[0, 0, 0]}
                     rotation={[0.5, 0.5, 0]}
                     color="#ff0000"
-                    expansion={expansion} // Dynamic expansion
+                    expansionRef={expansionRef} // Pass Ref
                 />
             </Float>
 
             {/* Satellite Cubes - "Chote Chote" */}
             <Float speed={4} rotationIntensity={1} floatIntensity={1} position={[3, 2, -2]}>
-                <DecorativeCube scale={0.4} position={[0, 0, 0]} rotation={[1, 1, 0]} color="#880000" expansion={expansion * 0.5} />
+                <DecorativeCube scale={0.4} position={[0, 0, 0]} rotation={[1, 1, 0]} color="#880000" expansionRef={satelliteExpansionRef} />
             </Float>
 
             <Float speed={3} rotationIntensity={2} floatIntensity={1.5} position={[-3, -2, -1]}>
-                <DecorativeCube scale={0.3} position={[0, 0, 0]} rotation={[2, 0, 1]} color="#ff2222" expansion={expansion * 0.5} />
+                <DecorativeCube scale={0.3} position={[0, 0, 0]} rotation={[2, 0, 1]} color="#ff2222" expansionRef={satelliteExpansionRef} />
             </Float>
 
             <Float speed={2.5} rotationIntensity={0.5} floatIntensity={0.8} position={[-2, 3, -3]}>
-                <DecorativeCube scale={0.35} position={[0, 0, 0]} rotation={[0, 2, 0]} color="#aa0000" expansion={expansion * 0.5} />
+                <DecorativeCube scale={0.35} position={[0, 0, 0]} rotation={[0, 2, 0]} color="#aa0000" expansionRef={satelliteExpansionRef} />
             </Float>
 
             <Float speed={5} rotationIntensity={3} floatIntensity={2} position={[2, -3, 1]}>
-                <DecorativeCube scale={0.25} position={[0, 0, 0]} rotation={[0, 0, 2]} color="#ff4444" expansion={expansion * 0.5} />
+                <DecorativeCube scale={0.25} position={[0, 0, 0]} rotation={[0, 0, 2]} color="#ff4444" expansionRef={satelliteExpansionRef} />
             </Float>
 
             {/* Ambient Particles - Condensing */}
-            <Sparkles
-                count={80}
-                scale={sparkleScale}
-                size={sparkleScale * 0.5}
-                speed={0.4}
-                opacity={reassemble ? 0.4 : 0} // Fade in when reassembling/present
-                color="#ff0000"
-            />
+            {/* Wrapped in Scaled Group for performance */}
+            <group ref={sparklesGroupRef}>
+                <Sparkles
+                    count={80}
+                    scale={1} // Base scale 1, controlled by parent group
+                    size={0.5} // Base size 0.5, controlled by parent group
+                    speed={0.4}
+                    opacity={reassemble ? 0.4 : 0} // Fade in when reassembling/present
+                    color="#ff0000"
+                />
+            </group>
 
             {/* Tiny Debris - Keeping existing ones but making them react slightly? */}
             {[...Array(10)].map((_, i) => (
@@ -100,8 +112,7 @@ function Composition({ reassemble }: { reassemble: boolean }) {
                 ]}>
                     <mesh
                         rotation={[Math.random() * Math.PI, Math.random() * Math.PI, 0]}
-                        scale={reassemble ? 1 : 0} // Hide debris if exploded? Or show? User said particle to box.
-                    // Let's keep them but maybe scaled
+                        scale={reassemble ? 1 : 0}
                     >
                         <boxGeometry args={[0.1, 0.1, 0.1]} />
                         <meshStandardMaterial color="#ff0000" emissive="#ff0000" emissiveIntensity={2} />

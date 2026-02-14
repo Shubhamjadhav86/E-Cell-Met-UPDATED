@@ -4,10 +4,17 @@ import React, { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Footer from '@/components/Footer'
 import '@/styles/events-page.css'
-import Hero3DComposition from '@/components/events/Hero3DComposition'
-import IntroCube from '@/components/events/IntroCube'
-import SmokeText from '@/components/events/SmokeText'
-import CircularGallery from '@/components/events/CircularGallery'
+import dynamic from 'next/dynamic'
+
+// Dynamic Imports for heavy 3D components
+const Hero3DComposition = dynamic(() => import('@/components/events/Hero3DComposition'), { ssr: false })
+const IntroCube = dynamic(() => import('@/components/events/IntroCube'), { ssr: false })
+const SmokeText = dynamic(() => import('@/components/events/SmokeText'), { ssr: false })
+const CircularGallery = dynamic(() => import('@/components/events/CircularGallery'), { ssr: false })
+const CircularScrollVideo = dynamic(() => import('@/components/events/CircularScrollVideo'), { ssr: false })
+
+
+
 
 // Existing Event Data (Preserved)
 const EVENT_DATA = [
@@ -166,87 +173,8 @@ export default function EventsPage() {
                 {/* Circular Gallery Section */}
                 <CircularGallery />
 
-                {/* EVENT ARENA - GRID (Preserved Logic, Updated ID) */}
-                <section id="event-arena-grid" className="event-arena-section">
-                    <div className="container mx-auto px-4">
-                        <motion.h2
-                            className="event-arena-title"
-                            initial={{ opacity: 0, y: 30 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.6 }}
-                        >
-                            THE LINEUP
-                        </motion.h2>
-
-                        <div className="event-grid">
-                            {EVENT_DATA.map((event, index) => (
-                                <motion.div
-                                    key={event.id}
-                                    className="arena-card"
-                                    initial={{ opacity: 0, y: 50 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true }}
-                                    transition={{ duration: 0.5, delay: index * 0.1 }}
-                                >
-                                    <div className="arena-card-image-container">
-                                        <img
-                                            src={event.image}
-                                            alt={event.title}
-                                            className="arena-card-image"
-                                        />
-                                    </div>
-                                    <div className="arena-card-overlay"></div>
-                                    <div className="arena-card-content">
-                                        <span className="arena-card-tag">{event.category}</span>
-                                        <h3 className="arena-card-title">{event.title}</h3>
-                                        <span className="arena-card-date">{event.date}</span>
-                                        <p className="arena-card-description">{event.headline}</p>
-                                        <button className="arena-card-btn">
-                                            EXPLORE EVENT
-                                        </button>
-                                    </div>
-                                </motion.div>
-                            ))}
-                        </div>
-                    </div>
-                </section>
-
-                {/* PREMIUM CTA SECTION (Preserved) */}
-                <section className="event-cta-section">
-                    <div className="event-cta-container">
-                        <div className="event-cta-gradient"></div>
-                        <div className="event-cta-content">
-                            <motion.div
-                                initial={{ opacity: 0, y: 20 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.6 }}
-                            >
-                                <span className="event-cta-badge">JOIN THE MOVEMENT</span>
-                                <h2 className="event-cta-title">
-                                    Ready to Shape the
-                                    <span className="event-cta-highlight"> Future?</span>
-                                </h2>
-                                <p className="event-cta-description">
-                                    Be part of something bigger. Join our events, build connections,
-                                    and transform ideas into reality.
-                                </p>
-                                <div className="event-cta-buttons">
-                                    <button onClick={() => { }} className="event-cta-primary">
-                                        <span>Register Interest</span>
-                                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                                            <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                                        </svg>
-                                    </button>
-                                    <button onClick={() => window.location.href = '/contact'} className="event-cta-secondary">
-                                        <span>Contact Us</span>
-                                    </button>
-                                </div>
-                            </motion.div>
-                        </div>
-                    </div>
-                </section>
+                {/* Event Grid Section */}
+                <CircularScrollVideo />
 
             </div>
             <Footer />

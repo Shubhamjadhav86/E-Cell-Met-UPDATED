@@ -3,6 +3,7 @@
 import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Link from 'next/link'
+import Starfield from './Starfield'
 import '../styles/event-showcase.css'
 
 const FEATURED_EVENTS = [
@@ -113,26 +114,36 @@ export default function EventShowcase() {
             id="events"
             className="stack-area"
         >
+
             {/* Left Side - Info */}
             <div className="left-section">
-                <motion.div
-                    initial={{ opacity: 0, x: -50 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6 }}
-                >
-                    <h2 className="events-main-title">
+                <div className="flex flex-col items-start">
+                    <motion.h2
+                        className="events-main-title"
+                        initial={{ opacity: 0, x: -250 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true, amount: 0.3 }}
+                        transition={{ duration: 0.8, ease: "easeOut" }}
+                    >
                         Event <span className="gradient-text">Arena</span>
-                    </h2>
-                    <p className="events-subtitle">
-                        Experience the grandest celebration of innovation, entrepreneurship, and leadership.
-                        From flagship summits to strategic competitions, discover events that shape the future.
-                    </p>
+                    </motion.h2>
 
-                    <Link href="/events" className="events-cta-btn">
-                        Explore All Events
-                    </Link>
-                </motion.div>
+                    <motion.div
+                        initial={{ opacity: 0, x: -50 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
+                    >
+                        <p className="events-subtitle">
+                            Experience the grandest celebration of innovation, entrepreneurship, and leadership.
+                            From flagship summits to strategic competitions, discover events that shape the future.
+                        </p>
+
+                        <Link href="/events" className="events-cta-btn">
+                            Explore All Events
+                        </Link>
+                    </motion.div>
+                </div>
             </div>
 
             {/* Right Side - Interactive Stacked Cards */}

@@ -5,6 +5,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import dbConnect from '@/lib/db';
 import StartupForm from '@/models/StartupForm';
 
+import { sendEmail, getConfirmationTemplate } from '@/lib/mailer';
+
 export async function POST(req: NextRequest) {
     try {
         await dbConnect();
@@ -34,6 +36,13 @@ export async function POST(req: NextRequest) {
         });
 
         await newStartup.save();
+
+        // Send Confirmation Email
+        await sendEmail(
+            email,
+            'Application Received - Startup Program',
+            getConfirmationTemplate(name, 'STARTUP')
+        );
 
         return NextResponse.json({ success: true }, { status: 201 });
     } catch (error: any) {

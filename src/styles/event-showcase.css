@@ -199,6 +199,7 @@
 
     .events-main-title {
         font-size: 3rem;
+        white-space: normal;
     }
 
     .stacked-card {
@@ -227,11 +228,10 @@
     }
 
     .events-main-title {
-        font-size: 3.2rem !important;
+        font-size: 3rem !important;
         margin-bottom: 20px;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        line-height: 1.1;
+        white-space: normal;
     }
 
     .events-subtitle {

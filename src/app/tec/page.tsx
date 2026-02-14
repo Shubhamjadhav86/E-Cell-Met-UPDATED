@@ -3,7 +3,8 @@
 import React, { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Footer from '@/components/Footer'
-import TeamBackground from '@/components/TeamBackground'
+import dynamic from 'next/dynamic'
+const TeamBackground = dynamic(() => import('@/components/TeamBackground'), { ssr: false })
 import '@/styles/tec-registration.css'
 
 export default function TECPage() {

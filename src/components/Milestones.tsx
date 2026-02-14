@@ -5,6 +5,15 @@ import Link from 'next/link'
 import '../styles/milestones.css'
 const MILESTONES: any[] = [] // Static data removed. Use API if revived.
 
+// Helper to remove emojis
+const stripEmojis = (str: string) => {
+  if (!str) return '';
+  return str
+    .replace(/([\u2700-\u27BF]|[\uE000-\uF8FF]|\uD83C[\uDC00-\uDFFF]|\uD83D[\uDC00-\uDFFF]|[\u2011-\u26FF]|\uD83E[\uDD10-\uDDFF])/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 export default function Milestones() {
   // Infinite scroll list - Quadrupled for seamless looping
   const displayMilestones = [...MILESTONES, ...MILESTONES, ...MILESTONES, ...MILESTONES]
@@ -123,7 +132,7 @@ export default function Milestones() {
 
                     <div className="milestone-content">
                       <div className="milestone-year">{milestone.year}</div>
-                      <h3 className="milestone-title">{milestone.title}</h3>
+                      <h3 className="milestone-title">{stripEmojis(milestone.title)}</h3>
                       <p className="milestone-desc">{milestone.description}</p>
 
                       <Link

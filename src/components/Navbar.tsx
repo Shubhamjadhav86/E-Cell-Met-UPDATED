@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import Link from 'next/link'
 import NextImage from 'next/image'
 import { usePathname } from 'next/navigation'
@@ -22,7 +22,7 @@ export default function Navbar() {
     }
   }, [isMenuOpen])
 
-  const handleScroll = (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>, href: string) => {
+  const handleScroll = useCallback((e: React.MouseEvent<HTMLAnchorElement, MouseEvent>, href: string) => {
     // Only handle smooth scroll for home link when already on home page
     if (href === '/' && pathname === '/') {
       e.preventDefault();
@@ -41,14 +41,14 @@ export default function Navbar() {
     else {
       setIsMenuOpen(false);
     }
-  };
+  }, [pathname]);
 
   return (
     <>
       <nav className="nav-wrapper">
         <div className="nav-card glass-panel">
           <div className="flex items-center gap-3">
-            <NextImage src="/assets/ecell png.png" alt="E-Cell MET" className="nav-logo" width={40} height={40} />
+            <NextImage src="/assets/ecell png.png" alt="E-Cell MET" className="nav-logo" width={40} height={40} priority />
             <div className="text-xl font-bold tracking-tight">
               ECell <span className="text-primary">MET</span>
             </div>
@@ -75,7 +75,8 @@ export default function Navbar() {
           <button
             className={`hamburger-btn md-hidden ${isMenuOpen ? 'active' : ''}`}
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            aria-label="Menu"
+            aria-label="Toggle Menu"
+            aria-expanded={isMenuOpen}
           >
             <div className="hamburger-icon">
               <span className="hamburger-line"></span>
@@ -85,11 +86,12 @@ export default function Navbar() {
       </nav>
 
       {/* Mobile Menu Overlay */}
-      <div className={`mobile-menu-overlay ${isMenuOpen ? 'active' : ''}`}>
+      <div className={`mobile-menu-overlay ${isMenuOpen ? 'active' : ''}`} aria-hidden={!isMenuOpen}>
         <div className="mobile-menu-content">
           <button
             className="mobile-close-btn"
             onClick={() => setIsMenuOpen(false)}
+            aria-label="Close Menu"
           >
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />

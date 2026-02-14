@@ -31,19 +31,16 @@
 
 html {
   scroll-behavior: smooth;
-  overflow-x: hidden;
-  width: 100%;
 }
 
 body {
   background-color: var(--bg-color);
   color: var(--text-white);
   font-family: var(--font-primary);
-  overflow-x: hidden;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
-  width: 100%;
   position: relative;
+  overflow-x: hidden;
 }
 
 /* Common Classes from User's CSS */
@@ -181,3 +178,37 @@ body {
 }
 
 /* CSS imports moved to layout.tsx */
+
+@keyframes slide-in-down {
+  0% {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-up {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-down {
+  animation: slide-in-down 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: 0.5s;
+}
+
+.animate-slide-up {
+  animation: slide-in-up 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: 0.8s;
+}

@@ -13,12 +13,12 @@ interface IntroCompositionProps {
 
 export default function IntroComposition({ interactionStep, onInteract }: IntroCompositionProps) {
     const groupRef = useRef<THREE.Group>(null)
-    const [shakeIntensity, setShakeIntensity] = useState(0)
+    const shakeIntensityRef = useRef(0)
 
     useEffect(() => {
         // Trigger a small shake on step change
         if (interactionStep > 0 && interactionStep < 8) {
-            setShakeIntensity(1)
+            shakeIntensityRef.current = 1
         }
     }, [interactionStep])
 
@@ -34,9 +34,9 @@ export default function IntroComposition({ interactionStep, onInteract }: IntroC
             }
 
             // 2. STEP INTERACTION (Bounce/Shake)
-            if (shakeIntensity > 0) {
-                setShakeIntensity(prev => Math.max(0, prev - delta * 5))
-                const shake = shakeIntensity * 0.1
+            if (shakeIntensityRef.current > 0) {
+                shakeIntensityRef.current = Math.max(0, shakeIntensityRef.current - delta * 5)
+                const shake = shakeIntensityRef.current * 0.1
                 groupRef.current.position.x = (Math.random() - 0.5) * shake
                 groupRef.current.position.y = (Math.random() - 0.5) * shake
             } else if (interactionStep < 8) {

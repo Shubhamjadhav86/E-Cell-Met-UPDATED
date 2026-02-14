@@ -20,7 +20,6 @@ interface Startup {
 
 const StartupCard = ({ startup, index }: { startup: Startup; index: number }) => {
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
-    const router = useRouter();
 
     useEffect(() => {
         if (!startup.images || startup.images.length <= 1) return;
@@ -35,8 +34,7 @@ const StartupCard = ({ startup, index }: { startup: Startup; index: number }) =>
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: index * 0.08 }}
-            onClick={() => router.push(`/startups/${startup._id}`)}
-            className="group relative bg-[#0F0F0F] border border-white/5 rounded-[2rem] hover:border-[#FF1744]/40 transition-all duration-500 backdrop-blur-xl overflow-hidden flex flex-col cursor-pointer shadow-2xl"
+            className="group relative bg-[#0F0F0F] border border-white/5 rounded-[2rem] hover:border-[#FF1744]/40 transition-all duration-500 backdrop-blur-xl overflow-hidden flex flex-col shadow-2xl"
             style={{
                 boxShadow: '0 20px 40px rgba(0,0,0,0.4)',
             }}
@@ -109,16 +107,6 @@ const StartupCard = ({ startup, index }: { startup: Startup; index: number }) =>
                     <div className="pt-4 border-t border-white/5">
                         <p className="text-gray-500 text-[10px] uppercase font-black tracking-[0.15em] mb-1">Founder</p>
                         <p className="text-gray-100 text-base md:text-lg font-bold group-hover:translate-x-1 transition-transform duration-300">{startup.name}</p>
-                    </div>
-
-                    <div className="flex items-center justify-between group/link">
-                        <div className="h-px flex-grow bg-gradient-to-r from-red-600/20 to-transparent mr-4" />
-                        <span className="flex items-center gap-2 text-xs font-black text-[#FF1744] group-hover:text-white transition-all duration-300 uppercase tracking-widest whitespace-nowrap px-4 py-2 bg-red-500/5 rounded-full border border-red-500/10 group-hover:bg-red-500 group-hover:shadow-[0_0_20px_rgba(255,23,68,0.4)]">
-                            Explore Story
-                            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" className="w-4 h-4 transform group-hover:translate-x-1 transition-transform duration-300">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                            </svg>
-                        </span>
                     </div>
                 </div>
             </div>

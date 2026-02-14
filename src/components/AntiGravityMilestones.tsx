@@ -4,11 +4,18 @@ import React, { useRef, useState, useMemo, useEffect } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { OrbitControls, Sphere, Html } from '@react-three/drei'
 import * as THREE from 'three'
-// import { MILESTONES } from '../data/milestones' // REMOVED
+import { MILESTONES } from '../data/milestones'
 import '../styles/anti-gravity-milestones.css'
 import NextImage from 'next/image'
 
-const EXTENDED_MILESTONES: any[] = [] // Removed static data fallback
+// Helper to remove emojis
+const stripEmojis = (str: string) => {
+    if (!str) return '';
+    return str
+        .replace(/([\u2700-\u27BF]|[\uE000-\uF8FF]|\uD83C[\uDC00-\uDFFF]|\uD83D[\uDC00-\uDFFF]|[\u2011-\u26FF]|\uD83E[\uDD10-\uDDFF])/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+}
 
 // Connection pairs for network lines
 const CONNECTIONS = [
@@ -141,7 +148,7 @@ function NetworkNode({ milestone, position, index, onHoverChange, onSelect }: { 
                 <Html position={[0, -1.2, 0]} center className="quantum-node-label" pointerEvents="none">
                     <div className="quantum-label-content">
                         <div className="quantum-year">{milestone.year}</div>
-                        <div className="quantum-title">{milestone.title.replace(/([\u2600-\u27BF]|[\uD83C-\uD83E][\uDC00-\uDFFF])/g, '')}</div>
+                        <div className="quantum-title">{stripEmojis(milestone.title)}</div>
                     </div>
                 </Html>
             )}
@@ -290,15 +297,19 @@ function NavCard({ milestone, index, isActive, onClick }: { milestone: any; inde
             </div>
             <div className="nav-label">
                 <span className="nav-year" style={{ color: '#00e5ff' }}>{milestone.year.toString().split(' ').pop()}</span>
-                <span className="nav-title">{milestone.title.replace(/([\u2600-\u27BF]|[\uD83C-\uD83E][\uDC00-\uDFFF])/g, '')}</span>
+                <span className="nav-title">{stripEmojis(milestone.title)}</span>
             </div>
         </div>
     )
 }
 
 export default function AntiGravityMilestones({ initialMilestones }: { initialMilestones?: any[] }) {
-    // Initialize with prop data or empty array
-    const [milestones, setMilestones] = useState(initialMilestones || [])
+    // Initialize with prop data, fallback to static MILESTONES
+    const [milestones, setMilestones] = useState(
+        initialMilestones && initialMilestones.length > 0
+            ? initialMilestones
+            : MILESTONES
+    )
 
     // Fetch data from API only if no initial data provided
     useEffect(() => {
@@ -307,16 +318,23 @@ export default function AntiGravityMilestones({ initialMilestones }: { initialMi
         const fetchMilestones = async () => {
             try {
                 const res = await fetch('/api/milestones')
-                if (!res.ok) return
+                if (!res.ok) {
+                    // Use fallback on network error
+                    setMilestones(MILESTONES)
+                    return
+                }
                 const data = await res.json()
 
-                // Only use API data if it's a non-empty array
+                // Only use API data if it's a non-empty array, otherwise use fallback
                 if (Array.isArray(data) && data.length > 0) {
                     setMilestones(data)
+                } else {
+                    setMilestones(MILESTONES)
                 }
             } catch (error) {
                 console.error("Failed to fetch milestones:", error)
-                // Here we could set a fallback if we had one imported
+                // Use fallback on error
+                setMilestones(MILESTONES)
             }
         }
 
@@ -428,7 +446,20 @@ export default function AntiGravityMilestones({ initialMilestones }: { initialMi
 
     return (
         <section ref={sectionRef} className="quantum-network-section" id="milestones-3d">
-            <video autoPlay loop muted playsInline preload="metadata" className="milestones-bg-video" style={{ opacity: 0.25 }} src="/assets/milestone.mp4"></video>
+            <video
+                loop
+                muted
+                playsInline
+                preload="none"
+                className="milestones-bg-video"
+                style={{ opacity: 0.25 }}
+                src="/assets/milestone.mp4"
+                onLoadedData={(e) => {
+                    (e.target as HTMLVideoElement).play().catch(() => {
+                        // Ignore autoplay errors
+                    })
+                }}
+            ></video>
 
             <div className="milestones-header-content">
                 <h2 className="milestones-main-title">Our <span className="highlight-red">Milestones</span></h2>
@@ -483,7 +514,7 @@ export default function AntiGravityMilestones({ initialMilestones }: { initialMi
                             </div>
                             <div className="active-card-info">
                                 <div className="active-year">{activeMilestone.year}</div>
-                                <h3 className="active-title">{activeMilestone.title.replace(/([\u2600-\u27BF]|[\uD83C-\uD83E][\uDC00-\uDFFF])/g, '')}</h3>
+                                <h3 className="active-title">{stripEmojis(activeMilestone.title)}</h3>
                                 <p className="active-description">{activeMilestone.description || activeMilestone.shortDescription || activeMilestone.longDescription}</p>
                                 <div className="active-actions">
                                     <button className="quantum-view-more" onClick={() => window.location.href = `/milestones/${activeMilestone.id || activeMilestone._id}`}>

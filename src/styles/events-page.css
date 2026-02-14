@@ -7,7 +7,6 @@
     background: #000;
     min-height: 100vh;
     color: #fff;
-    overflow-x: hidden;
     position: relative;
     /* contain: paint; Remove this as well to be safe */
 }
