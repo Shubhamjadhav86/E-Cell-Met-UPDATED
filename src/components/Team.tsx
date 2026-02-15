@@ -26,18 +26,18 @@ export default function Team() {
       '/assets/Teamdictionary/5.JPG',
     ],
     'elite': [
-      'https://placehold.co/800x400/333333/ffffff?text=Elite+Demo+1',
-      'https://placehold.co/800x400/333333/ffffff?text=Elite+Demo+2',
-      'https://placehold.co/800x400/333333/ffffff?text=Elite+Demo+3',
-      'https://placehold.co/800x400/333333/ffffff?text=Elite+Demo+4',
-      'https://placehold.co/800x400/333333/ffffff?text=Elite+Demo+5',
+      '/assets/Teamdictionary/1.JPG',
+      '/assets/Teamdictionary/2.JPG',
+      '/assets/Teamdictionary/3.JPG',
+      '/assets/Teamdictionary/4.JPG',
+      '/assets/Teamdictionary/5.JPG',
     ],
     'seed': [
-      'https://placehold.co/800x400/333333/ffffff?text=Seed+Demo+1',
-      'https://placehold.co/800x400/333333/ffffff?text=Seed+Demo+2',
-      'https://placehold.co/800x400/333333/ffffff?text=Seed+Demo+3',
-      'https://placehold.co/800x400/333333/ffffff?text=Seed+Demo+4',
-      'https://placehold.co/800x400/333333/ffffff?text=Seed+Demo+5',
+      '/assets/Teamdictionary/1.JPG',
+      '/assets/Teamdictionary/2.JPG',
+      '/assets/Teamdictionary/3.JPG',
+      '/assets/Teamdictionary/4.JPG',
+      '/assets/Teamdictionary/5.JPG',
     ]
   }
 
@@ -168,7 +168,8 @@ export default function Team() {
         {/* Team Slideshow Section - Now Clickable */}
         <Link href={`/team?tab=${tabMapping[activeYear] || 'core2025'}`} className="block">
           <div className="team-slideshow-container mb-12 relative w-full h-[250px] md:h-[400px] rounded-[20px] overflow-hidden shadow-2xl group cursor-pointer" style={{ marginTop: '20px' }}>
-            {teamImages[activeYear].map((imgSrc, index) => (
+            {/* User requested to keep images same (Legacy) for all tabs */}
+            {teamImages['legacy'].map((imgSrc, index) => (
               <NextImage
                 key={index}
                 src={imgSrc}
@@ -182,6 +183,7 @@ export default function Team() {
                 }}
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 1200px"
                 priority={index === 0}
+                unoptimized // Bypass optimization for large local files to prevent timeouts
               />
             ))}
 

@@ -2,6 +2,7 @@
 
 import React from 'react'
 import Link from 'next/link'
+import NextImage from 'next/image'
 import '../styles/footer.css'
 
 export default function Footer() {
@@ -11,8 +12,21 @@ export default function Footer() {
         <div className="footer-grid">
           {/* Column 1: Brand & Subscribe */}
           <div className="footer-column footer-brand">
-            <h3 className="footer-brand-name">THE ENTREPRENEURSHIP CELL</h3>
-            <p className="footer-institute">MET Institute of Technology, Nashik</p>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1rem' }}>
+              <div className="footer-logo-wrap" style={{ flexShrink: 0, marginBottom: 0 }}>
+                <NextImage
+                  src="/assets/ecell_logo.png"
+                  alt="E-Cell MET Logo"
+                  width={60}
+                  height={60}
+                  style={{ objectFit: 'contain' }}
+                />
+              </div>
+              <div>
+                <h3 className="footer-brand-name" style={{ marginBottom: '0.25rem', lineHeight: '1.2' }}>THE ENTREPRENEURSHIP CELL</h3>
+                <p className="footer-institute" style={{ margin: 0, fontSize: '0.9rem', opacity: 0.8 }}>MET Institute of Technology, Nashik</p>
+              </div>
+            </div>
 
             <p className="footer-description">
               Fostering the spirit of entrepreneurship among students. A platform to innovate, build, and lead tomorrow's startups.
@@ -68,9 +82,9 @@ export default function Footer() {
             <h4 className="footer-heading">USEFUL LINKS</h4>
             <ul className="footer-links">
               <li><Link href="/">Home</Link></li>
-              <li><Link href="/about">About Us</Link></li>
+              <li><Link href="/#vision">About Us</Link></li>
               <li><Link href="/blog">E-Cell Blog</Link></li>
-              <li><Link href="/gallery">Gallery</Link></li>
+              <li><Link href="/events">Gallery</Link></li>
               <li><Link href="/contact">Contact Us</Link></li>
             </ul>
           </div>
@@ -84,16 +98,25 @@ export default function Footer() {
                   <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
                 </div>
                 <div className="contact-text-group">
-                  <p>Adgaon, National Highway 3,</p>
-                  <p>MET Institute of Technology</p>
-                  <p>Nashik, Maharashtra</p>
+                  <p>E-Cell Seminar Hall, Institute of Technology (Polytechnic)</p>
+                  <p>MET Bhujbal Knowledge City, Adgaon, Nashik</p>
                 </div>
               </div>
               <div className="contact-item">
                 <div className="contact-item-icon">
                   <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
                 </div>
-                <p>support@ecellmet.tech</p>
+                <p>met.iot.ecell@gmail.com</p>
+              </div>
+
+              <div className="contact-item" style={{ marginTop: '1.5rem', flexDirection: 'column', alignItems: 'flex-start' }}>
+                <h4 className="footer-heading" style={{ fontSize: '0.85rem', marginBottom: '0.75rem', color: '#9CA3AF' }}>TECHNICAL SUPPORT & QUERIES</h4>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                  <div className="contact-item-icon">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                  </div>
+                  <p>shubhamja9863@gmail.com</p>
+                </div>
               </div>
             </div>
           </div>

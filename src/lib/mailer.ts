@@ -77,7 +77,7 @@ export const getConfirmationTemplate = (name: string, type: 'TEC' | 'STARTUP') =
         <!-- Footer -->
         <div style="background-color: #f3f4f6; padding: 20px; text-align: center; font-size: 12px; color: #6b7280;">
             &copy; ${new Date().getFullYear()} E-Cell MET. All rights reserved.<br>
-            Bandra Reclamation, Bandra West, Mumbai.
+            MET Bhujbal Knowledge City, Adgaon, Nashik.
         </div>
     </div>
 </div>
@@ -122,7 +122,7 @@ export const getStatusUpdateTemplate = (name: string, status: 'approved' | 'reje
         <!-- Footer -->
         <div style="background-color: #f3f4f6; padding: 20px; text-align: center; font-size: 12px; color: #6b7280;">
             &copy; ${new Date().getFullYear()} E-Cell MET. All rights reserved.<br>
-            Bandra Reclamation, Bandra West, Mumbai.
+            MET Bhujbal Knowledge City, Adgaon, Nashik.
         </div>
     </div>
 </div>

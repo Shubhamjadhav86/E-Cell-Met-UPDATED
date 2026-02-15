@@ -8,6 +8,8 @@
     display: flex;
     border-top: 1px solid rgba(255, 23, 68, 0.1);
     border-bottom: 1px solid rgba(255, 23, 68, 0.1);
+    overflow: hidden;
+    /* Prevent cards from flying off-screen */
 }
 
 /* Left Section - Info */

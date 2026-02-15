@@ -44,7 +44,7 @@ export default function AdminPage() {
     if (loading) return null; // Or a minimal loader
 
     return (
-        <div className="min-h-screen w-full relative overflow-hidden bg-[#050505]">
+        <div className="min-h-screen w-full relative overflow-hidden bg-[#050505] pt-24">
             <AnimatePresence mode="wait">
                 {!isAuthenticated ? (
                     <motion.div

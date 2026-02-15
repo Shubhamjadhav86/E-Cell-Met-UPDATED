@@ -93,7 +93,7 @@ export default function EventsPage() {
     }
 
     return (
-        <div className="events-page-container relative">
+        <div className="events-page-container relative" style={{ overflow: 'visible' }}>
             <AnimatePresence mode="wait">
                 {showIntro && (
                     <motion.div
@@ -109,7 +109,7 @@ export default function EventsPage() {
             </AnimatePresence>
 
             {/* Main Content */}
-            <div className="relative z-10 bg-black">
+            <div className="relative z-10 bg-black" style={{ overflow: 'visible' }}>
 
                 {/* NEW HERO SECTION */}
                 <section className="events-hero-split">

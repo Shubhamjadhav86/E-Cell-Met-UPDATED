@@ -5,8 +5,8 @@
     padding: 6rem 0 12rem 0;
     /* Increased bottom padding significantly */
     /* More breathing room */
-    overflow: visible;
-    /* Allow 3D to pop if needed */
+    overflow: hidden;
+    /* Force containment to prevent zoom-out issue */
 }
 
 /* Smooth Transition to Milestones (User Request: "Mix" borders) */
@@ -187,6 +187,8 @@
         grid-template-columns: repeat(2, 1fr) !important;
         /* Restored 2x2 Grid */
         gap: 1rem;
+        width: 100%;
+        margin: 0;
     }
 
     .feature-card {

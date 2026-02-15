@@ -52,8 +52,18 @@ function NetworkNode({ milestone, position, index, onHoverChange, onSelect }: { 
 
     useEffect(() => {
         setIsClient(true)
-        setIsMobile(window.innerWidth <= 768)
+
+        const handleResize = () => {
+            setIsMobile(window.innerWidth <= 768)
+        }
+
+        // Initial check
+        handleResize()
+
+        window.addEventListener('resize', handleResize)
+
         return () => {
+            window.removeEventListener('resize', handleResize)
             if (timeoutRef.current) clearTimeout(timeoutRef.current)
             if (autoHideRef.current) clearTimeout(autoHideRef.current)
         }
@@ -110,7 +120,7 @@ function NetworkNode({ milestone, position, index, onHoverChange, onSelect }: { 
         // Use the first image if available, otherwise fallback to the E-Cell logo
         const imagePath = (milestone.images && milestone.images.length > 0 && milestone.images[0])
             ? milestone.images[0]
-            : '/assets/ecell png.png'
+            : '/assets/ecell_logo.png'
 
         const tex = loader.load(imagePath, undefined, undefined, (err) => {
             console.warn(`Failed to load texture for milestone ${milestone.title}:`, err)
@@ -208,7 +218,14 @@ function Scene({ milestones, onSelect }: { milestones: any[]; onSelect: (index: 
     const [isMobile, setIsMobile] = useState(false)
 
     useEffect(() => {
-        setIsMobile(window.innerWidth <= 768)
+        const handleResize = () => {
+            setIsMobile(window.innerWidth <= 768)
+        }
+
+        handleResize()
+        window.addEventListener('resize', handleResize)
+
+        return () => window.removeEventListener('resize', handleResize)
     }, [])
 
     const nodePositions = useMemo(() => {
@@ -350,13 +367,20 @@ export default function AntiGravityMilestones({ initialMilestones }: { initialMi
     const navRef = useRef<HTMLDivElement>(null)
 
     useEffect(() => {
-        setIsMobile(window.innerWidth <= 768)
+        const handleResize = () => {
+            setIsMobile(window.innerWidth <= 768)
+        }
+
+        handleResize()
+        window.addEventListener('resize', handleResize)
+
         const observer = new IntersectionObserver(([entry]) => setIsVisible(entry.isIntersecting), {
             threshold: 0.01,
             rootMargin: '400px'
         })
         if (sectionRef.current) observer.observe(sectionRef.current)
         return () => {
+            window.removeEventListener('resize', handleResize)
             if (sectionRef.current) observer.unobserve(sectionRef.current)
         }
     }, [])
@@ -468,7 +492,11 @@ export default function AntiGravityMilestones({ initialMilestones }: { initialMi
 
             <div className="three-canvas-container galaxy-bg">
                 {/* Shifted camera closer (z: 35) and adjusted x-position for better desktop framing */}
-                <Canvas camera={{ position: [isMobile ? 0 : -8, 5, isMobile ? 18 : 14], fov: 60 }}>
+                <Canvas
+                    dpr={[1, 1.5]}
+                    gl={{ antialias: false, powerPreference: "high-performance", alpha: true }}
+                    camera={{ position: [isMobile ? 0 : -8, 5, isMobile ? 18 : 14], fov: 60 }}
+                >
                     <React.Suspense fallback={null}>
                         <Scene milestones={milestones} onSelect={handleSelectMilestone} />
                     </React.Suspense>

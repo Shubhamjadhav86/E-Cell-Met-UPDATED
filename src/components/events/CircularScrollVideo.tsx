@@ -1,19 +1,54 @@
 'use client'
 
-import React, { useRef } from 'react'
-import { motion, useScroll, useTransform, useSpring, MotionValue } from 'framer-motion'
+import React, { useRef, useEffect } from 'react'
+import { motion, useScroll, useTransform, useSpring, MotionValue, useInView } from 'framer-motion'
 import { ArrowRight, Volume2, VolumeX } from 'lucide-react'
 import { EVENTS_DATA } from '@/data/events'
 
 export default function CircularScrollVideo() {
     const containerRef = useRef<HTMLDivElement>(null)
     const videoRef = useRef<HTMLVideoElement>(null)
+    const mobileVideoRef = useRef<HTMLVideoElement>(null)
     const [isMuted, setIsMuted] = React.useState(true)
+
+    // Check if videos are in view
+    const isDesktopInView = useInView(videoRef, { amount: 0.8 }) // 80% visible
+    const isMobileInView = useInView(mobileVideoRef, { amount: 0.8 }) // 80% visible
+
+    // Handle Desktop Video Playback
+    useEffect(() => {
+        if (videoRef.current) {
+            if (isDesktopInView) {
+                videoRef.current.play().catch(e => console.log("Autoplay prevented", e))
+            } else {
+                videoRef.current.pause()
+            }
+        }
+    }, [isDesktopInView])
+
+    // Handle Mobile Video Playback
+    useEffect(() => {
+        if (mobileVideoRef.current) {
+            if (isMobileInView) {
+                mobileVideoRef.current.play().catch(e => console.log("Autoplay prevented", e))
+            } else {
+                mobileVideoRef.current.pause()
+            }
+        }
+    }, [isMobileInView])
 
     const toggleMute = () => {
         if (videoRef.current) {
             videoRef.current.muted = !isMuted
             setIsMuted(!isMuted)
+        }
+        // Also toggle for mobile if it exists/is visible
+        if (mobileVideoRef.current) {
+            mobileVideoRef.current.muted = !isMuted
+            // State is shared, so one toggle is enough for the UI state, 
+            // but we need to ensure the element property is updated if we want them synced or just one active.
+            // Since they are separate elements, let's just use the state to drive the muted prop if possible,
+            // or manually set it. The video tag has `muted={isMuted}` so React handles it.
         }
     }
 
@@ -49,8 +84,8 @@ export default function CircularScrollVideo() {
                     {/* Mobile Video Circle */}
                     <div className="relative z-20 w-64 h-64 rounded-full overflow-hidden border-[6px] border-white/5 shadow-[0_0_50px_rgba(220,38,38,0.3)] bg-black mb-8 group/video">
                         <video
+                            ref={mobileVideoRef}
                             src="/assets/WEC.mp4"
-                            autoPlay
                             loop
                             muted={isMuted}
                             playsInline
@@ -77,7 +112,7 @@ export default function CircularScrollVideo() {
             </div>
 
             {/* DESKTOP LAYOUT (Orbit Scroll) */}
-            <section ref={containerRef} className="hidden md:block relative bg-[#050505] h-[300vh]">
+            <section ref={containerRef} className="hidden md:block relative bg-[#050505] h-[300vh]" style={{ touchAction: 'pan-y' }}>
                 <div className="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center">
 
                     {/* Section Heading - Absolute Top */}
@@ -93,9 +128,8 @@ export default function CircularScrollVideo() {
                         <video
                             ref={videoRef}
                             src="/assets/WEC.mp4"
-                            autoPlay
                             loop
-                            muted
+                            muted={isMuted}
                             playsInline
                             className="w-full h-full object-cover transform scale-110"
                         />

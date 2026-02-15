@@ -2,7 +2,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Eye, CheckCircle, XCircle, Clock, Loader2, Inbox } from "lucide-react";
+import { Eye, CheckCircle, XCircle, Clock, Loader2, Inbox, Trash2 } from "lucide-react";
 
 interface Column {
     key: string;
@@ -117,22 +117,32 @@ const AdminTable: React.FC<AdminTableProps> = ({ data, columns, onView, onApprov
                                             <Eye size={18} />
                                         </button>
 
-                                        {(onApprove && onReject && (!item.status || item.status === 'pending')) && (
+                                        {(onApprove && onReject) && (
                                             <>
-                                                <button
-                                                    onClick={(e) => { e.stopPropagation(); onApprove(item); }}
-                                                    className="p-2 rounded-lg text-green-500/70 hover:text-green-400 hover:bg-green-500/10 transition-all active:scale-95 border border-transparent hover:border-green-500/20"
-                                                    title="Approve"
-                                                >
-                                                    <CheckCircle size={18} />
-                                                </button>
-                                                <button
-                                                    onClick={(e) => { e.stopPropagation(); onReject(item); }}
-                                                    className="p-2 rounded-lg text-red-500/70 hover:text-red-400 hover:bg-red-500/10 transition-all active:scale-95 border border-transparent hover:border-red-500/20"
-                                                    title="Reject"
-                                                >
-                                                    <XCircle size={18} />
-                                                </button>
+                                                {/* Show Approve only if NOT approved (allow re-approving rejected/pending) */}
+                                                {item.status !== 'approved' && (
+                                                    <button
+                                                        onClick={(e) => { e.stopPropagation(); onApprove(item); }}
+                                                        className="p-2 rounded-lg text-green-500/70 hover:text-green-400 hover:bg-green-500/10 transition-all active:scale-95 border border-transparent hover:border-green-500/20"
+                                                        title="Approve"
+                                                    >
+                                                        <CheckCircle size={18} />
+                                                    </button>
+                                                )}
+
+                                                {/* Show Reject/Delete if NOT approved (so pending or rejected) */}
+                                                {item.status !== 'approved' && (
+                                                    <button
+                                                        onClick={(e) => { e.stopPropagation(); onReject(item); }}
+                                                        className={`p-2 rounded-lg transition-all active:scale-95 border border-transparent ${item.status === 'rejected'
+                                                            ? "text-red-500 hover:text-red-400 hover:bg-red-500/20 border-red-500/20"
+                                                            : "text-red-500/70 hover:text-red-400 hover:bg-red-500/10 hover:border-red-500/20"
+                                                            }`}
+                                                        title={item.status === 'rejected' ? "Delete Permanently" : "Reject"}
+                                                    >
+                                                        {item.status === 'rejected' ? <Trash2 size={18} /> : <XCircle size={18} />}
+                                                    </button>
+                                                )}
                                             </>
                                         )}
                                     </td>

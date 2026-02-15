@@ -255,9 +255,14 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
     const handleStatusUpdate = async (status: "approved" | "rejected") => {
         if (!selectedItem || !detailType) return;
 
+        // Two-step rejection logic
         if (status === "rejected") {
-            confirmDelete(selectedItem, detailType);
-            return;
+            // If already rejected, then confirm delete
+            if (selectedItem.status === 'rejected') {
+                confirmDelete(selectedItem, detailType);
+                return;
+            }
+            // Otherwise, just proceed to update status to "rejected" (which sends email)
         }
 
         try {
@@ -284,9 +289,11 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
                         prev.map((item: any) => item._id === updatedItem._id ? updatedItem : item)
                     );
                 }
-                setSelectedItem(null);
-                refreshData(); // Refresh all data ensuring stats are synced
-                // fetchStats(); // Refresh stats - removed as refreshData handles it
+
+                // Update selected item so the modal reflects the new status
+                setSelectedItem(updatedItem);
+
+                refreshData();
             }
         } catch (error) {
             console.error("Failed to update status:", error);
@@ -295,9 +302,14 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
     };
 
     const handleQuickUpdate = async (item: any, type: "TEC" | "STARTUP", status: "approved" | "rejected") => {
+        // Two-step rejection logic
         if (status === "rejected") {
-            confirmDelete(item, type);
-            return;
+            // If already rejected, then confirm delete
+            if (item.status === 'rejected') {
+                confirmDelete(item, type);
+                return;
+            }
+            // Otherwise, just proceed to update status to "rejected"
         }
 
         try {

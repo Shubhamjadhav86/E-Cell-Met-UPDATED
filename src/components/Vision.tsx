@@ -5,7 +5,7 @@ import { useState } from 'react'
 
 export default function Vision() {
   return (
-    <section className="vision-section section-common bg-bg">
+    <section className="vision-section section-common bg-bg" id="vision">
       <div className="container">
         <div className="mb-12 text-center">
           <h2 className="section-title mb-2">Our <span className="text-primary" style={{ color: 'white' } as any}>Vision</span></h2>

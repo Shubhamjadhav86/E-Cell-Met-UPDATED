@@ -51,6 +51,23 @@ const STATS = [
   }
 ]
 
+const ANNUAL_REPORTS = [
+  {
+    year: '2023-24',
+    title: 'Annual Report',
+    status: 'available',
+    link: '/documents/annual-report-23-24.pdf', // Placeholder link
+    color: 'primary'
+  },
+  {
+    year: '2025-26',
+    title: 'Annual Report',
+    status: 'pending',
+    link: null,
+    color: 'gray'
+  }
+]
+
 export default function DigitalPresence() {
   const [counts, setCounts] = useState(STATS.map(() => 0))
   const [isCounting, setIsCounting] = useState(false)
@@ -145,6 +162,48 @@ export default function DigitalPresence() {
               </CardWrapper>
             )
           })}
+        </div>
+
+
+        {/* Annual Reports Section */}
+        <div className="annual-reports-container">
+          <div className="digital-presence-header" style={{ marginBottom: '3rem' }}>
+            <h3 className="digital-presence-title" style={{ fontSize: '2.5rem' }}>
+              Annual <span className="text-primary">Reports</span>
+            </h3>
+            <div className="digital-presence-underline"></div>
+          </div>
+          <div className="reports-grid">
+            {ANNUAL_REPORTS.map((report, index) => (
+              <div
+                key={index}
+                className={`report-card ${report.status === 'pending' ? 'report-pending' : ''}`}
+                onClick={() => report.status === 'available' && report.link ? window.open(report.link, '_blank') : null}
+              >
+                <div className="report-icon">
+                  <svg width="32" height="32" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  </svg>
+                </div>
+                <div className="report-details">
+                  <span className="report-year">{report.year}</span>
+                  <span className="report-name">{report.title}</span>
+                </div>
+                <div className="report-action">
+                  {report.status === 'available' ? (
+                    <span className="download-btn">
+                      Download
+                      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                      </svg>
+                    </span>
+                  ) : (
+                    <span className="pending-badge">Coming Soon</span>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

@@ -5,7 +5,7 @@
     min-height: 100vh;
     background: #050505;
     /* User Fix: Match Events section BG exactly for seamless blend */
-    overflow: visible;
+    overflow: hidden;
     /* User Fix: Remove hidden overflow to allow blur */
     color: white;
     display: flex;
@@ -125,6 +125,9 @@
     z-index: 1;
     pointer-events: auto;
     touch-action: none;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
 }
 
 @media (min-width: 1024px) {
@@ -272,7 +275,6 @@
     transition: all 0.8s cubic-bezier(0.19, 1, 0.22, 1);
     pointer-events: none;
     /* Root-Cause Fix: Explicitly allow expansion on desktop */
-    max-width: none !important;
 }
 
 .milestone-active-overlay.is-visible {
@@ -448,8 +450,10 @@
     .milestones-header-content {
         top: 20px;
         text-align: center;
-        width: 90%;
-        left: 5%;
+        width: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 0 20px;
     }
 
     .milestone-vertical-nav-container {
@@ -470,7 +474,7 @@
         flex-direction: row;
         overflow-x: scroll;
         overflow-y: hidden;
-        padding: 0 45vw;
+        /* padding: 0 45vw; REMOVED per user request to fix overflow */
         height: 100%;
         align-items: center;
         scrollbar-width: none;

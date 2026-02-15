@@ -3,11 +3,17 @@
 .hero-section {
     position: relative;
     min-height: 100vh;
+    width: 100%;
+    max-width: 100%;
+    /* Enforced Containment */
+    overflow-x: hidden;
+    /* Enforced Containment */
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    background-color: #121212;
+    /* Redundant but safe */
+    background-color: transparent;
 }
 
 /* Single Red Light - Subtle Bottom Right Glow */
@@ -24,6 +30,7 @@
     pointer-events: none;
 }
 
+/* Desktop Blob - Disabled on mobile via media query */
 .hero-section::after {
     content: '';
     position: absolute;
@@ -40,17 +47,14 @@
 .hero-title {
     font-size: 1.2rem;
     font-weight: 800;
-    /* Reverted to 800 (pehele jaise) */
     line-height: 1.1;
     margin-bottom: 2rem;
     text-align: center;
     position: relative;
     z-index: 10;
-    /* Removed Glow, Increased Base Size */
     letter-spacing: -0.02em;
 }
 
-/* Hero Description Restored */
 .hero-description {
     font-size: 1.1rem;
     color: var(--text-gray-400, rgba(255, 255, 255, 0.7));
@@ -66,47 +70,13 @@
     z-index: 10;
 }
 
-/* Swoosh Underline for 'Innovation' */
+/* Swoosh Underline */
 .swoosh-underline {
     position: relative;
     display: inline-block;
     color: var(--primary-color);
     font-style: italic;
     font-weight: 900;
-    /* Removed intense glow */
-}
-
-
-
-/* Mobile Responsive */
-@media (min-width: 768px) {
-    .hero-title {
-        font-size: 6rem;
-        /* Increased from 4.5rem */
-    }
-
-    /* ... */
-}
-
-@media (max-width: 767px) {
-
-    /* ... */
-    .hero-title {
-        font-size: 3.5rem;
-        /* Increased from 3rem */
-        margin-bottom: 1.5rem;
-    }
-
-    /* ... */
-}
-
-@media (min-width: 768px) {
-    .hero-title {
-        font-size: 6rem;
-        /* Increased from 4.5rem */
-    }
-
-    /* ... */
 }
 
 .swoosh-underline::after {
@@ -121,7 +91,6 @@
     transform: rotate(-1deg);
 }
 
-
 /* Glass Panel */
 .glass-panel {
     background: rgba(20, 20, 20, 0.6);
@@ -134,7 +103,8 @@
 /* Floating Badges */
 .floating-badge {
     position: absolute;
-    z-index: 20;
+    z-index: 1;
+    /* Lowered z-index slightly to play nice with other layers */
     pointer-events: auto;
     transition: transform 0.3s ease;
 }
@@ -151,7 +121,7 @@
     border-radius: 99px;
 }
 
-/* Specific Badge Positions & Styles */
+/* Badge Positions */
 .badge-pos-1 {
     top: 40%;
     left: 10%;
@@ -178,64 +148,18 @@
     right: 10%;
 }
 
-/* Mobile Responsive */
-@media (min-width: 768px) {
-    .hero-title {
-        font-size: 4.5rem;
-        /* Reverted to 4.5rem (pehele jaise) */
-    }
-
-    .animate-float-slow {
-        animation: float-bounce 6s ease-in-out infinite;
-    }
-
-    .animate-float-medium {
-        animation: float-bounce 5s ease-in-out infinite reverse;
-    }
-
-    .animate-float-fast {
-        animation: float-bounce 4s ease-in-out infinite 1s;
-    }
+/* Hero Buttons */
+.hero-buttons {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    flex-direction: column;
+    width: 100%;
 }
 
-@media (max-width: 767px) {
-    .hero-section {
-        padding-top: 10rem;
-        padding-bottom: 8rem;
-        align-items: center;
-    }
-
-    .hero-title {
-        font-size: 3rem;
-        /* Reverted to 3rem (pehele jaise) */
-        margin-bottom: 1.5rem;
-    }
-
-    .hero-buttons {
-        gap: 1.5rem;
-        /* Increased gap for mobile */
-    }
-
-    .floating-badge {
-        display: none;
-        /* User requested removal on mobile */
-    }
-
-    /* Add Premium Mobile Glow */
-    .hero-section::after {
-        content: '';
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        height: 50vh;
-        background: radial-gradient(circle at 50% 100%, rgba(220, 38, 38, 0.25) 0%, transparent 70%);
-        pointer-events: none;
-        z-index: 0;
-        filter: blur(40px);
-    }
-}
-
+/* Animations */
 @keyframes float-bounce {
 
     0%,
@@ -248,23 +172,51 @@
     }
 }
 
-/* Hero Buttons Container */
-.hero-buttons {
-    display: flex;
-    gap: 1.5rem;
-    /* Increased default gap */
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    flex-direction: column;
-    /* Default to column for Mobile */
-    width: 100%;
+/* =========================================
+   MEDIA QUERIES - Consolidated
+   ========================================= */
+
+/* Mobile & Tablet Portrait */
+@media (max-width: 768px) {
+    .hero-section {
+        padding-top: 10rem;
+        padding-bottom: 8rem;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .hero-section::after {
+        display: none !important;
+        /* CRITICAL: Disable desktop blob on mobile */
+    }
+
+    .hero-title {
+        font-size: 3rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .hero-buttons {
+        gap: 1.5rem;
+        /* Increased gap for mobile touch targets */
+    }
+
+    .floating-badge {
+        display: none;
+        /* Hide floating badges on mobile */
+    }
 }
 
-@media (min-width: 768px) {
+/* Desktop */
+@media (min-width: 769px) {
     .hero-title {
         font-size: 4.5rem;
-        /* Reverted to 4.5rem (pehele jaise) */
+        /* Restored Desktop Size */
+    }
+
+    .hero-buttons {
+        flex-direction: row;
+        width: auto;
+        gap: 1rem;
     }
 
     .animate-float-slow {
@@ -277,13 +229,5 @@
 
     .animate-float-fast {
         animation: float-bounce 4s ease-in-out infinite 1s;
-    }
-
-    .hero-buttons {
-        flex-direction: row;
-        /* Row for desktop/tablet */
-        width: auto;
-        gap: 1rem;
-        /* Restore standard gap for desktop */
     }
 }

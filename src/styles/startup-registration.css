@@ -3,10 +3,17 @@
 .contact-section {
     background-color: #0F0F0F;
     position: relative;
-    /* Added overflow visible to allow swap animations to go outside bounds without clipping */
-    overflow: visible !important;
+    /* Default to hidden for mobile safety */
+    overflow: hidden;
     padding: 7rem 0;
     /* Increased top padding to avoid navbar overlap/clipping */
+}
+
+/* Allow overflow on desktop for 3D swap animation */
+@media (min-width: 769px) {
+    .contact-section {
+        overflow: visible !important;
+    }
 }
 
 /* Background decorative elements */
@@ -32,6 +39,14 @@
     background: radial-gradient(circle, rgba(255, 23, 68, 0.1) 0%, transparent 70%);
     border-radius: 50%;
     pointer-events: none;
+}
+
+@media (max-width: 768px) {
+
+    .contact-section::before,
+    .contact-section::after {
+        display: none !important;
+    }
 }
 
 /* Futuristic Badge */
@@ -632,6 +647,7 @@ select.input-field option {
         padding: 3rem 0 !important;
         background: #0F0F0F !important;
         overflow-x: hidden !important;
+        width: 100%;
     }
 
     /* Target the New Mobile Structure */

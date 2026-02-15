@@ -53,7 +53,7 @@ export default function TeamBackground() {
       window.removeEventListener('mousemove', handleMouseMove)
       if (animationFrameRef.current) cancelAnimationFrame(animationFrameRef.current)
     }
-  }, [mouseX, mouseY])
+  }, []) // Dependency array empty to run once on mount
 
   // Combine mouse movement with auto-drift
   const finalX = useTransform(smoothX, (val) => val + (driftX as number))

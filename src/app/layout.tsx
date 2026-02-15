@@ -55,8 +55,20 @@ export const metadata: Metadata = {
     title: 'E-Cell MET | Building Future Leaders',
     description: 'Fostering innovation and startup culture at MET IOE Nashik.',
     creator: '@Ecell_MetNashik',
-    images: ['/assets/ecell png.png'],
+    images: ['/assets/ecell_logo.png'],
   },
+  icons: {
+    icon: '/assets/ecell_logo.png', // Fallback
+    shortcut: '/assets/ecell_logo.png', // Optional
+    apple: '/assets/ecell_logo.png', // Optional
+  },
+}
+
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+  themeColor: '#121212',
 }
 
 import Script from 'next/script'
@@ -68,7 +80,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={inter.className}>
+      <body className={`${inter.className} bg-[#121212]`} style={{ overflowX: 'clip' }}>
         {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID && (
           <>
             <Script
@@ -86,9 +98,11 @@ export default function RootLayout({
             </Script>
           </>
         )}
-        <Navbar />
 
-        {children}
+        <div className="min-h-screen w-full relative flex flex-col">
+          <Navbar />
+          {children}
+        </div>
       </body>
     </html>
   )

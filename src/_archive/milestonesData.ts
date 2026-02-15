@@ -69,7 +69,7 @@ export const milestonesData: Milestone[] = [
     title: 'E-Cell Established',
     desc: 'Official establishment of MET E-Cell - Beginning of our entrepreneurial journey',
     images: [
-      '/assets/ecell png.png'
+      '/assets/ecell_logo.png'
     ],
     link: 'milestones/established.html'
   }

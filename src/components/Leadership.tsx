@@ -54,10 +54,15 @@ export default function Leadership() {
         <div className="leadership-panels">
           {/* Principal Panel */}
           <div className="leadership-panel">
-            <div
-              className="panel-bg-image"
-              style={{ backgroundImage: "url('/assets/blank img.jpg')" }}
-            ></div>
+            <div className="panel-bg-image">
+              <NextImage
+                src="/assets/blank img.jpg"
+                alt="Principal"
+                fill
+                style={{ objectFit: 'cover' }}
+                sizes="(max-width: 768px) 100vw, 33vw"
+              />
+            </div>
             <div className="panel-overlay"></div>
             <div className="panel-content">
               <h3 className="panel-label">PRINCIPAL</h3>
@@ -72,10 +77,15 @@ export default function Leadership() {
 
           {/* Trustee Panel */}
           <div className="leadership-panel">
-            <div
-              className="panel-bg-image"
-              style={{ backgroundImage: "url('/assets/Shefhali mam(1).jpeg')" }}
-            ></div>
+            <div className="panel-bg-image">
+              <NextImage
+                src="/assets/Shefhali mam(1).jpeg"
+                alt="Trustee"
+                fill
+                style={{ objectFit: 'cover' }}
+                sizes="(max-width: 768px) 100vw, 33vw"
+              />
+            </div>
             <div className="panel-overlay"></div>
             <div className="panel-content">
               <h3 className="panel-label">TRUSTEE</h3>
@@ -89,10 +99,15 @@ export default function Leadership() {
 
           {/* External Mentor Panel */}
           <div className="leadership-panel">
-            <div
-              className="panel-bg-image"
-              style={{ backgroundImage: "url('/assets/Deepak sir.jpg')" }}
-            ></div>
+            <div className="panel-bg-image">
+              <NextImage
+                src="/assets/Deepak sir.jpg"
+                alt="External Mentor"
+                fill
+                style={{ objectFit: 'cover' }}
+                sizes="(max-width: 768px) 100vw, 33vw"
+              />
+            </div>
             <div className="panel-overlay"></div>
             <div className="panel-content">
               <h3 className="panel-label">EXTERNAL MENTOR</h3>
